@@ -1,11 +1,17 @@
-RECALL 1.2 — FRENCH WORKSPACE
+RECALL 1.3 — FRENCH WORKSPACE
 
-Upload the files inside the Recall folder to the root of your existing GitHub Pages repository. Do not upload the ZIP itself or an extra enclosing directory. Back up your current data in Settings first. Commit the files together to main. The existing URL and the recall-v1 storage key remain unchanged.
+INSTALL: Back up your existing local data in Settings. Extract the ZIP, then upload all files inside the Recall folder to the root of your existing GitHub repository and commit together to main. Keep the same site URL. Version 1.3 uses the existing recall-v1 localStorage key. No account or cloud service is required.
 
-New: 1,190 vocabulary entries in ten estimated difficulty levels, bidirectional mastery and selection, compatible imported-word identity matching, broad accepted alternatives, collapsible grammar reference sheets for all 25 categories, eight additional contraction exercises, targeted inherited-content corrections, visual Appearance editor with shared flashcard renderer, fonts, card styling, wallpaper controls, favorite themes, undo and reset. The original 248 conjugation verbs and 24,549 conjugation exercises are retained. New grammar count: 10,008. The New in 1.2 filter is available for grammar and vocabulary; there are no new conjugation verbs.
+WHAT CHANGED
+- 3,372 active vocabulary entries (1,190 previous entries and 2,182 new entries).
+- Levels 1–3 follow the observed early-to-late learning order of the supplied 1,523-entry list, reversing the original export. Three repeated noun spellings with/without articles were merged. All source positions are represented. No user mastery is granted just for appearing in that list.
+- 1,105 additional curated entries from the supplied alphabetical reference list. The remaining prior vocabulary is retained. Levels 4–10 are estimated by practical usefulness and previous difficulty groups, not official Duolingo levels or validated CEFR rankings.
+- Search inside each expanded level, lazy loading, new-in-1.3 filter, improved optional article/infinitive grading and reverse answer matching. Existing IDs retained; compatible prior imported vocabulary records linked and prior mastery retained. Custom translations remain authoritative.
+- 10,024 grammar exercises, including 16 new targeted exercises; all 25 existing reference sheets preserved.
+- 248 verbs and 24,549 conjugation cards unchanged. No unnecessary expansion.
+- Appearance uses the 1.2.1 separation of study background, flashcard design and application interface. Surprise Me varies backdrop and pattern, not card appearance. No redesign of the stable appearance controls in this release.
 
-The vocabulary levels are approximate and unequal in size, not a certified CEFR or official frequency-ranked curriculum. The 5,000 vocabulary and 12,500 grammar targets were not met. The manually curated vocabulary includes inherited verb meanings with targeted improvements. Many existing exercises are template-generated; the content has not been independently or exhaustively reviewed. Do not regard it as an authoritative dictionary. Alternative translations are not exhaustive, and some meanings depend on context. Flag/edit questionable built-in cards during practice; restore them in the corresponding practice configuration.
+LIMITATIONS
+The supplied alphabetical list has 5,449 rows / 5,447 distinct spellings and no translations. 2,817 reference spellings are not included as active vocabulary, many being conjugations, plural/gender variants or fragments, and others requiring reliable translations. The included vocabulary uses the supplied personal translations, prior curated vocabulary and newly authored glosses; numerous obvious bad glosses were corrected, but not every translation has been independently validated. Later order is estimated. No official Duolingo affiliation is claimed. The 5,000-entry target was not achieved. The separate untranslated TSV is an audit aid, not a file to upload or import into Recall. 
 
-All data stays local. Backups include the whole local data object, including new curriculum settings and saved looks. Browser storage is limited, especially if saving several photo-heavy themes; the application reports save failures. Use backups when switching devices or clearing storage. No account or synchronization has been added.
-
-See TEST-REPORT.txt for actual checks and limitations. No deployment was performed by this build.
+The automated content checks verify structure, identities, counts and selected linguistic cases, not exhaustive linguistic correctness. Chromium tests exercise real UI/CSS and simulated localStorage, including a mobile viewport; physical iPhone Safari and live production storage remain unverified. Keep backups before deploying. No live deployment was performed.

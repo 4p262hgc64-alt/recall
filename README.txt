@@ -1,17 +1,16 @@
-RECALL 1.3 — FRENCH WORKSPACE
+RECALL 1.4 — CUSTOMIZATION UPDATE
 
-INSTALL: Back up your existing local data in Settings. Extract the ZIP, then upload all files inside the Recall folder to the root of your existing GitHub repository and commit together to main. Keep the same site URL. Version 1.3 uses the existing recall-v1 localStorage key. No account or cloud service is required.
+INSTALL
+1. Download a backup from Settings in your current Recall site.
+2. Extract this ZIP. Open the Recall folder and upload its individual files to the root of your existing GitHub repository, replacing same-named files. Commit together to main.
+3. Wait for GitHub Pages deployment and refresh the existing website. Look for Version 1.4.
 
-WHAT CHANGED
-- 3,372 active vocabulary entries (1,190 previous entries and 2,182 new entries).
-- Levels 1–3 follow the observed early-to-late learning order of the supplied 1,523-entry list, reversing the original export. Three repeated noun spellings with/without articles were merged. All source positions are represented. No user mastery is granted just for appearing in that list.
-- 1,105 additional curated entries from the supplied alphabetical reference list. The remaining prior vocabulary is retained. Levels 4–10 are estimated by practical usefulness and previous difficulty groups, not official Duolingo levels or validated CEFR rankings.
-- Search inside each expanded level, lazy loading, new-in-1.3 filter, improved optional article/infinitive grading and reverse answer matching. Existing IDs retained; compatible prior imported vocabulary records linked and prior mastery retained. Custom translations remain authoritative.
-- 10,024 grammar exercises, including 16 new targeted exercises; all 25 existing reference sheets preserved.
-- 248 verbs and 24,549 conjugation cards unchanged. No unnecessary expansion.
-- Appearance uses the 1.2.1 separation of study background, flashcard design and application interface. Surprise Me varies backdrop and pattern, not card appearance. No redesign of the stable appearance controls in this release.
+WHAT IS NEW
+- Independent flashcard randomizer: mixes all 11 design settings (card and word color, opacity, font, text size, text weight, width, height, layout, corner radius and animation). Randomized combinations are screened for contrast, including translucent cards. The background randomizer remains independent.
+- Ten visual card presets; select them instantly, fine-tune them, or save your own. Save backgrounds and flashcards independently. Saved designs can be applied, renamed or deleted. Existing saved full looks remain available.
+- Explicit manual colors: the selected text color and card transparency are never silently replaced by the contrast safeguard. Auto chooses contrast-aware text; an optional readability fix is available. A deliberate low-contrast manual choice can still be difficult to read; the preview warns about it.
+- Clearer color controls, live practice-card preview including both sides and feedback states, improved compact mobile preview and full-size mobile option. Appearance changes do not alter study progress.
+- Keeps the same recall-v1 browser storage key. Backup exports include the independent saved designs. All curriculum data, IDs and practice engines remain the same as 1.3: 3,372 vocabulary entries, 10,024 grammar exercises, 248 verbs and 24,549 conjugation cards.
 
-LIMITATIONS
-The supplied alphabetical list has 5,449 rows / 5,447 distinct spellings and no translations. 2,817 reference spellings are not included as active vocabulary, many being conjugations, plural/gender variants or fragments, and others requiring reliable translations. The included vocabulary uses the supplied personal translations, prior curated vocabulary and newly authored glosses; numerous obvious bad glosses were corrected, but not every translation has been independently validated. Later order is estimated. No official Duolingo affiliation is claimed. The 5,000-entry target was not achieved. The separate untranslated TSV is an audit aid, not a file to upload or import into Recall. 
-
-The automated content checks verify structure, identities, counts and selected linguistic cases, not exhaustive linguistic correctness. Chromium tests exercise real UI/CSS and simulated localStorage, including a mobile viewport; physical iPhone Safari and live production storage remain unverified. Keep backups before deploying. No live deployment was performed.
+TESTS AND LIMITATIONS
+294 passing browser/functional checks across five suites; includes a matrix of 720 color/opacity cases and 2,000 random designs (each sweep counted as a single check). Tests use Chromium with the real app scripts, real CSS and simulated localStorage. The physical iPhone Safari browser and actual production deployment are not verified. Local browser storage limits still apply. No linguistic curriculum re-audit in this appearance-focused release. See TEST-REPORT.txt for the full results.

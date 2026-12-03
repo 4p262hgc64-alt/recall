@@ -1,58 +1,10 @@
-RECALL 1.3 TEST REPORT
+RECALL 1.4 — TEST REPORT
+294 passing checks across five suites (89 + 27 + 134 + 33 + 11).
+The 720 color cases and 2,000 random designs are aggregate sweeps inside the 134 new-feature checks, not additional check counts.
+Chromium executed the actual JavaScript and CSS with simulated localStorage. Tests included desktop and mobile viewports, not physical Safari or a production deployment.
+JavaScript syntax checks passed for all .js files. The eight data/engine/reference source files are byte-identical to version 1.3; only appearance-related app code, stylesheet, index and documentation changed.
 
-RECALL 1.3 — FRENCH WORKSPACE
-
-INSTALL: Back up your existing local data in Settings. Extract the ZIP, then upload all files inside the Recall folder to the root of your existing GitHub repository and commit together to main. Keep the same site URL. Version 1.3 uses the existing recall-v1 localStorage key. No account or cloud service is required.
-
-WHAT CHANGED
-- 3,372 active vocabulary entries (1,190 previous entries and 2,182 new entries).
-- Levels 1–3 follow the observed early-to-late learning order of the supplied 1,523-entry list, reversing the original export. Three repeated noun spellings with/without articles were merged. All source positions are represented. No user mastery is granted just for appearing in that list.
-- 1,105 additional curated entries from the supplied alphabetical reference list. The remaining prior vocabulary is retained. Levels 4–10 are estimated by practical usefulness and previous difficulty groups, not official Duolingo levels or validated CEFR rankings.
-- Search inside each expanded level, lazy loading, new-in-1.3 filter, improved optional article/infinitive grading and reverse answer matching. Existing IDs retained; compatible prior imported vocabulary records linked and prior mastery retained. Custom translations remain authoritative.
-- 10,024 grammar exercises, including 16 new targeted exercises; all 25 existing reference sheets preserved.
-- 248 verbs and 24,549 conjugation cards unchanged. No unnecessary expansion.
-- Appearance uses the 1.2.1 separation of study background, flashcard design and application interface. Surprise Me varies backdrop and pattern, not card appearance. No redesign of the stable appearance controls in this release.
-
-LIMITATIONS
-The supplied alphabetical list has 5,449 rows / 5,447 distinct spellings and no translations. 2,817 reference spellings are not included as active vocabulary, many being conjugations, plural/gender variants or fragments, and others requiring reliable translations. The included vocabulary uses the supplied personal translations, prior curated vocabulary and newly authored glosses; numerous obvious bad glosses were corrected, but not every translation has been independently validated. Later order is estimated. No official Duolingo affiliation is claimed. The 5,000-entry target was not achieved. The separate untranslated TSV is an audit aid, not a file to upload or import into Recall. 
-
-The automated content checks verify structure, identities, counts and selected linguistic cases, not exhaustive linguistic correctness. Chromium tests exercise real UI/CSS and simulated localStorage, including a mobile viewport; physical iPhone Safari and live production storage remain unverified. Keep backups before deploying. No live deployment was performed.
-
-TEST RESULTS
-25 automated content checks; 115 appearance browser checks; 33 curriculum/migration browser checks. Total 173 passed.
-
-
---- CONTENT ---
-PASS All previous IDs preserved (35747)
-PASS Unique exercise IDs
-PASS Unique vocabulary display spellings
-PASS 3,372 active vocabulary entries
-PASS 1,190 legacy vocabulary entries retained
-PASS 2,182 new vocabulary entries
-PASS All 1,523 source ranks represented (three merged duplicates)
-PASS First word tea
-PASS Second word coffee
-PASS Earliest 12 ordered
-PASS Early sequence strictly ascending source ranks
-PASS Ten non-empty ordered bands
-PASS All prompts and answers non-empty
-PASS All 25 reference sheets retained
-PASS 24,549 conjugation cards unchanged
-PASS 16 new grammar cards
-PASS 10,024 grammar exercises
-PASS New grammar has valid metadata
-PASS New apostrophe spacing correct
-PASS Corrected devoir
-PASS Corrected retirer
-PASS Corrected situation
-PASS Corrected directeur
-PASS Corrected mon fils
-PASS Corrected il y a
-TOTAL 25
-Level sizes [500,499,521,265,265,264,265,264,265,264]
-
-
---- APPEARANCE ---
+=== Appearance regression ===
 PASS study backdrop changes preview
 PASS background and study buttons do not change settings or sidebar
 PASS study button color preview
@@ -132,8 +84,9 @@ PASS sidebar unaffected during practice
 PASS explicit interface theme works
 PASS interface theme preserves explicitly chosen card
 PASS auto card and text color ('rgb(255, 255, 255)', 'rgb(0, 0, 0)', {'intensity': 85, 'tolerance': 1, 'correct': 500, 'wrong': 1500, 'minor': 1500, 'theme': 'light', 'grammarHints': 'off', 'background': 'dots', 'bgColor': '#28223c', 'bgSecond': '#526bde', 'accentColor': '#367b58', 'wallpaper': '', 'wallpaperDim': 25, 'cardFont': 'typewriter', 'cardSize': 48, 'cardWeight': 400, 'cardText': '', 'cardColor': '', 'cardOpacity': 100, 'cardWidth': 'standard', 'cardHeight': 'standard', 'cardLayout': 'left', 'cardRound': 32, 'cardAnimation': 'flip', 'wallpaperBlur': 0})
-PASS contrast protection overrides unreadable text
+PASS manual low contrast color preserved
 PASS contrast warning shown
+PASS explicit readability repair
 PASS serialized settings restored
 PASS mobile settings no horizontal overflow
 PASS preview hide
@@ -141,10 +94,9 @@ PASS preview show
 PASS active study resumes
 PASS mobile practice no horizontal overflow
 PASS no uncaught JS errors: []
-TOTAL 88
+TOTAL 89
 
-
---- EXTRA ---
+=== Additional appearance behavior ===
 PASS custom background color picker
 PASS custom blend color picker
 PASS custom study button color and readable button text
@@ -174,9 +126,146 @@ PASS reset all settings
 PASS appearance actions preserve vocabulary, records and history
 TOTAL 27
 
+=== New customization features ===
+PASS 720 manual card color/text/opacity combinations rendered exactly
+PASS manual word color on front even if low contrast
+PASS contrast warning on front
+PASS custom word color on front
+PASS Auto word color on front
+PASS manual word color on back even if low contrast
+PASS contrast warning on back
+PASS custom word color on back
+PASS Auto word color on back
+PASS manual word color on correct even if low contrast
+PASS contrast warning on correct
+PASS custom word color on correct
+PASS Auto word color on correct
+PASS manual word color on wrong even if low contrast
+PASS contrast warning on wrong
+PASS custom word color on wrong
+PASS Auto word color on wrong
+PASS manual word color on minor even if low contrast
+PASS contrast warning on minor
+PASS custom word color on minor
+PASS Auto word color on minor
+PASS 2000 generated designs valid and readable
+PASS every flashcard setting varied
+Randomizer variations: {'cardFont': 5, 'cardSize': 8, 'cardWeight': 4, 'cardText': 19, 'cardColor': 17, 'cardOpacity': 8, 'cardWidth': 3, 'cardHeight': 3, 'cardLayout': 4, 'cardRound': 10, 'cardAnimation': 4}
+PASS preset 1 applies all properties
+PASS preset 1 preserves background/interface
+PASS preset 1 readable
+PASS preset 1 text actually rendered
+PASS preset 2 applies all properties
+PASS preset 2 preserves background/interface
+PASS preset 2 readable
+PASS preset 2 text actually rendered
+PASS preset 3 applies all properties
+PASS preset 3 preserves background/interface
+PASS preset 3 readable
+PASS preset 3 text actually rendered
+PASS preset 4 applies all properties
+PASS preset 4 preserves background/interface
+PASS preset 4 readable
+PASS preset 4 text actually rendered
+PASS preset 5 applies all properties
+PASS preset 5 preserves background/interface
+PASS preset 5 readable
+PASS preset 5 text actually rendered
+PASS preset 6 applies all properties
+PASS preset 6 preserves background/interface
+PASS preset 6 readable
+PASS preset 6 text actually rendered
+PASS preset 7 applies all properties
+PASS preset 7 preserves background/interface
+PASS preset 7 readable
+PASS preset 7 text actually rendered
+PASS preset 8 applies all properties
+PASS preset 8 preserves background/interface
+PASS preset 8 readable
+PASS preset 8 text actually rendered
+PASS preset 9 applies all properties
+PASS preset 9 preserves background/interface
+PASS preset 9 readable
+PASS preset 9 text actually rendered
+PASS preset 10 applies all properties
+PASS preset 10 preserves background/interface
+PASS preset 10 readable
+PASS preset 10 text actually rendered
+PASS card randomizer 1 independent
+PASS card randomizer 1 changed and readable
+PASS card randomizer 1 actual word color
+PASS card randomizer 2 independent
+PASS card randomizer 2 changed and readable
+PASS card randomizer 2 actual word color
+PASS card randomizer 3 independent
+PASS card randomizer 3 changed and readable
+PASS card randomizer 3 actual word color
+PASS card randomizer 4 independent
+PASS card randomizer 4 changed and readable
+PASS card randomizer 4 actual word color
+PASS card randomizer 5 independent
+PASS card randomizer 5 changed and readable
+PASS card randomizer 5 actual word color
+PASS card randomizer 6 independent
+PASS card randomizer 6 changed and readable
+PASS card randomizer 6 actual word color
+PASS card randomizer 7 independent
+PASS card randomizer 7 changed and readable
+PASS card randomizer 7 actual word color
+PASS card randomizer 8 independent
+PASS card randomizer 8 changed and readable
+PASS card randomizer 8 actual word color
+PASS card randomizer 9 independent
+PASS card randomizer 9 changed and readable
+PASS card randomizer 9 actual word color
+PASS card randomizer 10 independent
+PASS card randomizer 10 changed and readable
+PASS card randomizer 10 actual word color
+PASS card randomizer 11 independent
+PASS card randomizer 11 changed and readable
+PASS card randomizer 11 actual word color
+PASS card randomizer 12 independent
+PASS card randomizer 12 changed and readable
+PASS card randomizer 12 actual word color
+PASS card randomizer 13 independent
+PASS card randomizer 13 changed and readable
+PASS card randomizer 13 actual word color
+PASS card randomizer 14 independent
+PASS card randomizer 14 changed and readable
+PASS card randomizer 14 actual word color
+PASS card randomizer 15 independent
+PASS card randomizer 15 changed and readable
+PASS card randomizer 15 actual word color
+PASS quick-save card
+PASS save named card
+PASS background Surprise preserves card design
+PASS apply card preserves new background
+PASS apply background preserves card
+PASS rename card
+PASS remove card
+PASS card-only undo preserves intervening backdrop change
+PASS curriculum practice started
+PASS curriculum actual front exact color
+PASS curriculum actual wrong answer exact color
+PASS curriculum feedback state
+PASS grammar practice started
+PASS grammar actual front exact color
+PASS grammar actual wrong answer exact color
+PASS grammar feedback state
+PASS verbs practice started
+PASS verbs actual front exact color
+PASS verbs actual wrong answer exact color
+PASS verbs feedback state
+PASS all settings persist across new page
+PASS saved card presets persist
+PASS saved background presets persist
+PASS no horizontal overflow on 390px mobile
+PASS backup restore preserves separate favorites
+PASS no uncaught JavaScript errors: []
+TOTAL 134
 
---- BROWSER ---
-PASS Schema upgraded to 13
+=== Curriculum and existing data regression ===
+PASS Schema upgraded to 14
 PASS Both tea mastery directions survive
 PASS Linked old curriculum history retained and merged
 PASS Existing appearance preferences preserved
@@ -211,3 +300,16 @@ PASS Mobile expanded list fits
 PASS No uncaught JS errors
 TOTAL 33
 
+=== Small mobile viewport ===
+PASS 375px layout fits with tall card
+PASS full-size preview control visible on mobile
+PASS full-size preview displays complete tall card
+PASS compact preview restored
+PASS full size button hides when preview hidden
+PASS randomize and save on mobile
+PASS mobile actual selected prompt color
+PASS actual correct answer
+PASS actual correct answer retains word color
+PASS mobile actual feedback fits
+PASS no JS errors: []
+TOTAL 11

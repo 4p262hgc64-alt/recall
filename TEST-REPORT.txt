@@ -1,142 +1,95 @@
-RECALL 1.1 — TEST REPORT
+RECALL 1.2 — TEST REPORT
 
-Result: 118 passed checks (56 Node.js assertions; 62 Chromium interaction assertions across three runs). All JavaScript files also passed node --check. These are software and sampled linguistic checks, not proof that every generated sentence is correct.
+69 checks passed (25 Node.js content/engine assertions and 44 Chromium interaction assertions). All JavaScript files passed node --check.
 
-Test environment: Node.js 22.16.0; headless Chromium via Playwright; desktop 1280 x 900 and mobile 390 x 844 viewports. Local HTTP navigation returned ERR_BLOCKED_BY_ADMINISTRATOR, so the exact HTML/CSS/JS were loaded into an in-memory browser document with simulated localStorage. File upload, download, dialogs, DOM interactions, and rendering were exercised. Production hosting, real browser storage persistence, and physical iPhone/Safari were not tested. The migration fixture used the actual 1.0 data schema and original built-in IDs, not the user's private data.
+Base: supplied Recall-v1.1.zip. All 34,549 prior grammar and conjugation exercise IDs retained, with selected corrections to prompts/answers. Counts: 1,190 vocabulary entries; 10,008 grammar exercises; 25 grammar reference sheets; 248 conjugation verbs; 24,549 conjugation exercises. No expansion of conjugation count was undertaken. The vocabulary and grammar targets were reduced for this build. External dictionary download was blocked by DNS/network access, and no licensed dictionary corpus was incorporated. Original translations and inherited glosses were curated and spot-reviewed. No independent exhaustive linguistic validation was performed. The level order is an approximate teaching sequence, not corpus-ranked or certified.
 
-Content: 10,000 grammar exercises; 25 categories; 299 targets; 147 concept identifiers. Estimated CEFR distribution A1 3,752; A2 2,903; B1 2,233; B2 972; C1 140. 24,549 conjugation exercises, 248 verbs, 17 tense/mood/construction groups. All 701 original built-in exercise IDs preserved. Content generated from controlled templates and explicit conjugation paradigms. No exhaustive linguistic review; accepted alternatives are not guaranteed exhaustive.
+Sources consulted for selected grammatical rules, not a wholesale validation of every card:
+- Larousse, le/la: https://www.larousse.fr/dictionnaires/francais/le_la/46514
+- University of Texas at Austin, Tex’s French Grammar: https://www.laits.utexas.edu/tex/gr/overview.html
+- University of Texas at Austin, regular subjunctive: https://www.laits.utexas.edu/tex/gr/tas1.html
+- Académie française, Questions de langue: https://www.academie-francaise.fr/questions-de-langue
+- OQLF, pronominal past participle agreement: https://vitrinelinguistique.oqlf.gouv.qc.ca/25181/la-grammaire/le-verbe/accord-du-participe-passe/cas-particuliers-daccord-du-participe-passe/accord-particulier-du-participe-passe-dun-verbe-pronominal
 
-Selected rule cross-checks (Office québécois de la langue française, Banque de dépannage linguistique):
-- Imparfait forms, including -ger/-cer and -eler/-eter: https://vitrinelinguistique.oqlf.gouv.qc.ca/24195/la-grammaire/le-verbe/conjugaison/formes-de-limparfait
-- Regular/irregular conjugation classification: https://vitrinelinguistique.oqlf.gouv.qc.ca/24654/la-grammaire/le-verbe/conjugaison/verbes-reguliers-et-irreguliers
-- Past participle with en: https://vitrinelinguistique.oqlf.gouv.qc.ca/21037/la-grammaire/le-verbe/accord-du-participe-passe/cas-particuliers-daccord-du-participe-passe/accord-du-participe-passe-avec-le-pronom-en
-- Invariable fait before an infinitive: https://vitrinelinguistique.oqlf.gouv.qc.ca/21710/la-grammaire/le-verbe/accord-du-participe-passe/cas-particuliers-daccord-du-participe-passe/invariabilite-du-participe-passe-fait-suivi-dun-infinitif
+Testing: Chromium with Playwright desktop 1280×900 and mobile 390×844. Navigation to a test origin was blocked by ERR_BLOCKED_BY_ADMINISTRATOR; exact scripts and styles were loaded into an in-memory document with simulated localStorage. Backup restoration exercised actual JSON upload and used a serialized local data snapshot. Actual download, production hosting, real storage persistence/quota, photo upload, physical iPhone/Safari, and all possible browser and language cases were not independently tested. Migration used a synthetic 1.1 fixture, not the user's private study data. The live site was not accessed or changed.
 
-NODE ASSERTIONS
-PASS 10,000 grammar cards
-PASS unique IDs
-PASS all 701 original built-in IDs preserved
-PASS all grammar cards have target form, concept, explanation and level
-PASS all cards have nonempty prompts and accepted answers
-PASS no duplicate normalized grammar prompts
-PASS 248 verbs
-PASS 17 tense/mood/construction groups
-PASS imperative restricted to valid subject groups
-PASS no imperative of pouvoir
-PASS all 15 possessive adjectives
-PASS all four contractions
-PASS 15 question forms including inversion and intonation
-PASS chaque covered
-PASS être Présent nous: sommes
-PASS être Subjonctif imparfait il/elle: fût
-PASS avoir Subjonctif plus-que-parfait je: eusse eu
-PASS aller Passé composé il/elle: est allée
-PASS faire Passé simple nous: fîmes
-PASS faire Subjonctif imparfait il/elle: fît
-PASS venir Passé simple ils/elles: vinrent
-PASS venir Subjonctif imparfait il/elle: vînt
-PASS manger Imparfait nous: mangions
-PASS manger Passé simple ils/elles: mangèrent
-PASS commencer Imparfait je: commençais
-PASS commencer Imparfait nous: commencions
-PASS commencer Passé simple je: commençai
-PASS acheter Futur simple je: achèterai
-PASS appeler Présent je: appelle
-PASS envoyer Futur simple je: enverrai
-PASS payer Présent je: paye
-PASS finir Subjonctif présent nous: finissions
-PASS vendre Passé simple il/elle: vendit
-PASS boire Subjonctif présent nous: buvions
-PASS se lever Passé composé je: me suis levée
-PASS s’habiller Présent je: m’habille
-PASS se laver Impératif tu: lave-toi
-PASS se lever Futur proche je: vais me lever
-PASS sortir Passé composé je: ai sorti
-PASS sortir Passé composé je: suis sortie
-PASS prendre Passé antérieur je: eus pris
-PASS écrire Passé simple ils/elles: écrivirent
-PASS voir Subjonctif imparfait il/elle: vît
-PASS devoir Passé composé je: ai dû
-PASS apostrophe normalization
-PASS accent mistake not graded correct
-PASS strict grammar grading
-PASS French punctuation spacing normalized
-PASS intonation question mark required
-PASS alternative answer accepted
-PASS due mistakes prioritized before exhausting large new pool
-PASS mastered cards removed when enabled
-PASS correct answer updates mastery
-PASS wrong answer lowers mastery
-PASS custom verb explicit forms
-PASS custom verb IDs stable
-TOTAL 56
-COUNTS {"grammar":10000,"verbs":24549,"levels":{"A1":3752,"A2":2903,"B1":2233,"B2":972,"C1":140},"forms":299,"concepts":147}
+NODE.JS CHECKS
+PASS unique stable exercise IDs
+PASS all 34,549 previous IDs retained
+PASS 10,008 grammar cards
+PASS all 248 previous conjugation verbs retained
+PASS 24,549 conjugation exercises
+PASS all 25 grammar groups have instructional sheets
+PASS all eight contraction combinations in reference
+PASS eight new grammar exercises
+PASS new elided prompts have no spaces after blank
+PASS 1,190 vocabulary entries
+PASS all 10 levels nonempty
+PASS every exercise has a prompt and nonempty answers
+PASS grammar metadata exists
+PASS correct nonreflexive habiller gloss
+PASS voler fly and steal
+PASS manquer includes lack
+PASS pourtant multiple alternatives
+PASS French apostrophe normalized by engine
+PASS accent mismatch minor
+PASS literal imperative correct
+PASS être subjonctif imparfait
+PASS venir passé simple
+PASS manger imparfait nous
+PASS commencer imparfait nous
+PASS avoir future
+TOTAL 25
+Levels [
+  190, 205, 114, 125,
+  242,  76,  63,  61,
+   54,  60
+]
 
-CHROMIUM INTERACTION CHECKS
-home Your workspace []
-PASS 10,000 grammar cards selected
-PASS individual grammar toggle updates count
-PASS CEFR C1 filters actual exercises
-PASS grammar practice begins
-PASS grammar correct grading
-PASS form and concept mastery recorded
-PASS undo rolls back all mastery layers
-PASS skip records wrong
-PASS grammar edit saved
-PASS grammar stats shown
-PASS grammar selection persists
-PASS default 20 essential verbs, present only
-PASS English search empty result
-PASS English search finds boire
-PASS reference table
-PASS literary tense selected
-PASS pronoun selection filters
-PASS conjugation practice begins
-PASS custom verb imported
-PASS custom verb search
-PASS Duolingo bulk import
-PASS vocabulary mastery stored
-PASS delete and reimport retains identity and mastery
-PASS backup contains all saved state
-PASS backup restore settings and custom verbs
-PASS theme reapplied after restore
-PASS no browser runtime errors
-PASS mobile conjugations no horizontal overflow
-PASS mobile expanded verb group no overflow
-PASS mobile grammar no overflow
-
-MIGRATION AND BACKUP CHECKS
-PASS v1.0 directional scores migrate intact
-PASS homographs with disjoint senses retain separate identities
-PASS history keys migrated
-PASS v1.0 settings and selection preserved
-PASS original built-in grammar score preserved
-PASS original grammar history seeds form and concept mastery
-PASS bulk merge retains identity
-PASS bulk skip does not duplicate cards
-PASS historical mastery loads into session
-PASS pause disables input
-PASS resume enables input
-PASS fresh session leaves lifetime mastery intact
-PASS wallpaper saved in backup state
-PASS export includes wallpaper
-PASS restore includes wallpaper
-PASS 1.0 backup imports and migrates
-PASS invalid backup rejected without altering saved data
-PASS migration browser test has no runtime errors
-
-LARGE SESSION AND GRANULAR FILTER CHECKS
-PASS concept toggle changes eligible exercises
-PASS concept reselect restores count
-PASS partially selected group indicator
-PASS select all restores all forms and concepts
-PASS full 10,000-card practice session starts
-PASS mobile practice has no horizontal overflow
-PASS large session accepts an answer
-PASS flag during feedback reverses questionable grade
-PASS flag excludes exercise persistently
-PASS excluded card removed from eligible count
-PASS restore excluded card returns it to library
-PASS simple custom verb table import
-PASS adding a tense preserves previous custom table
-PASS large session browser test has no runtime errors
+CHROMIUM CHECKS
+HOME Your workspace []
+PASS loaded 1.1 preferences
+PASS schema 12
+PASS ten levels
+PASS linked mastery
+PASS initial level selection
+PASS all levels
+PASS empty disabled
+PASS mixed direction count
+PASS custom mastery key linked
+PASS accepted synonyms
+PASS reverse synonyms
+PASS vocab practice starts
+PASS answer correct
+PASS 25 references
+PASS all contractions
+PASS new grammar count
+PASS preview shared flash
+PASS font applies
+PASS layout applies
+PASS wrong feedback preview
+PASS interactive preview answer
+PASS saved look
+PASS preset
+PASS undo
+PASS menu preview
+PASS stats curriculum
+PASS saved local data
+PASS existing conjugation page
+PASS verb search
+PASS no uncaught errors
+PASS mobile settings no horizontal overflow
+PASS mobile grammar no horizontal overflow
+PASS mobile curriculum no horizontal overflow
+PASS mobile preview hides
+PASS mobile preview reopens
+PASS contrast safeguard
+PASS reset restores card font default
+PASS reset undo restores custom font
+PASS saved theme and curriculum selections in backup data
+PASS backup restored
+PASS restored saved look
+PASS personal vocabulary practice still works
+PASS personal answers authoritative
+PASS final no uncaught errors
+ERRORS []

@@ -1,9 +1,9 @@
-RECALL 1.6 — SIMPLER FIRST USE
+RECALL 1.6.1 — CONSISTENT PRACTICE DEFAULTS
 
 INSTALL
 1. Export a backup from Settings on the current site.
 2. Extract the ZIP and upload all files inside Recall to the existing repository root, replacing same-named files. Commit to main.
-3. Refresh after GitHub Pages deployment. Look for Version 1.6.
+3. Refresh after GitHub Pages deployment. Look for Version 1.6.1.
 
 CHANGES
 - English to French is the initial vocabulary practice direction, including one-time migration of previous settings; subsequent explicit choices persist.
@@ -40,3 +40,5 @@ See TEST-REPORT.txt. Actual Chromium UI exercised using inlined release scripts 
 1.5.14: Clearer navigation, practice controls, progress explanations, appearance settings and backup instructions. No intended changes to learning or achievement behavior.
 
 1.6: New users start with no vocabulary levels selected. Existing selections remain. Removed obsolete version-specific grammar filter. Clearer empty-selection instructions.
+
+1.6.1: One-time migration clears selected vocabulary levels and grammar forms and enables learning from past practice in all practice modes. Later selections and preferences are remembered. Existing progress, medals, custom cards and designs are not reset.

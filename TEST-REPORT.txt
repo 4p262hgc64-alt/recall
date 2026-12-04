@@ -1,11 +1,4 @@
-Recall 1.6 — verification
-PASS: Fresh profile has zero vocabulary levels selected, including extra vocabulary.
-PASS: Select all selects 31 regular levels; Clear selection selects none.
-PASS: Existing selection survives navigation and new page load with saved storage.
-PASS: Empty vocabulary practice displays guidance, and selected-level practice is disabled when empty.
-PASS: Obsolete 1.3 grammar filter removed; all 10,024 exercises still available; difficulty filter renders.
-PASS: Verb practice renders and historical practice defaults on.
-PASS: Using actual ruzz.json backup, achievement-only import restores Level 1 Gold, preserves Level 2 Silver and other progress.
-PASS: Lower score with changed vocabulary signature, older backup, missing primary achievement fields and new page load all preserve Gold.
-PASS: JavaScript syntax and archive integrity.
-LIMITATIONS: Chromium tests with simulated localStorage, including mobile viewport; actual iPhone Safari and live deployment not tested. Saved legacy selections are intentionally preserved, including previously auto-selected Level 1. Removing the old grammar filter means its prior setting no longer restricts exercises.
+Recall 1.6.1 — verified with Chromium, mobile-sized viewport, simulated localStorage
+Fresh profile, actual ruzz.json backup, synthetic legacy checked profile: no vocabulary levels or grammar categories checked; learning from past practice enabled in all four modes; selecting grammar enables practice; intentional selections and disabled learning preference persist on reload.
+Actual backup: history length and records unchanged, both initial Silver medals preserved, achievement-only Gold import works. Existing session was ended in the test harness before checking practice setup; release does not end sessions.
+JavaScript syntax checks passed. Only app.js, index.html, README.txt and TEST-REPORT.txt changed. Physical iPhone and live deployment not tested. Migration intentionally resets previous vocabulary and grammar selections and learning preferences once; grammar subtopic filters remain available.

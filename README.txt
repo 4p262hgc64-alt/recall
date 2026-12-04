@@ -1,18 +1,16 @@
-RECALL 1.5 — PERSONAL VOCABULARY LEVELS AND TESTS
+RECALL 1.5.1 — VOCABULARY CORRECTION
 
 INSTALL
 1. Export a backup from Settings on the current site.
-2. Extract the ZIP and upload all files inside Recall to the root of the existing GitHub repository, replacing same-named files. Commit to main.
-3. Refresh after GitHub Pages deployment. Look for Version 1.5.
+2. Extract the ZIP and upload all files inside Recall to the existing repository root, replacing same-named files. Commit to main.
+3. Refresh after GitHub Pages deployment. Look for Version 1.5.1.
 
 CHANGES
-- 1,520 distinct personal vocabulary entries in observed Duolingo learning order, using the supplied list already reconciled in 1.3. Three repeated rows share earlier entries. Levels 1–30 have 50 words each; Level 31 has 20.
-- 1,852 other vocabulary entries remain available under optional Extra vocabulary. They do not count toward level completion. All prior IDs and translations are retained.
-- Level previews, searchable expandable word lists, collapsible groups, range selection, continue learning, and separate mastery and test progress.
-- Adaptive practice is unchanged. Test mode asks each word once in a random order, separately for each direction. No hints, audio, undo, or feedback until the result. Minor spelling/accents do not count as correct. At least 90% correct passes: 45/50 or 18/20. Both directions must pass for full completion. Retakes retain best scores. Tests update lifetime mastery normally; they do not grant instant mastery.
-- Test results show mistakes and allow practice of missed words. Unfinished tests resume through Study. Ending early does not record a test score, but answered words retain mastery changes.
-- A level that gains new entries will require a new test for the expanded set; old attempts are retained in local data. Existing level IDs and word IDs should be kept stable when appending new source words in future releases.
-- Storage key remains recall-v1. Old level selections are mapped to overlapping personal levels; optional Extra vocabulary must be selected explicitly. Existing mastery, personal cards, saved appearance settings and backups remain supported.
+- English to French is the initial vocabulary practice direction, including one-time migration of previous settings; subsequent explicit choices persist.
+- Passing either test direction at 90% or higher completes a level. Direction-specific best scores and mastery are still tracked. Previous passed tests remain valid.
+- Accent-only differences are fully correct in vocabulary practice and tests, including personal cards (e.g. the for thé). Grammar and conjugation grading remain unchanged.
+- Built-in vocabulary conjugated forms are normalized to infinitives with appropriate English prompts. Fixed phrases, genuine adjective/noun meanings and user-created cards are preserved as such. Infinitives with the same spelling within a level are consolidated for new practice/tests, leaving 45–50 distinct targets in full levels and 20 in the last level. Repeated infinitives in different levels can still occur. All raw entries, IDs, old test attempts and mastery records remain in storage. Stronger equivalent-slot records are carried into representative slots.
+- Existing customization, grammar and conjugation libraries remain intact. In-progress tests from 1.5 retain submitted scores; unanswered questions receive corrected prompts. The storage key stays recall-v1.
 
 TESTING
-See TEST-REPORT.txt. Actual Chromium UI tested with locally inlined release scripts/CSS and simulated localStorage. Browser security policy blocked normal file/HTTP navigation in this environment; production hosting and physical Safari were not tested. This release does not re-audit all translations.
+See TEST-REPORT.txt. Actual Chromium UI exercised using inlined release scripts and simulated localStorage; physical iPhone Safari, production hosting and a full linguistic audit of all entries have not been tested.

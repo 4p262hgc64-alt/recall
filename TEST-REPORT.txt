@@ -1,9 +1,15 @@
-RECALL 1.5 TEST REPORT
-PASS JavaScript syntax checks for app.js, features12.js and vocabulary.js.
-PASS 3372 vocabulary entries retained, original fields/IDs unchanged except grouping metadata.
-PASS sourceRank order, 30 x 50 + 20 personal entries; 1852 optional extras.
-PASS engine.js, content.js, expansion.js, completion.js, audit12.js, grammar13.js, references.js byte-identical to 1.4.
-PASS Chromium mobile (390 x 844) actual app DOM and CSS: 31 levels, 50-word expandable reference, test without audio, 45/50 passes, 44/50 fails, both directions complete, test resumes after simulated reload, missed-word practice, retake, completion persistence, settings/grammar/conjugation/statistics screens open without uncaught JS errors.
-PASS Chromium desktop (1280 x 800): seeded 1.4 mastery and custom color survive migration, old selected levels map only to personal curriculum, clear selection disables practice, range 30–31 selects 70 entries, final level 18/20 passes, excluding a word disables full-level test.
-170 test answers submitted via actual UI across four test attempts.
-Limitations: Chromium navigation blocked by environment policy; scripts and stylesheet inlined into actual release HTML and browser storage simulated. Physical iPhone Safari, deployed GitHub Pages and backup file picker round trip not tested. Source translations retained, not comprehensively re-audited.
+RECALL 1.5.1 — TEST REPORT
+- All JS files passed Node syntax checks.
+- Engine accent equality checks passed for the/thé, etre/être, garcon/garçon and ou/où; strict grammar/conjugation default still treats them as minor.
+- Chromium mobile viewport (390x844), actual UI scripts and CSS, simulated localStorage:
+  * Default English -> French; all 31 level test buttons render.
+  * All 31 levels have no duplicate verb infinitives within each new test list.
+  * Level 1 includes venir/to come, not elle vient/she comes.
+  * English -> French level 1: 42/46 correct passed with omitted accents; entered literal the and verified correct event. No French -> English pass required.
+  * French -> English level 2: 43/48 failed, 44/48 passed, no English -> French pass required.
+  * Adaptive vocabulary practice accepted literal the for thé as correct.
+  * Completion persisted across simulated reload; explicit direction changes persisted after upgrade.
+  * Seeded 1.5 passing score 45/50 and mastery score 97 retained; old score denominator retained. English -> French migration worked.
+  * Settings, grammar and conjugation tabs opened without uncaught page errors.
+  * 142 test answers submitted across three test runs, plus adaptive practice answer.
+- Not tested: physical iPhone Safari, production GitHub deployment, full linguistic audit, real backup picker, and all possible user-defined answer overrides.

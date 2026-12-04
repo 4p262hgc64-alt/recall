@@ -91,3 +91,7 @@ body{background:var(--bg)!important;background-image:none!important}
 
 /* Obsolete practice intensity controls are retained internally for old preferences. */
 label[hidden],button[hidden]{display:none!important}
+
+/* Timed level tests */
+.test-clock{--clock-color:#16834a;color:var(--clock-color);padding:6px 10px;border:1px solid currentColor;border-radius:10px;background:var(--panel);font-variant-numeric:tabular-nums}.test-clock strong{font-size:1.25rem}.test-clock small{color:inherit}.test-clock[data-state=warning]{--clock-color:#b85a08}.test-clock[data-state=critical]{--clock-color:#dc4444}.test-clock progress{display:block;height:7px;width:100%;accent-color:var(--clock-color);margin-top:3px}.test-clock progress::-webkit-progress-value{background:var(--clock-color)}.test-clock progress::-moz-progress-bar{background:var(--clock-color)}
+@media(max-width:700px){.live-short .test-clock{padding:3px 8px}.live-short .test-clock strong{font-size:1rem}.live-short .test-clock progress{height:4px}}

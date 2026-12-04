@@ -1,9 +1,9 @@
-RECALL 1.5.1 — VOCABULARY CORRECTION
+RECALL 1.5.3 — VOCABULARY CORRECTION
 
 INSTALL
 1. Export a backup from Settings on the current site.
 2. Extract the ZIP and upload all files inside Recall to the existing repository root, replacing same-named files. Commit to main.
-3. Refresh after GitHub Pages deployment. Look for Version 1.5.1.
+3. Refresh after GitHub Pages deployment. Look for Version 1.5.5.
 
 CHANGES
 - English to French is the initial vocabulary practice direction, including one-time migration of previous settings; subsequent explicit choices persist.
@@ -14,3 +14,11 @@ CHANGES
 
 TESTING
 See TEST-REPORT.txt. Actual Chromium UI exercised using inlined release scripts and simulated localStorage; physical iPhone Safari, production hosting and a full linguistic audit of all entries have not been tested.
+
+1.5.3: Vocabulary grading accepts omitted articles, accents, apostrophes, hyphens and spacing differences in tests and adaptive practice. Canonical answers retain correct spelling. Grammar and conjugation grading unchanged.
+
+1.5.3: Typo distance now compares normalized vocabulary forms, so ignored formatting and optional articles do not consume typo tolerance. Minor mistakes retain existing scoring.
+
+1.5.4: Vocabulary typos within selected tolerance now earn full credit and normal mastery gains. Grammar and conjugation grading unchanged. Prior results are not rescored.
+
+1.5.5: Adaptive vocabulary typo tolerance: 1–4 letters exact, 5–12 one edit, 13+ two edits. Length excludes optional leading articles and ignored formatting. Existing positive tolerance settings enable adaptive mode; zero remains exact letters only (formatting still optional). Accepted typos receive full credit. Grammar and conjugation grading unchanged.

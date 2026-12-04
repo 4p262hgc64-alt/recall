@@ -1,15 +1,1 @@
-RECALL 1.5.1 — TEST REPORT
-- All JS files passed Node syntax checks.
-- Engine accent equality checks passed for the/thé, etre/être, garcon/garçon and ou/où; strict grammar/conjugation default still treats them as minor.
-- Chromium mobile viewport (390x844), actual UI scripts and CSS, simulated localStorage:
-  * Default English -> French; all 31 level test buttons render.
-  * All 31 levels have no duplicate verb infinitives within each new test list.
-  * Level 1 includes venir/to come, not elle vient/she comes.
-  * English -> French level 1: 42/46 correct passed with omitted accents; entered literal the and verified correct event. No French -> English pass required.
-  * French -> English level 2: 43/48 failed, 44/48 passed, no English -> French pass required.
-  * Adaptive vocabulary practice accepted literal the for thé as correct.
-  * Completion persisted across simulated reload; explicit direction changes persisted after upgrade.
-  * Seeded 1.5 passing score 45/50 and mastery score 97 retained; old score denominator retained. English -> French migration worked.
-  * Settings, grammar and conjugation tabs opened without uncaught page errors.
-  * 142 test answers submitted across three test runs, plus adaptive practice answer.
-- Not tested: physical iPhone Safari, production GitHub deployment, full linguistic audit, real backup picker, and all possible user-defined answer overrides.
+Recall 1.5.5: 29 Node assertions passed covering 4/5 and 12/13 letter thresholds, ignored articles and punctuation, both languages, exact mode, existing known-answer guard, strict grammar accent handling and mastery gain. All JS syntax checks passed. Practice and test both call shared engine grade. No browser UI or production deployment tests repeated.

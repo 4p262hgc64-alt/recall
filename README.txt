@@ -1,3 +1,7 @@
+Recall 1.9.1 — English-to-French
+
+Vocabulary practice and tests use English prompts and French answers only. Custom cards use the same direction. Grammar and verb exercises are unchanged. Background customization has a separate live preview; flashcard preview is independent. Pets are larger in practice and compact when screen space is limited. Existing medals and shards are retained. Historical French-to-English records are kept for backup and achievement recovery, but not used for active vocabulary mastery. Unfinished sessions in removed directions are ended.
+
 RECALL 1.9 — CLEAN STUDY
 
 Open index.html or upload the files in this folder to your GitHub Pages repository.

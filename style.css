@@ -137,3 +137,13 @@ nav button{font-weight:600;min-height:42px}
   #app.live-short .clean-card .answerform button{min-height:34px}
   .conjtable th,.conjtable td{padding:8px 10px;font-size:14px}
 }
+
+/* 1.9.1: separate background and flashcard previews */
+#background-preview-panel{display:none}
+.preview-column[data-preview-tab="look-background"] #background-preview-panel{display:block}
+.preview-column[data-preview-tab="look-background"] > :not(#background-preview-panel){display:none!important}
+#backgroundpreview{display:block;width:100%;height:clamp(155px,28vh,320px);min-height:155px;margin-top:8px;border-radius:12px;border:1px solid var(--line);overflow:hidden;max-height:none}
+.preview-column[data-preview-tab="look-card"] #lookpreview{background:var(--bg)!important;background-image:none!important}
+.preview-column[data-preview-tab="look-card"] #lookpreview::before{content:none!important}
+.preview-column[data-preview-tab="look-interface"] #previewflip,.preview-column[data-preview-tab="look-interface"] #previewstate,.preview-column[data-preview-tab="look-interface"] #fixcontrast,.preview-column[data-preview-tab="look-interface"] #contrastnote{display:none!important}
+.preview-column[data-preview-tab="look-saved"]{display:none}

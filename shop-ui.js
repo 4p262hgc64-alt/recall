@@ -19,6 +19,7 @@ function applyShopAppearance(){let h=document.querySelector('aside h1');if(h)h.i
 function customize(){
  $('#app').innerHTML=`<h2>Customize</h2><p class="muted">All designs are free.</p>${appearanceMarkup()}`;
  const controls=$('.look-controls'),sections=[...controls.querySelectorAll('.look-section')],nav=controls.querySelector('.look-jump');nav.classList.add('customize-tabs');
- function show(id){for(const section of sections)section.hidden=section.id!==id;for(const b of nav.querySelectorAll('button')){b.classList.toggle('primary',b.dataset.lookJump===id);b.setAttribute('aria-pressed',String(b.dataset.lookJump===id))}}
+ const column=$('.preview-column');column.insertAdjacentHTML('afterbegin','<div id="background-preview-panel"><strong>Background preview</strong><div id="backgroundpreview" class="lookpreview study-surface" role="img" aria-label="Current study background"></div></div>');
+ function show(id){column.dataset.previewTab=id;let state=$('#previewstate');state.querySelector('[value=menu]').hidden=id!=='look-interface';state.querySelector('[value=menu]').disabled=id!=='look-interface';if(id==='look-interface'){state.value='menu';state.onchange()}else if(id==='look-card'&&state.value==='menu'){state.value='front';state.onchange()}for(const section of sections)section.hidden=section.id!==id;for(const b of nav.querySelectorAll('button')){b.classList.toggle('primary',b.dataset.lookJump===id);b.setAttribute('aria-pressed',String(b.dataset.lookJump===id))}}
  bindAppearance();nav.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.lookJump));show('look-background');
 }

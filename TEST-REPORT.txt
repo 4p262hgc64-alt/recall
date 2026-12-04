@@ -1,5 +1,10 @@
-Recall 1.5.8 — contextual vocabulary audit
-Base: 1.5.7. Compared the existing contextual audit and original export mapping, corrected additional questionable glosses, and verified final package.
-181 personal entries changed. All 3,372 raw entries, existing IDs, source ranks and level assignments retained; all 1,852 extra vocabulary entries unchanged. All entries have nonempty prompts and answers. Deduplication of identical infinitives in the same level may change the effective question count. Reverse-answer lookup for personal levels excludes extra-only vocabulary. Existing personal synonyms and custom overrides remain supported.
-All JavaScript files passed node --check. Chromium mobile viewport 390x844, actual release scripts and CSS with simulated localStorage: verified est/être, bleu, avocat, neuf, batterie in both practice item directions; Level 1 has no east prompt; submitted all 46 Level 1 reverse test answers and earned 100%; seeded prior Gold retained; no uncaught page errors. Existing medal scoring and grading engine unchanged. Old test results are not retroactively rescored.
-Limitations: context-based judgments are not official Duolingo lesson metadata and cannot guarantee every individual learned sense. Not every translation independently validated; physical Safari, production deployment, actual backup round trip and full migration of private data not tested.
+RECALL 1.5.9 — MOBILE STUDY & LEVEL PROGRESS
+Base: Recall-v1.5.8.zip.
+Chromium/Playwright with actual release HTML, scripts and CSS, simulated localStorage, mobile touch and desktop viewports.
+PASS Best-test progress 100% (46/46), 91.7% (44/48 with lower opposite-direction score), 0% attempted, and untested state; extra library has no test bar. Gold styling preserved. No mastery counts on level cards.
+PASS Mobile 390x844 and reduced viewport 390x450: input node and focus retained after adaptive-practice feedback and after three consecutive level-test touch submissions; page and internal scroll stay at zero and answer field remains visible. Menu preserves session, tools expand, and ending a test exits study layout.
+PASS Shared grammar/conjugation practice retains input focus after feedback.
+PASS Desktop 1280x900 practice and tools accessible; responsive width transitions tested.
+PASS 375x812 reduced to 375x350 with oversized custom card and long synthetic prompt: only inner study surface scrolls as necessary; answer and submit remain visible, document scroll stays zero.
+PASS No uncaught page errors during these runs. All JS files pass node --check. Engine, vocabulary, grammar, references and other curriculum files identical to 1.5.8; no changes to data schema or grading.
+Limitations: resized viewport simulates keyboard space, not an actual iOS software keyboard; physical iPhone Safari, browser address-bar behavior and live deployment are unverified. Very long cards may require internal scrolling. Existing scores remain untouched.

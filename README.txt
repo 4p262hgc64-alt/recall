@@ -1,9 +1,9 @@
-RECALL 1.5.8 — CONTEXTUAL VOCABULARY AUDIT
+RECALL 1.5.9 — MOBILE STUDY & LEVEL PROGRESS
 
 INSTALL
 1. Export a backup from Settings on the current site.
 2. Extract the ZIP and upload all files inside Recall to the existing repository root, replacing same-named files. Commit to main.
-3. Refresh after GitHub Pages deployment. Look for Version 1.5.8.
+3. Refresh after GitHub Pages deployment. Look for Version 1.5.9.
 
 CHANGES
 - English to French is the initial vocabulary practice direction, including one-time migration of previous settings; subsequent explicit choices persist.
@@ -28,3 +28,5 @@ See TEST-REPORT.txt. Actual Chromium UI exercised using inlined release scripts 
 1.5.7: One medal per vocabulary level, based on its best valid test in either direction. Bronze >=90%, Silver >=95%, Gold exactly 100%. Higher medals replace lower ones; lower retakes never remove a medal. Previous valid tests automatically qualify. Missed answers appear immediately; expand Review all answers for every original response and standard answer. Existing grading and storage format unchanged.
 
 1.5.8: Corrected context-specific personal vocabulary senses and selected verb forms. Personal reverse answers no longer inherit entries from the optional extra library. Existing IDs, source ranks, level assignments, mastery records and historical test medals are retained; resumed tests refresh unanswered questions. Contextual decisions are inferred from the export and neighboring vocabulary, not a verified Duolingo lesson history.
+
+1.5.9: Green level bars show best valid test percentage across either direction; no mastery counts on level cards. Underlying mastery remains in Statistics and adaptive practice. Mobile live study uses the visual viewport and a persistent answer input, with compact controls and an expandable tools section. Menu returns to Overview without deleting the session. Oversized content can scroll inside the study surface.

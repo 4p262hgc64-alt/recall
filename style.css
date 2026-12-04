@@ -88,3 +88,6 @@ body{background:var(--bg)!important;background-image:none!important}
 .study .flash.panel.correct{--feedback-fill:#d7f5df;--feedback-ink:#164e32;--feedback-border:#239353}
 .study .flash.panel.wrong{--feedback-fill:#ffe0e1;--feedback-ink:#7f1d28;--feedback-border:#c43f4f}
 .study .flash.panel.minor{--feedback-fill:#fff0ca;--feedback-ink:#684400;--feedback-border:#b88314}
+
+/* Obsolete practice intensity controls are retained internally for old preferences. */
+label[hidden],button[hidden]{display:none!important}

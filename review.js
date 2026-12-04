@@ -1,0 +1,9 @@
+/* Finite retrieval practice and day-spaced review, derived from saved answer history. */
+const RecallReview=(()=>{
+ const DAY=86400000, intervals=[1,3,7,14,30,60];
+ function state(items,events){const map=new Map(items.map(i=>[i.key,{item:i,seen:0,missed:false,misses:0,streak:0,last:-1,due:0}]));events.forEach((e,n)=>{let r=map.get(e.key);if(!r)return;r.seen++;r.last=n;if(e.kind==='correct'){r.streak++;r.due=n+1+8+(r.misses%5)}else{r.missed=true;r.misses++;r.streak=0;r.due=n+1+Math.max(2,5-r.misses)}});return [...map.values()].map(r=>({...r,clear:r.streak>=(r.missed?2:1)}))}
+ function schedule(history,now=Date.now()){let map=new Map();for(const e of history){if(!e.key||!Number.isFinite(e.at))continue;let r=map.get(e.key)||{stage:-1,due:0,lastSuccess:0,wrong:false,last:0};if(e.kind==='correct'){if(r.wrong||r.stage<0){r.stage=0;r.lastSuccess=e.at;r.due=e.at+DAY}else if(e.at>=r.due){r.stage=Math.min(r.stage+1,intervals.length-1);r.lastSuccess=e.at;r.due=e.at+DAY*intervals[r.stage]}r.wrong=false}else{r.stage=-1;r.due=e.at;r.wrong=true}r.last=e.at;map.set(e.key,r)}return map}
+ function weak(i,plan,now=Date.now()){let r=plan.get(i.key);return !!r&&(r.wrong||r.due<=now)}
+ function pick(items,events,records={},rng=Math.random,plan=new Map()){let rows=state(items,events),unseen=rows.filter(r=>!r.seen),pending=rows.filter(r=>r.seen&&!r.clear),due=pending.filter(r=>r.due<=events.length).sort((a,b)=>a.due-b.due||a.last-b.last);if(due.length)return due[0].item;if(unseen.length){let priority=unseen.filter(r=>weak(r.item,plan)||(!plan.has(r.item.key)&&records[r.item.key]?.misses>0&&!records[r.item.key]?.streak));let pool=priority.length?priority:unseen;return pool[Math.floor(rng()*pool.length)].item}return pending.sort((a,b)=>a.last-b.last||a.due-b.due)[0]?.item||null}
+ return {state,pick,schedule,weak};
+})();

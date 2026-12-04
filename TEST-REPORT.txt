@@ -1,9 +1,9 @@
-Recall 1.6.4 — verification
-PASS: 1,201 active personal vocabulary items; all 31 levels nonempty.
-PASS: 1,201 unique normalized forward prompts and 1,201 unique normalized reverse prompts globally, not merely per level. No exact French form shared between active entries.
-PASS: Actual startLevelTest generated all 62 directional test sets, with unique normalized prompts, nonempty answers, and expected counts.
-PASS: 3,372 raw IDs retained; all IDs unique; 1,852 optional extra entries retained.
-PASS: Actual ruzz.json and Gold recovery record loaded in JS VM; Level 1 Gold and Level 2 Silver preserved; historical 46-question denominator preserved; lower retake and reload do not downgrade Gold.
-PASS: Excluded grammar token omitted from old practice selection. Dedup migration version bumped to rerun on old saves; raw learning records retained.
-PASS: 10,024 grammar exercises retained; grammar13.js and grading engine unchanged; all JS syntax checks passed.
-LIMITATIONS: Node VM simulated storage and stub DOM, not an interactive browser or physical iPhone test. Semantic review is editorial, not a proof of absence of all semantic overlap. Individual grammar coverage not verified. Existing in-progress tests retain old questions; start a new test. User-edited vocabulary and optional extra words are outside the global uniqueness guarantee. Live deployment not verified.
+Recall 1.6.5 — verification
+PASS 40-item simulation: 8 initial mistakes, 56 total answers, no repetitions of first-attempt correct items; retries interleaved with unseen items.
+PASS repeated misses shorten retry interval; correct recovery receives a longer confirmation gap.
+PASS day-based schedule: early correct response does not postpone review; spaced success advances interval; lapse resets interval; new cards excluded from weak-only.
+PASS mobile-sized Chromium UI with simulated localStorage: first pass, targeted retries, completion, optional missed-only continuation, navigation resume, all four practice modes, weak-only filtering. No page errors.
+PASS all 62 generated level tests have unique normalized prompts, nonempty answers and correct counts.
+PASS existing Gold and Silver with actual saved backup and recovery record, historical denominator retained, lower retake does not downgrade Gold.
+PASS vocabulary.js, engine.js and grammar13.js byte-for-byte unchanged from 1.6.4.
+Limitations: mobile-sized browser simulation is not physical iPhone Safari or actual GitHub Pages deployment. The intervals are heuristic, not empirically optimized for this app. When too few pending items remain, retry gaps shrink rather than repeating cleared items or requiring idle waits. Existing skip-known preferences now select weak/due-only practice.

@@ -1,0 +1,79 @@
+Recall 1.6.3 — standalone grammar exclusions
+72 active targets excluded; raw vocabulary IDs retained.
+
+Level  1 | un | one
+Level  1 | je | I
+Level  1 | une | a
+Level  1 | de | of
+Level  1 | à | to
+Level  2 | il | he
+Level  2 | elle | she
+Level  2 | avec | with
+Level  2 | ma | my (feminine)
+Level  2 | mon | my (masculine)
+Level  2 | dans | in
+Level  3 | tu | you (singular informal)
+Level  3 | ton | your
+Level  3 | ta | your
+Level  3 | pour | for
+Level  5 | le | the
+Level  5 | la | the
+Level  5 | j' | I (before a vowel)
+Level  5 | d' | of
+Level  5 | l' | the
+Level  5 | sur | on
+Level  5 | vous | you
+Level  6 | votre | your
+Level  6 | nous | we
+Level  6 | des | some
+Level  7 | en | in
+Level  7 | mes | my (plural)
+Level  7 | ils | they (masculine or mixed)
+Level  7 | elles | they (feminine)
+Level  7 | les | the
+Level  8 | au | to the
+Level  8 | notre | our
+Level  9 | du | some
+Level  9 | ne | not (with a negative word)
+Level  9 | n' | not (with a negative word)
+Level  9 | tout | all
+Level 10 | on | we
+Level 11 | ce | this
+Level 11 | ces | these
+Level 11 | cette | this
+Level 11 | cet | this
+Level 11 | ça | this
+Level 12 | quel | which
+Level 12 | quelle | which
+Level 12 | toi | you
+Level 12 | moi | me
+Level 12 | lui | him
+Level 13 | eux | themselves
+Level 13 | tous | all
+Level 13 | toutes | all
+Level 14 | de la | some
+Level 14 | de l' | some
+Level 14 | par | by
+Level 17 | vos | your
+Level 17 | nos | our
+Level 18 | s' | oneself
+Level 18 | sa | his
+Level 18 | son | his
+Level 18 | ses | his
+Level 18 | tes | your
+Level 18 | leur | their
+Level 18 | toute | whole
+Level 18 | leurs | their (plural)
+Level 19 | qu' | that
+Level 19 | quelles | which
+Level 19 | quels | which
+Level 20 | pas | not
+Level 22 | me | me
+Level 22 | te | you
+Level 22 | se | oneself
+Level 23 | que | that
+Level 23 | aux | to the
+
+Remaining per-level counts: 41, 42, 43, 39, 38, 43, 38, 36, 39, 42, 40, 39, 38, 39, 37, 40, 41, 40, 37, 41, 41, 42, 42, 46, 43, 48, 47, 44, 45, 44, 18
+
+Distinct lexical prompts clarified: mieux (better, adverb), meilleur (better, adjective), lessive (laundry detergent), linge (laundry, clothes or linens), lieu (venue), place (seat).

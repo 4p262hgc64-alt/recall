@@ -1,0 +1,154 @@
+Recall 1.6.4 — semantic vocabulary audit
+Base: 1.6.3, 1,253 active entries. Final: 1,201 active entries in 31 levels.
+8 redundant variant entries consolidated; 44 redundant or grammar-focused combinations excluded. Original raw entries and IDs remain stored.
+Editorial rule: preserve distinct lexemes and idiomatic expressions; combine transparent same-lexeme variants, remove grammatical combinations where appropriate, and clarify repeated English prompts.
+
+CONSOLIDATIONS
+s’il vous plaît (rank 6) / s'il te plaît (rank 323) → first entry retained
+excusez-moi (rank 68) / excuse-moi (rank 105) → first entry retained
+le professeur (rank 192) / prof (rank 445) → first entry retained
+le restaurant (rank 159) / resto (rank 1317) → first entry retained
+pause (rank 269) / une pause (rank 760) → first entry retained
+autre (rank 378) / autres (rank 541) → first entry retained
+personne (rank 723) / une personne (rank 1284) → first entry retained
+toute seule (rank 1080) / tout seul (rank 1081) → first entry retained
+
+EXCLUSIONS (raw IDs retained)
+55: ma sœur — my sister
+56: ma nièce — my niece
+60: ma tante — my aunt
+61: mon fils — my son
+62: mon frère — my brother
+97: avec moi — with me
+132: parce qu'il — because he; because it; since he
+137: parce qu'elle — because she; since she; as she
+291: au café — at the café
+295: au chocolat — chocolate
+362: à l'hôtel — at the hotel
+366: être perdu — be lost
+373: loin de — far from
+431: à la maison — at home
+452: à la télé — on TV
+468: et moi — and me
+471: tous les — every
+587: du temps — some time
+624: beaucoup de — a lot of; much; many
+697: du sport — some sports
+698: du yoga — yoga
+727: de l'après-midi — in the afternoon
+736: du matin — in the morning
+741: du soir — in the evening
+778: quelques — a few; some; several
+808: au printemps — in spring
+829: au téléphone — on the phone
+897: est-ce que — question marker; do; does; is; are
+900: avant de — before
+962: qu'est-ce que — what; what is; what does
+968: il n'y a — there is not; there are not (with a negative word); there isn't; there aren't
+1025: quel est — what is; which is; what's
+1049: mal à la — pain in the; ache in the; hurts (feminine body part)
+1053: mal au — pain in the; ache in the; hurts (masculine body part)
+1099: quelque chose de — something (followed by an adjective); something
+1154: assez de — enough
+1159: trop de — too much; too many
+1167: un peu de — a bit of; a little
+1208: cette année — this year
+1267: le mois de — the month of
+1280: au mois de — in the month of; during the month of; in
+1321: content de — happy
+1416: changer de — change; switch
+1487: demander à — to ask; ask; to ask someone
+
+CONTEXTUAL PROMPTS
+3: madame → madam / ma’am (form of address)
+1366: dame → lady
+5: bonjour → hello / good morning
+783: allô → hello (on the telephone)
+43: habiter → to reside / live somewhere
+1021: vivre → to live / be alive
+49: amusant → amusing
+872: drôle → funny / humorous
+66: le chapeau → hat (general or brimmed)
+1357: bonnet → beanie / knitted hat
+68: excusez-moi → excuse me (polite request or apology)
+147: pardon → pardon / excuse me (brief apology)
+639: désolé → sorry (expressing regret)
+80: super → great / super
+425: génial → fantastic / brilliant
+111: attention → watch out / be careful
+1265: prudent → cautious / careful
+117: en retard → late (not on time)
+594: tard → late (at a late time)
+123: content → pleased / glad
+993: heureuse → happy / joyful
+124: grand → big / tall
+896: gros → big / bulky
+127: parce que → because (introducing a reason)
+913: car → for / because (explaining a reason)
+142: il y a → there is / there are (existence)
+200: voilà → here is / there you go
+146: salut → hi / bye (informal greeting)
+1511: coucou → hi there (affectionate greeting)
+151: copain → buddy / pal
+228: l’ami → friend
+165: connaître → to be familiar with / know someone
+770: savoir → to know a fact / know how
+184: étudier → to study (a subject)
+1201: réviser → to revise / review for a test
+191: l’étudiant → university student
+1197: élève → school pupil / student
+360: la gare → train station
+915: station → station (e.g. metro station)
+374: enfin → at last / finally
+1114: finalement → finally / in the end
+382: entreprise → company / business
+1340: boutique → boutique / small shop
+412: ce soir → this evening / tonight
+1338: cette nuit → tonight (during the night)
+474: le soir → evening (time of day)
+617: soirée → evening (duration or event)
+475: nul → lousy / rubbish
+633: mauvais → bad / poor
+550: gratuit → free of charge
+785: libre → free / available (not occupied)
+551: ticket de caisse → checkout receipt
+917: ticket → ticket (e.g. admission)
+600: partir → to depart / set off
+1223: laisser → to leave something behind / let
+1429: quitter → to leave a place or person / quit
+606: le jour → day (calendar unit)
+1062: journée → day (as a period of time)
+620: an → year (counting years)
+1132: l’année → year (as a period of time)
+632: truc → thing / stuff (informal)
+1033: la chose → thing / object
+696: fois → time / occasion (number of occurrences)
+800: le temps → time / weather
+788: la seconde → second (unit of time)
+1135: deuxième → second / 2nd (ordinal)
+793: alors → so / then (connecting ideas)
+1334: tellement → so / so much (intensity)
+842: d'abord → first / to begin with (adverb)
+934: premier → first / 1st (ordinal)
+853: léger → lightweight / not heavy
+1239: lumière → light (illumination)
+951: énorme → enormous / huge
+1179: immense → immense / vast
+986: dedans → inside (adverb)
+1466: à l'intérieur → in the interior / inside
+1030: réfléchir → to reflect / think something over
+1245: penser → to think / have an opinion
+1051: grave → serious / grave (a problem)
+1206: sérieux → serious / earnest (a person)
+1115: magnifique → magnificent / gorgeous
+1404: merveilleux → marvelous / wonderful
+1128: changer → to change / alter
+1169: évier → kitchen sink
+1228: lavabo → bathroom sink / washbasin
+1183: touriste → tourist (person)
+1478: touristique → touristy / related to tourism (adjective)
+1490: appareil photo → camera (for still photos)
+1510: caméra → video camera
+
+LIMITATIONS
+Semantic classification is editorial. Related but distinct words, register differences, and meaningful fixed phrases remain where appropriate. The original export does not document exact lesson contexts. No exhaustive guarantee of semantic non-overlap or individual grammar coverage.

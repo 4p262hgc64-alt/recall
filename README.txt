@@ -1,3 +1,9 @@
+Recall 1.6.4 — semantic vocabulary review
+Consolidates transparent variants and excludes redundant grammatical combinations; preserves all raw IDs and historical medals. Start a new test after updating.
+
+Recall 1.6.3 — vocabulary and grammar separation
+Standalone grammatical tokens excluded from personal vocabulary practice and tests; raw IDs, records, grammar library and historical achievements retained. Distinct lexical meanings receive clearer prompts. Existing unfinished tests retain their question list; start a new test for the updated curriculum.
+
 Recall 1.6.2 — curriculum deduplication
 One active target per French lexical item, earliest level retained; distinct French words stay separate. Historical scores and raw IDs are preserved.
 
@@ -6,7 +12,7 @@ RECALL 1.6.1 — CONSISTENT PRACTICE DEFAULTS
 INSTALL
 1. Export a backup from Settings on the current site.
 2. Extract the ZIP and upload all files inside Recall to the existing repository root, replacing same-named files. Commit to main.
-3. Refresh after GitHub Pages deployment. Look for Version 1.6.1.
+3. Refresh after GitHub Pages deployment. Look for Version 1.6.3.
 
 CHANGES
 - English to French is the initial vocabulary practice direction, including one-time migration of previous settings; subsequent explicit choices persist.

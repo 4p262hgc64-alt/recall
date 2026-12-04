@@ -1,9 +1,9 @@
-RECALL 1.5.10 — ACHIEVEMENT PROTECTION & FEEDBACK
+RECALL 1.5.12 — SIMPLIFIED FEEDBACK
 
 INSTALL
 1. Export a backup from Settings on the current site.
 2. Extract the ZIP and upload all files inside Recall to the existing repository root, replacing same-named files. Commit to main.
-3. Refresh after GitHub Pages deployment. Look for Version 1.5.10.
+3. Refresh after GitHub Pages deployment. Look for Version 1.5.12.
 
 CHANGES
 - English to French is the initial vocabulary practice direction, including one-time migration of previous settings; subsequent explicit choices persist.
@@ -32,3 +32,5 @@ See TEST-REPORT.txt. Actual Chromium UI exercised using inlined release scripts 
 1.5.9: Green level bars show best valid test percentage across either direction; no mastery counts on level cards. Underlying mastery remains in Statistics and adaptive practice. Mobile live study uses the visual viewport and a persistent answer input, with compact controls and an expandable tools section. Menu returns to Overview without deleting the session. Oversized content can scroll inside the study surface.
 
 1.5.10: Durable best scores per level signature and direction, merged on save and backup restore. Practice feedback uses green/red/amber card colors, with defaults 2000/3500/3000 ms; previous default values migrate, other custom timings remain. Level tests still reveal answers at the end.
+
+1.5.12: Two feedback outcomes; defaults 1500/2500 ms. Historical minor events remain intact.

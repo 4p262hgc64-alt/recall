@@ -1,6 +1,8 @@
-RECALL 1.8 — PET COMPANIONS
+RECALL 1.8.1 — MYSTERY COMPANIONS
 
-New: 200 pets (40 species, five color variants), equip one pet beside Recall and on flashcards. All background and card design controls are free in the separate Customize page. Old cosmetic purchases are retired; their net shard spending is automatically refunded, including an unfinished purchase, minus prior resale proceeds. Existing medals, study history and free saved designs are retained. Chest odds, prices, resale and timed-test rewards remain unchanged.
+New in 1.8.1: redesigned pet artwork, stronger visual rarity progression, owned-only collection and removal of the redundant background preset picker. Existing pet IDs, balances, odds and ownership unchanged.
+
+From 1.8: 200 pets (40 species, five color variants), equip one pet beside Recall and on flashcards. All background and card design controls are free in the separate Customize page. Old cosmetic purchases are retired; their net shard spending is automatically refunded, including an unfinished purchase, minus prior resale proceeds. Existing medals, study history and free saved designs are retained. Chest odds, prices, resale and timed-test rewards remain unchanged.
 
 Appearance moved to Shards & collection → Customize. Select unlocked cosmetics by slot, choose a menu theme, or open Advanced customization & saved designs. Settings keeps learning preferences (seconds), reduced motion, and backups. Previous free designs remain saved.
 

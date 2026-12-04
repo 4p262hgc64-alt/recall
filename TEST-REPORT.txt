@@ -1,9 +1,10 @@
-Recall 1.8 — Pet companions and free customization
+Recall 1.8.1 — Mystery Companions
 
-PASS: 200 unique pet IDs and names; 40 species x five color variants; rarity counts 70/55/35/25/15.
-PASS: legacy purchase migration restores net chest spending (including pending purchase, less prior duplicate proceeds), preserves any pre-existing excess balance; migration is idempotent; old backup cannot reset current pet receipts in tested sequence.
-PASS: deterministic chest open, equip, duplicate detection, mandatory sale, no double sale, recovery of settled receipt. Chest probabilities, prices, animation code and resale values retained from 1.7.3.
-PASS: mobile Chromium with simulated localStorage: legacy purchase refund, chest open with reduced motion, equipping, all 200 pet cards, pet in logo and shared flashcard markup preview, separate customization tabs, card text color, random card, Settings shortcut, duplicate sale, reload persistence, unequip; no page errors. Screenshots captured from this test.
-PASS: 62 generated directional vocabulary tests, unique normalized prompts, nonempty answers and correct counts; Gold/Silver preservation with historical denominator and lower retake; excluded grammar token omitted from old practice selection; half-shard Gold, timed Bronze/Silver/Gold top-ups, repeat medal, directions, reload/recovery.
-PASS: JavaScript syntax checks.
-Limitations: procedural SVG companions with shared anatomy and palette variants, not 200 independently illustrated assets. Physical iPhone, each species illustration, full-motion animations, and every manual customization control not exhaustively tested. No live deployment. Local-only storage; divergent backup receipt histories are not merged.
+PASS: existing shop.js is byte-identical to 1.8; 200 pet IDs and names, 70/55/35/25/15 rarity distribution, chest odds/prices/resale, ownership receipts and migration behavior unchanged.
+PASS: all 200 redesigned vector pets rendered in Chromium, unique accessible labels and gradient IDs, nonempty geometry and no browser console errors. Private contact sheet of all 40 species visually reviewed. Common/rare have species-specific silhouettes; epic adds fantasy anatomy/armor; legendary gold detailing and crests; mythic individual cosmic forms and orbit motifs. Five palette variants per species remain.
+PASS: mobile-sized Chromium with simulated localStorage: one owned pet means one collection card; no all-pets selector; unowned names absent; direct unowned preview request rejected; empty rarity filter; unlocked pet still equips beside logo and on flashcard; duplicate sale, refund and reload persistence; unequip. No page errors.
+PASS: background preset heading and grid removed; background surprise and gradient pattern control remain functional. Flashcard color, randomizer, customization tabs and Settings shortcut tested.
+PASS: all 62 directional vocabulary tests (question counts, unique normalized prompts, nonempty answers, 3 seconds per word), old medal denominator and lower retake retention, grammar exclusions, timed/untimed reward top-ups, reload and recovery.
+PASS: shop migration and economy tests (legacy net refund including pending purchase, idempotence, open, equip, duplicate, settlement, old backup recovery).
+PASS: JavaScript syntax checks and ZIP integrity.
+Limitations: art is original procedural vector illustration, not 200 independent paintings; five color variants per species remain. Browser UI hides locked pets, but technically curious users can inspect the local client source. Physical iPhone and every individual customization control not exhaustively tested. No live deployment performed.

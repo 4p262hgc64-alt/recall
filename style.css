@@ -95,3 +95,45 @@ label[hidden],button[hidden]{display:none!important}
 /* Timed level tests */
 .test-clock{--clock-color:#16834a;color:var(--clock-color);padding:6px 10px;border:1px solid currentColor;border-radius:10px;background:var(--panel);font-variant-numeric:tabular-nums}.test-clock strong{font-size:1.25rem}.test-clock small{color:inherit}.test-clock[data-state=warning]{--clock-color:#b85a08}.test-clock[data-state=critical]{--clock-color:#dc4444}.test-clock progress{display:block;height:7px;width:100%;accent-color:var(--clock-color);margin-top:3px}.test-clock progress::-webkit-progress-value{background:var(--clock-color)}.test-clock progress::-moz-progress-bar{background:var(--clock-color)}
 @media(max-width:700px){.live-short .test-clock{padding:3px 8px}.live-short .test-clock strong{font-size:1rem}.live-short .test-clock progress{height:4px}}
+
+/* 1.9 — calmer, simpler screens; preserve all saved appearance variables. */
+:root{--section-gap:16px}
+main>h2{font-size:clamp(24px,4vw,30px);letter-spacing:-.7px;margin:0 0 10px;line-height:1.2}
+main>h2+p.muted{margin:0 0 14px;line-height:1.5}
+main>.panel{margin:var(--section-gap) 0;padding:20px}
+.panel h3{margin:0 0 12px;letter-spacing:-.25px}
+.panel p{line-height:1.5}
+nav button{font-weight:600;min-height:42px}
+.metric small{line-height:1.3;font-size:13px}.metric strong{font-variant-numeric:tabular-nums}
+.material{margin:8px 0;padding:12px;border-color:var(--line)}
+.material-toggle,.level-row{line-height:1.35}
+.material-ref{font-size:12px;line-height:1.4}
+.level-group>summary{padding:10px 2px;cursor:pointer}
+.level-score{margin:8px 0}.level-score-label{font-variant-numeric:tabular-nums}
+/* Conjugation reference tables: stable columns, clear headers, touch-readable. */
+.conjtable{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0 20px;font-size:15px}
+.conjtable th,.conjtable td{text-align:left;padding:10px 12px;line-height:1.4;overflow-wrap:anywhere;border:0;border-bottom:1px solid var(--line)}
+.conjtable thead th{font-size:12px;color:var(--muted);font-weight:650;background:var(--bg)}
+.conjtable th:first-child{width:32%}.conjtable tbody th{font-weight:600;color:var(--muted)}.conjtable tbody tr:last-child>*{border-bottom:0}
+.conjtable tbody tr:nth-child(even){background:color-mix(in srgb,var(--panel) 72%,var(--bg))}
+/* Card content: prompt, answer, submit; reserve the user's card size but remove dead footer space. */
+.study .clean-card.flash.panel{justify-content:flex-start;gap:clamp(10px,2vw,18px);min-height:var(--card-min);}
+.clean-card .card-top{min-height:30px;flex-shrink:0;justify-content:space-between}
+.clean-card .card-top small:empty{display:none}.clean-card .card-top .card-pet{margin-left:auto}
+.clean-card .card-top:has(small:empty):not(:has(.pet-art)){display:none}
+.clean-card .prompt{flex:1;align-content:center;min-height:72px;white-space:normal;overflow-wrap:break-word}
+.clean-card .prompt small{font-size:14px;font-weight:400}
+.clean-card.grammar-card .prompt{font-size:min(var(--card-size),7.5vw,42px);line-height:1.3}
+.clean-card .status:empty{display:none}.clean-card .answerform{margin-top:0}.clean-card .answerform button{min-height:44px}
+.clean-card .status{min-height:0;line-height:1.35}.clean-card .status small{font-size:12px}
+.lookpreview .clean-card .prompt{min-height:50px}.lookpreview .clean-card .answerform button{min-height:32px}
+@media(max-width:700px){
+  main{padding:14px}main>.panel{padding:14px;margin:12px 0}aside{padding:12px 14px}nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}nav button{min-height:38px;font-size:11px;padding:7px 3px;text-align:center;white-space:normal;line-height:1.15}
+  .metric{padding:9px}.metric small{font-size:11px}.metric strong{font-size:19px}
+  #app.live-active .live-study>.clean-card.flash.panel{min-height:min(var(--card-min,345px),max(0px,calc(var(--live-height,100dvh) - 150px)));gap:10px;margin:auto 0;padding:14px}
+  #app.live-short .live-study>.clean-card.flash.panel{min-height:0;gap:6px;padding:10px}
+  #app.live-short .clean-card .card-top{min-height:22px}.clean-card .card-top .card-pet{flex-shrink:0}
+  #app.live-short .clean-card .prompt{min-height:35px;font-size:min(var(--card-size),7.5vw,30px)}
+  #app.live-short .clean-card .answerform button{min-height:34px}
+  .conjtable th,.conjtable td{padding:8px 10px;font-size:14px}
+}

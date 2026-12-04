@@ -1,2 +1,11 @@
-Recall 1.5.14 — plain-language interface review
-Chromium mobile-sized viewport (390x844): all eight navigation pages rendered; no uncaught page errors. All four practice modes displayed updated labels, defaulted to learning from past practice, and retained an explicit disabled preference. Feedback defaults 1500/2500 ms and achievement-only restoration control verified. All JS syntax checks passed. Engine, vocabulary, grammar/content/reference files and CSS byte-identical to 1.5.13. Function names, element IDs and static option values unchanged. No end-to-end achievement restoration or physical iPhone testing repeated for this text-only release.
+Recall 1.6 — verification
+PASS: Fresh profile has zero vocabulary levels selected, including extra vocabulary.
+PASS: Select all selects 31 regular levels; Clear selection selects none.
+PASS: Existing selection survives navigation and new page load with saved storage.
+PASS: Empty vocabulary practice displays guidance, and selected-level practice is disabled when empty.
+PASS: Obsolete 1.3 grammar filter removed; all 10,024 exercises still available; difficulty filter renders.
+PASS: Verb practice renders and historical practice defaults on.
+PASS: Using actual ruzz.json backup, achievement-only import restores Level 1 Gold, preserves Level 2 Silver and other progress.
+PASS: Lower score with changed vocabulary signature, older backup, missing primary achievement fields and new page load all preserve Gold.
+PASS: JavaScript syntax and archive integrity.
+LIMITATIONS: Chromium tests with simulated localStorage, including mobile viewport; actual iPhone Safari and live deployment not tested. Saved legacy selections are intentionally preserved, including previously auto-selected Level 1. Removing the old grammar filter means its prior setting no longer restricts exercises.

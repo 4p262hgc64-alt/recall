@@ -1,9 +1,9 @@
-RECALL 1.5.14 — CLEARER LANGUAGE
+RECALL 1.6 — SIMPLER FIRST USE
 
 INSTALL
 1. Export a backup from Settings on the current site.
 2. Extract the ZIP and upload all files inside Recall to the existing repository root, replacing same-named files. Commit to main.
-3. Refresh after GitHub Pages deployment. Look for Version 1.5.14.
+3. Refresh after GitHub Pages deployment. Look for Version 1.6.
 
 CHANGES
 - English to French is the initial vocabulary practice direction, including one-time migration of previous settings; subsequent explicit choices persist.
@@ -38,3 +38,5 @@ See TEST-REPORT.txt. Actual Chromium UI exercised using inlined release scripts 
 1.5.13: Lifetime mastery defaults on in general, grammar and conjugation practice; existing explicit choices preserved. Curriculum already defaults on.
 
 1.5.14: Clearer navigation, practice controls, progress explanations, appearance settings and backup instructions. No intended changes to learning or achievement behavior.
+
+1.6: New users start with no vocabulary levels selected. Existing selections remain. Removed obsolete version-specific grammar filter. Clearer empty-selection instructions.

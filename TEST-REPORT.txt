@@ -1,12 +1,8 @@
-Recall 1.9.2 — companion artwork release
-PASS: 50 distinct portrait files, unique IDs/names/image bytes; rarity counts 10/10/12/10/8.
-PASS: updated shop.js, shop-ui.js and pet-catalog.js parse under Node.
-PASS: old pet purchases convert into distinct same-rarity companions; previously equipped pet is converted when capacity permits; prior duplicate sales retained.
-PASS: extra old unique pets refund original chest cost when their rarity pool is full; repeated normalization does not add refunds again.
-PASS: pending old new pets are kept; pending old duplicate rewards settle at prior resale value.
-PASS: new chest purchase, pending reward recovery, equip, duplicate resale, and rejection of repeated settlement in ledger unit tests.
-PASS: stale compatible backup does not erase later receipt chain.
-PASS: prior maximum medal entitlement, untimed Gold value, all chest odds, chest prices and resale values unchanged.
-LIMITATION: Browser end-to-end checks were attempted; Chromium policy blocked both local HTTP and file URLs (ERR_BLOCKED_BY_ADMINISTRATOR). Actual iPhone rendering, full UI behavior, and GitHub Pages deployment not verified. No fresh learning-content regression tests run; learning code unchanged.
-ART: 50 individually composed AI-generated portraits cropped from two larger art sheets (180 x 180 WebP). Some creature families recur but no recolor-only variants. Artwork has painted backgrounds; equipped pets display as small rounded portraits rather than transparent silhouettes.
-MIGRATION: old purchases are replayed into the new catalog within their rarity, not guaranteed to preserve the same animal. Overflow first-time acquisitions refund the original chest cost. No real-money purchases.
+Recall 1.9.3 — Pet image fix
+PASS: all 50 catalog IDs resolve to self-contained PNG data URLs in pet-art.js, with no external image paths.
+PASS: all 50 PNGs decode at 180 x 180 and match the decoded original artwork pixel-for-pixel.
+PASS: Chromium rendered all 50 embedded portraits in a browser document, with natural widths of 180 pixels, without asset requests.
+PASS: JavaScript syntax check; missing/invalid pet IDs return empty markup safely.
+PASS: Seven existing economy/collection unit tests, using unchanged source from 1.9.2.
+The patch modifies only index.html (version and cache-busting parameter) and pet-art.js. Full package also updates documentation and omits the now-unnecessary pets folder. No changes to storage, pet ownership, learning, currency or artwork design.
+LIMITATIONS: live GitHub Pages image and repository paths could not be verified via web lookup. Actual deployment and iPhone home-screen rendering not tested. Embedded PNGs increase download size; browser rendering check covers portrait loading, not full app navigation.

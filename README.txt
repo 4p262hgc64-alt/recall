@@ -1,6 +1,10 @@
+Recall 1.9.3 — Pet image fix
+
+All 50 portraits are embedded in pet-art.js. No pets folder upload is needed. Existing ownership, currency and learning data are unchanged. Upload index.html and pet-art.js to patch version 1.9.2, or deploy all files.
+
 Recall 1.9.2 — Companion artwork
 
-50 individually illustrated portraits replace the old color variants. Earlier pets convert into distinct new companions of the same rarity until the tier is full; any additional unique old pets refund their original chest purchase cost. Historical duplicate sales and shard rewards remain intact. Unclaimed old rewards are automatically kept or sold. Upload the pets folder as well as all other files.
+50 individually illustrated portraits replace the old color variants. Earlier pets convert into distinct new companions of the same rarity until the tier is full; any additional unique old pets refund their original chest purchase cost. Historical duplicate sales and shard rewards remain intact. Unclaimed old rewards are automatically kept or sold. The portraits are now embedded in pet-art.js.
 
 Vocabulary practice and tests use English prompts and French answers only. Custom cards use the same direction. Grammar and verb exercises are unchanged. Background customization has a separate live preview; flashcard preview is independent. Pets are larger in practice and compact when screen space is limited. Existing medals and shards are retained. Historical French-to-English records are kept for backup and achievement recovery, but not used for active vocabulary mastery. Unfinished sessions in removed directions are ended.
 

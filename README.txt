@@ -1,9 +1,9 @@
-RECALL 1.5.7 — LEVEL ACHIEVEMENTS
+RECALL 1.5.8 — CONTEXTUAL VOCABULARY AUDIT
 
 INSTALL
 1. Export a backup from Settings on the current site.
 2. Extract the ZIP and upload all files inside Recall to the existing repository root, replacing same-named files. Commit to main.
-3. Refresh after GitHub Pages deployment. Look for Version 1.5.7.
+3. Refresh after GitHub Pages deployment. Look for Version 1.5.8.
 
 CHANGES
 - English to French is the initial vocabulary practice direction, including one-time migration of previous settings; subsequent explicit choices persist.
@@ -26,3 +26,5 @@ See TEST-REPORT.txt. Actual Chromium UI exercised using inlined release scripts 
 1.5.6: Adaptive spelling tolerance also applies to grammar and conjugation. Accents and typing punctuation are optional; grammatical tokens and word order remain required. Conjugation permits the matching subject pronoun, rejects known competing forms, and protects endings and compound auxiliaries. Grammar protects short function words, closed categories, agreement and tense endings. Accepted typos earn full credit. Exact letters only disables typo acceptance across modes. Previous results are not rescored.
 
 1.5.7: One medal per vocabulary level, based on its best valid test in either direction. Bronze >=90%, Silver >=95%, Gold exactly 100%. Higher medals replace lower ones; lower retakes never remove a medal. Previous valid tests automatically qualify. Missed answers appear immediately; expand Review all answers for every original response and standard answer. Existing grading and storage format unchanged.
+
+1.5.8: Corrected context-specific personal vocabulary senses and selected verb forms. Personal reverse answers no longer inherit entries from the optional extra library. Existing IDs, source ranks, level assignments, mastery records and historical test medals are retained; resumed tests refresh unanswered questions. Contextual decisions are inferred from the export and neighboring vocabulary, not a verified Duolingo lesson history.

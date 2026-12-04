@@ -1,3 +1,7 @@
+Recall 1.9.4 — Transparent companions
+
+All 50 existing pets use transparent, borderless artwork. IDs, names, rarity, ownership, and reward rules are unchanged. Upload index.html, shop.css, and pet-art.js together or deploy the entire release. No separate pets folder required. The home-screen app icon is unchanged.
+
 Recall 1.9.3 — Pet image fix
 
 All 50 portraits are embedded in pet-art.js. No pets folder upload is needed. Existing ownership, currency and learning data are unchanged. Upload index.html and pet-art.js to patch version 1.9.2, or deploy all files.

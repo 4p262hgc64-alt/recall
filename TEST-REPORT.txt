@@ -1,8 +1,6 @@
-Recall 1.9.3 — Pet image fix
-PASS: all 50 catalog IDs resolve to self-contained PNG data URLs in pet-art.js, with no external image paths.
-PASS: all 50 PNGs decode at 180 x 180 and match the decoded original artwork pixel-for-pixel.
-PASS: Chromium rendered all 50 embedded portraits in a browser document, with natural widths of 180 pixels, without asset requests.
-PASS: JavaScript syntax check; missing/invalid pet IDs return empty markup safely.
-PASS: Seven existing economy/collection unit tests, using unchanged source from 1.9.2.
-The patch modifies only index.html (version and cache-busting parameter) and pet-art.js. Full package also updates documentation and omits the now-unnecessary pets folder. No changes to storage, pet ownership, learning, currency or artwork design.
-LIMITATIONS: live GitHub Pages image and repository paths could not be verified via web lookup. Actual deployment and iPhone home-screen rendering not tested. Embedded PNGs increase download size; browser rendering check covers portrait loading, not full app navigation.
+Recall 1.9.4 — Transparent companions
+PASS: all 50 catalog IDs exactly match the embedded artwork keys. All 50 images are 256 × 256 RGBA PNGs, with transparent corners and substantial transparent regions.
+PASS: all 50 embedded images decoded successfully in Chromium. Isolated rendering with the actual site styles confirmed transparent preview backgrounds, no portrait borders, no rounded avatar corners, and object-fit: contain for equipped pets.
+PASS: node syntax checks for pet-art.js, shop.js and shop-ui.js.
+PASS: byte-for-byte comparison of learning engine, app, shop logic, pet catalog, vocabulary, main stylesheet and app icons against 1.9.3. The pet IDs, currency rules, saved data and app icon are unchanged.
+LIMITATIONS: full application navigation was blocked by the browser environment (ERR_BLOCKED_BY_ADMINISTRATOR); no physical iPhone or live GitHub deployment testing was performed. Artwork was assembled from generated transparent sprite sheets and six hand-refined original portrait cutouts. Some original portraits retain partial-body framing or slightly imperfect edges. All 50 sprites were reviewed in contact sheets during assembly, but not at every display size. No external image files are needed.

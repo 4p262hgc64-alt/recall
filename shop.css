@@ -18,9 +18,11 @@
 .lookpreview .clean-card .card-pet .equipped-pet{width:64px;height:64px}
 @media(max-width:700px){.clean-card .card-pet .equipped-pet{width:60px;height:60px}#app.live-short .clean-card .card-pet .equipped-pet{width:46px;height:46px}}
 
-/* 1.9.2: full-bleed companion portraits and restrained equipped badges. */
-.pet-preview{aspect-ratio:1;min-height:0!important;position:relative;background:#141723;display:block;overflow:hidden}
-.pet-preview .pet-portrait{display:block;width:100%!important;height:100%!important;object-fit:cover;aspect-ratio:1;border-radius:inherit}
+/* 1.9.4: transparent companion sprites, not avatar tiles. */
+.pet-preview,.pet-preview.rarity-2,.pet-preview.rarity-3,.pet-preview.rarity-4{aspect-ratio:1;min-height:0!important;display:grid;place-items:center;position:relative;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.pet-preview .pet-portrait{display:block;width:100%!important;height:100%!important;object-fit:contain;aspect-ratio:1;border:0;border-radius:0;box-shadow:none;background:transparent}
 .shop-dialog .pet-preview{width:min(100%,340px);margin:0 auto 12px}
-.equipped-pet .pet-portrait{width:100%;height:100%;object-fit:cover;border-radius:22%;border:1px solid #a5a4bc65;box-shadow:0 2px 7px #17182722}
-.equipped-pet .pet-portrait{border-color:var(--pet-rarity,#a5a4bc)}
+.equipped-pet .pet-portrait{width:100%;height:100%;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:transparent}
+.equipped-pet.pet-rarity-4{filter:drop-shadow(0 0 2px #b28cff60)}
+.clean-card .card-pet .equipped-pet{width:78px;height:78px}
+@media(max-width:700px){.clean-card .card-pet .equipped-pet{width:68px;height:68px}#app.live-short .clean-card .card-pet .equipped-pet{width:46px;height:46px}}

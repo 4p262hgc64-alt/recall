@@ -1,3 +1,6 @@
+Recall 1.7.3 — Simplified Settings & Customize
+Appearance moved to Shards & collection → Customize. Select unlocked cosmetics by slot, choose a menu theme, or open Advanced customization & saved designs. Settings keeps learning preferences (seconds), reduced motion, and backups. Previous free designs remain saved.
+
 Recall 1.6.4 — semantic vocabulary review
 Consolidates transparent variants and excludes redundant grammatical combinations; preserves all raw IDs and historical medals. Start a new test after updating.
 

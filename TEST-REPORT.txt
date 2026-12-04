@@ -1,9 +1,2 @@
-Recall 1.5.12 — achievement recovery
-Chromium mobile viewport, simulated localStorage, actual uploaded ruzz.json:
-PASS: achievement-only file picker restores Gold/100%, Level 2 Silver, records/history/session/settings/designs unchanged after migration.
-PASS: lower score with different signature cannot downgrade.
-PASS: older full backup cannot downgrade.
-PASS: separate ledger recovers missing primary achievement fields.
-PASS: new page load retains Gold.
-PASS: no uncaught browser errors; app.js and features12.js syntax checks.
-Limits: physical iPhone Safari, actual GitHub deployment, concurrent tabs and browser storage deletion not tested. Clearing all site data requires a backup.
+Recall 1.5.14 — plain-language interface review
+Chromium mobile-sized viewport (390x844): all eight navigation pages rendered; no uncaught page errors. All four practice modes displayed updated labels, defaulted to learning from past practice, and retained an explicit disabled preference. Feedback defaults 1500/2500 ms and achievement-only restoration control verified. All JS syntax checks passed. Engine, vocabulary, grammar/content/reference files and CSS byte-identical to 1.5.13. Function names, element IDs and static option values unchanged. No end-to-end achievement restoration or physical iPhone testing repeated for this text-only release.

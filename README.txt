@@ -1,9 +1,9 @@
-RECALL 1.5.12 — SIMPLIFIED FEEDBACK
+RECALL 1.5.14 — CLEARER LANGUAGE
 
 INSTALL
 1. Export a backup from Settings on the current site.
 2. Extract the ZIP and upload all files inside Recall to the existing repository root, replacing same-named files. Commit to main.
-3. Refresh after GitHub Pages deployment. Look for Version 1.5.12.
+3. Refresh after GitHub Pages deployment. Look for Version 1.5.14.
 
 CHANGES
 - English to French is the initial vocabulary practice direction, including one-time migration of previous settings; subsequent explicit choices persist.
@@ -33,4 +33,8 @@ See TEST-REPORT.txt. Actual Chromium UI exercised using inlined release scripts 
 
 1.5.10: Durable best scores per level signature and direction, merged on save and backup restore. Practice feedback uses green/red/amber card colors, with defaults 2000/3500/3000 ms; previous default values migrate, other custom timings remain. Level tests still reveal answers at the end.
 
-1.5.12: Two feedback outcomes; defaults 1500/2500 ms. Historical minor events remain intact.
+1.5.11: Two feedback outcomes; defaults 1500/2500 ms. Historical minor events remain intact.
+
+1.5.13: Lifetime mastery defaults on in general, grammar and conjugation practice; existing explicit choices preserved. Curriculum already defaults on.
+
+1.5.14: Clearer navigation, practice controls, progress explanations, appearance settings and backup instructions. No intended changes to learning or achievement behavior.

@@ -1,10 +1,12 @@
-RECALL 1.5.9 — MOBILE STUDY & LEVEL PROGRESS
-Base: Recall-v1.5.8.zip.
-Chromium/Playwright with actual release HTML, scripts and CSS, simulated localStorage, mobile touch and desktop viewports.
-PASS Best-test progress 100% (46/46), 91.7% (44/48 with lower opposite-direction score), 0% attempted, and untested state; extra library has no test bar. Gold styling preserved. No mastery counts on level cards.
-PASS Mobile 390x844 and reduced viewport 390x450: input node and focus retained after adaptive-practice feedback and after three consecutive level-test touch submissions; page and internal scroll stay at zero and answer field remains visible. Menu preserves session, tools expand, and ending a test exits study layout.
-PASS Shared grammar/conjugation practice retains input focus after feedback.
-PASS Desktop 1280x900 practice and tools accessible; responsive width transitions tested.
-PASS 375x812 reduced to 375x350 with oversized custom card and long synthetic prompt: only inner study surface scrolls as necessary; answer and submit remain visible, document scroll stays zero.
-PASS No uncaught page errors during these runs. All JS files pass node --check. Engine, vocabulary, grammar, references and other curriculum files identical to 1.5.8; no changes to data schema or grading.
-Limitations: resized viewport simulates keyboard space, not an actual iOS software keyboard; physical iPhone Safari, browser address-bar behavior and live deployment are unverified. Very long cards may require internal scrolling. Existing scores remain untouched.
+Recall 1.5.10 — verification
+Base: 1.5.9 archive. No curriculum or grading engine changes.
+Chromium mobile viewport 390x844; actual application scripts/CSS, simulated localStorage.
+- Original supplied backup loads with Level 1 Silver and Level 2 Silver; legacy feedback defaults migrate to 2000/3500/3000 ms.
+- Actual backup file picker imports repaired backup; Level 1 Gold and 100% shown, Level 2 Silver retained.
+- Lower-scoring attempt injected into attempt history and saved: Gold retained.
+- Restore original older backup through file picker: Gold retained.
+- Remove in-memory Level 1 history and ledger then save: saved durable best merged back from localStorage.
+- New page initialized with serialized storage: Gold retained.
+- Four actual practice submissions across vocabulary, grammar, conjugations: green/red computed backgrounds, feedback still visible after 1 second, normal next question and persistent input element after timeout. No uncaught page errors.
+- All JavaScript files passed node --check. Archive verified with unzip -t.
+Limitations: original cause of missing 46/46 not established; repaired record is based on user's screenshot, not reconstructed attempt. The original backup is unchanged. Tests keep answers hidden until completion. Feedback colors temporarily override card text/fill for contrast; normal customization resumes next question. Prior default-valued settings migrate even if manually chosen; other timing values remain. Records protected within matching curriculum signatures; different level contents require new qualifying tests. Physical iPhone Safari, simultaneous cross-tab race conditions, real browser storage quota and live deployment not tested.

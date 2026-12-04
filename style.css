@@ -82,3 +82,9 @@ body{background:var(--bg)!important;background-image:none!important}
  .live-short .live-study>.grid .metric{padding:3px 6px}.live-short .live-study>.grid .metric strong{font-size:15px}
 }
 @media(min-width:701px){.live-tools{display:contents}.live-tools>summary{display:none}.live-tools:not([open])>*:not(summary){display:revert}}
+
+/* Temporary high-contrast feedback, including the actual appearance preview. */
+.study .flash.panel:is(.correct,.wrong,.minor){background:var(--feedback-fill);color:var(--feedback-ink);border-color:var(--feedback-border);--card-bg:var(--feedback-fill);--card-ui-ink:var(--feedback-ink);--card-ink:var(--feedback-ink);--card-good:var(--feedback-ink);--card-bad:var(--feedback-ink);--card-minor:var(--feedback-ink)}
+.study .flash.panel.correct{--feedback-fill:#d7f5df;--feedback-ink:#164e32;--feedback-border:#239353}
+.study .flash.panel.wrong{--feedback-fill:#ffe0e1;--feedback-ink:#7f1d28;--feedback-border:#c43f4f}
+.study .flash.panel.minor{--feedback-fill:#fff0ca;--feedback-ink:#684400;--feedback-border:#b88314}

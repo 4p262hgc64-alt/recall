@@ -1,9 +1,9 @@
-Recall 1.7.3 — Simplified Settings & Customize
-Base: Recall 1.7.2.
-PASS: mobile-sized Chromium (390x740) with injected localStorage simulation: Settings contains no appearance editor; second-based controls save 2.1 seconds as 2100 ms; reduced motion preference applied; shortcut opens Customize; advanced sections collapsed; free card preset applies; save card design works; chest opens without animation when motion reduced; unlocked background can be equipped, unequipped and re-equipped; reset appearance retains ownership and balance; all 200 cosmetics browsable; reloading saved profile preserves feedback setting, motion setting, saved design, cosmetic and Gold.
-PASS: 62 generated directional level tests; unique prompts, correct question counts and 3-second time allowances.
-PASS: historical Gold and Silver preserved using actual backup and recovery record; lower retake does not downgrade Gold.
-PASS: timed/untimed shard entitlements, same medal retakes, reload and recovery; 200 cosmetic catalog and economy tests unchanged.
-PASS: all JavaScript syntax checks.
-No changes to engine, review, vocabulary, features12, shop economy or achievement logic. Existing free customization preserved behind advanced controls; cosmetic slots override corresponding free settings until unequipped.
-Limitations: simulated storage, not real iPhone Safari; not all 200 visual cosmetics or every advanced appearance control individually retested; live deployment not tested.
+Recall 1.8 — Pet companions and free customization
+
+PASS: 200 unique pet IDs and names; 40 species x five color variants; rarity counts 70/55/35/25/15.
+PASS: legacy purchase migration restores net chest spending (including pending purchase, less prior duplicate proceeds), preserves any pre-existing excess balance; migration is idempotent; old backup cannot reset current pet receipts in tested sequence.
+PASS: deterministic chest open, equip, duplicate detection, mandatory sale, no double sale, recovery of settled receipt. Chest probabilities, prices, animation code and resale values retained from 1.7.3.
+PASS: mobile Chromium with simulated localStorage: legacy purchase refund, chest open with reduced motion, equipping, all 200 pet cards, pet in logo and shared flashcard markup preview, separate customization tabs, card text color, random card, Settings shortcut, duplicate sale, reload persistence, unequip; no page errors. Screenshots captured from this test.
+PASS: 62 generated directional vocabulary tests, unique normalized prompts, nonempty answers and correct counts; Gold/Silver preservation with historical denominator and lower retake; excluded grammar token omitted from old practice selection; half-shard Gold, timed Bronze/Silver/Gold top-ups, repeat medal, directions, reload/recovery.
+PASS: JavaScript syntax checks.
+Limitations: procedural SVG companions with shared anatomy and palette variants, not 200 independently illustrated assets. Physical iPhone, each species illustration, full-motion animations, and every manual customization control not exhaustively tested. No live deployment. Local-only storage; divergent backup receipt histories are not merged.

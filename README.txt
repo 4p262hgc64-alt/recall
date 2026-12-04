@@ -1,4 +1,7 @@
-Recall 1.7.3 — Simplified Settings & Customize
+RECALL 1.8 — PET COMPANIONS
+
+New: 200 pets (40 species, five color variants), equip one pet beside Recall and on flashcards. All background and card design controls are free in the separate Customize page. Old cosmetic purchases are retired; their net shard spending is automatically refunded, including an unfinished purchase, minus prior resale proceeds. Existing medals, study history and free saved designs are retained. Chest odds, prices, resale and timed-test rewards remain unchanged.
+
 Appearance moved to Shards & collection → Customize. Select unlocked cosmetics by slot, choose a menu theme, or open Advanced customization & saved designs. Settings keeps learning preferences (seconds), reduced motion, and backups. Previous free designs remain saved.
 
 Recall 1.6.4 — semantic vocabulary review

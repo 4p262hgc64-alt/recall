@@ -1,9 +1,8 @@
-Recall 1.6.5 — verification
-PASS 40-item simulation: 8 initial mistakes, 56 total answers, no repetitions of first-attempt correct items; retries interleaved with unseen items.
-PASS repeated misses shorten retry interval; correct recovery receives a longer confirmation gap.
-PASS day-based schedule: early correct response does not postpone review; spaced success advances interval; lapse resets interval; new cards excluded from weak-only.
-PASS mobile-sized Chromium UI with simulated localStorage: first pass, targeted retries, completion, optional missed-only continuation, navigation resume, all four practice modes, weak-only filtering. No page errors.
-PASS all 62 generated level tests have unique normalized prompts, nonempty answers and correct counts.
-PASS existing Gold and Silver with actual saved backup and recovery record, historical denominator retained, lower retake does not downgrade Gold.
-PASS vocabulary.js, engine.js and grammar13.js byte-for-byte unchanged from 1.6.4.
-Limitations: mobile-sized browser simulation is not physical iPhone Safari or actual GitHub Pages deployment. The intervals are heuristic, not empirically optimized for this app. When too few pending items remain, retry gaps shrink rather than repeating cleared items or requiring idle waits. Existing skip-known preferences now select weak/due-only practice.
+Recall 1.6.6 — audio removal
+PASS: removed shared flashcard pronunciation markup, practice speech handler, appearance-preview speech handler, and obsolete level-test audio lookup.
+PASS: no speech synthesis or pronunciation button references remain in JavaScript, HTML or CSS.
+PASS: all JavaScript syntax checks.
+PASS: all 62 generated directional level tests: unique normalized prompts, nonempty answers, correct counts.
+PASS: Gold and Silver preserved with historical denominator and lower retake using previous backup/recovery fixture.
+PASS: mobile-sized Chromium with simulated local storage: no audio button, finite review, optional continuation, weak-only review, navigation resume, vocabulary/grammar/conjugation practice, no page errors.
+Unchanged: vocabulary.js, engine.js, review.js and storage logic. No physical iPhone or live deployment test. Appearance preview and interactive level-test UI not separately exercised in this patch.

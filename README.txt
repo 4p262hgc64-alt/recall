@@ -1,3 +1,6 @@
+Recall 1.6.2 — curriculum deduplication
+One active target per French lexical item, earliest level retained; distinct French words stay separate. Historical scores and raw IDs are preserved.
+
 RECALL 1.6.1 — CONSISTENT PRACTICE DEFAULTS
 
 INSTALL

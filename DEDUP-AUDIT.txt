@@ -1,0 +1,104 @@
+Personal raw entries: 1520
+Active personal targets: 1325
+Redundant entries suppressed: 195 (144 exact spellings; 51 additional lexical variants)
+All 3372 raw vocabulary IDs retained.
+
+Keep L1 rank 9 vouloir | forms: vouloir | merge: L7 #335 vouloir, L7 #344 vouloir, L8 #375 vouloir, L8 #377 vouloir, L11 #537 vouloir, L16 #755 vouloir
+Keep L1 rank 22 s’appeler | forms: s’appeler | merge: L4 #187 s’appeler, L4 #193 s’appeler, L4 #197 s’appeler
+Keep L1 rank 26 venir de | forms: venir de | merge: L1 #29 venir de
+Keep L1 rank 32 avoir | forms: avoir | merge: L1 #36 avoir, L5 #225 avoir, L5 #243 avoir, L6 #285 avoir, L6 #289 avoir, L7 #314 avoir, L10 #492 avoir, L16 #752 avoir
+Keep L1 rank 37 venir | forms: venir | merge: L1 #48 venir, L9 #416 venir, L9 #421 venir, L9 #424 venir, L12 #596 venir, L17 #816 venir, L30 #1492 venir
+Keep L1 rank 43 habiter | forms: habiter | merge: L1 #47 habiter, L4 #152 habiter, L4 #156 habiter
+Keep L2 rank 53 être | forms: être | merge: L3 #115 être, L3 #121 être, L7 #328 être, L8 #361 être, L8 #367 être, L13 #605 être, L17 #822 être, L17 #843 être, L29 #1410 être, L29 #1417 être, L30 #1471 être
+Keep L2 rank 67 chercher | forms: chercher | merge: L2 #72 chercher, L5 #245 chercher
+Keep L2 rank 91 parler | forms: parler | merge: L2 #95 parler, L4 #154 parler
+Keep L3 rank 127 parce que | forms: parce que / parce qu' | merge: L15 #720 parce qu'
+Keep L3 rank 134 adorer | forms: adorer | merge: L3 #141 adorer, L7 #304 adorer
+Keep L4 rank 151 copain | forms: copain / copine | merge: L4 #155 copine
+Keep L4 rank 162 le voisin | forms: le voisin / voisine | merge: L4 #174 voisine
+Keep L4 rank 165 connaître | forms: connaître | merge: L7 #306 connaître, L8 #379 connaître, L8 #388 connaître, L13 #647 connaître, L14 #651 connaître, L23 #1140 connaître
+Keep L4 rank 179 manger | forms: manger | merge: L25 #1248 manger
+Keep L4 rank 184 étudier | forms: étudier | merge: L4 #190 étudier
+Keep L4 rank 191 l’étudiant | forms: l’étudiant / l’étudiante | merge: L4 #195 l’étudiante
+Keep L4 rank 192 le professeur | forms: le professeur / professeure | merge: L4 #194 professeure
+Keep L5 rank 203 vendeuse | forms: vendeuse / vendeur | merge: L5 #209 vendeur
+Keep L5 rank 210 le magasin | forms: le magasin / les magasins | merge: L28 #1355 les magasins
+Keep L5 rank 228 l’ami | forms: l’ami / l’amie | merge: L5 #236 l’amie
+Keep L5 rank 230 danser | forms: danser | merge: L14 #687 danser
+Keep L5 rank 247 aller à | forms: aller à | merge: L6 #254 aller à
+Keep L6 rank 278 chef | forms: chef / cheffe | merge: L6 #280 cheffe
+Keep L7 rank 303 coûter | forms: coûter | merge: L11 #545 coûter
+Keep L7 rank 309 cousin | forms: cousin / cousine | merge: L7 #313 cousine
+Keep L7 rank 347 nouveau | forms: nouveau / nouvelle / nouvel | merge: L8 #351 nouvelle, L15 #745 nouvel
+Keep L7 rank 349 beau | forms: beau / belle | merge: L8 #353 belle
+Keep L8 rank 363 regarder | forms: regarder | merge: L13 #635 regarder
+Keep L8 rank 386 avocate | forms: avocate / avocat | merge: L8 #387 avocat
+Keep L8 rank 390 docteur | forms: docteur / docteure | merge: L8 #391 docteure
+Keep L8 rank 392 ingénieur | forms: ingénieur / ingénieure | merge: L8 #393 ingénieure
+Keep L8 rank 397 aller | forms: aller | merge: L8 #400 aller, L9 #405 aller, L9 #414 aller, L12 #579 aller, L16 #762 aller
+Keep L9 rank 438 apprendre | forms: apprendre | merge: L9 #448 apprendre, L20 #955 apprendre, L21 #1007 apprendre, L21 #1011 apprendre, L21 #1018 apprendre
+Keep L9 rank 439 comprendre | forms: comprendre | merge: L9 #447 comprendre, L20 #985 comprendre, L21 #1005 comprendre, L21 #1013 comprendre, L21 #1019 comprendre
+Keep L9 rank 450 aimer | forms: aimer | merge: L23 #1126 aimer
+Keep L10 rank 459 cher | forms: cher / chère | merge: L10 #463 chère
+Keep L10 rank 464 joueuse | forms: joueuse / joueur | merge: L10 #465 joueur
+Keep L10 rank 469 sortir | forms: sortir | merge: L10 #470 sortir, L10 #486 sortir, L17 #806 sortir, L20 #998 sortir, L25 #1221 sortir, L30 #1473 sortir
+Keep L10 rank 475 nul | forms: nul / nulle | merge: L10 #476 nulle
+Keep L10 rank 479 sportive | forms: sportive / sportif | merge: L10 #481 sportif
+Keep L10 rank 489 pouvoir | forms: pouvoir | merge: L15 #749 pouvoir, L15 #751 pouvoir, L16 #767 pouvoir, L29 #1448 pouvoir
+Keep L10 rank 494 attendre | forms: attendre | merge: L17 #828 attendre, L17 #830 attendre, L29 #1409 attendre
+Keep L10 rank 498 vendre | forms: vendre | merge: L11 #503 vendre, L20 #970 vendre, L20 #979 vendre, L31 #1516 vendre
+Keep L11 rank 514 courir | forms: courir | merge: L18 #899 courir, L23 #1120 courir, L23 #1127 courir
+Keep L11 rank 516 vieux | forms: vieux / vieille | merge: L11 #529 vieille
+Keep L11 rank 517 le pantalon | forms: le pantalon / pantalons | merge: L13 #628 pantalons
+Keep L11 rank 518 long | forms: long / longue | merge: L11 #524 longue
+Keep L11 rank 543 prendre | forms: prendre | merge: L12 #552 prendre, L15 #748 prendre
+Keep L12 rank 555 acteur | forms: acteur / actrice | merge: L12 #566 actrice
+Keep L12 rank 559 voir | forms: voir | merge: L19 #921 voir, L19 #931 voir, L28 #1373 voir
+Keep L12 rank 564 chanteur | forms: chanteur / chanteuse | merge: L12 #565 chanteuse
+Keep L12 rank 573 arrêter | forms: arrêter | merge: L25 #1251 arrêter
+Keep L12 rank 578 faire | forms: faire | merge: L12 #583 faire, L14 #680 faire, L14 #690 faire, L14 #693 faire, L14 #695 faire
+Keep L12 rank 580 visiter | forms: visiter | merge: L19 #935 visiter
+Keep L12 rank 599 gentil | forms: gentil / gentille | merge: L13 #643 gentille
+Keep L12 rank 600 partir | forms: partir | merge: L13 #603 partir, L15 #732 partir, L27 #1339 partir, L30 #1483 partir
+Keep L13 rank 614 dormir | forms: dormir | merge: L15 #739 dormir, L19 #909 dormir, L19 #912 dormir, L19 #914 dormir
+Keep L13 rank 616 serveuse | forms: serveuse / serveur | merge: L13 #618 serveur
+Keep L13 rank 626 aider | forms: aider | merge: L25 #1240 aider
+Keep L13 rank 636 chéri | forms: chéri / chérie | merge: L13 #638 chérie
+Keep L13 rank 646 blanc | forms: blanc / blanche | merge: L13 #649 blanche
+Keep L14 rank 661 boire | forms: boire | merge: L14 #675 boire, L19 #908 boire, L21 #1047 boire, L25 #1247 boire, L30 #1502 boire
+Keep L14 rank 666 mettre | forms: mettre | merge: L14 #676 mettre, L24 #1170 mettre
+Keep L15 rank 702 musicienne | forms: musicienne / musicien | merge: L15 #704 musicien
+Keep L15 rank 716 écrire | forms: écrire | merge: L16 #774 écrire, L16 #777 écrire
+Keep L15 rank 724 devoir | forms: devoir | merge: L15 #725 devoir, L15 #733 devoir, L15 #740 devoir, L19 #933 devoir
+Keep L15 rank 729 appeler | forms: appeler | merge: L15 #730 appeler
+Keep L15 rank 742 employé | forms: employé / employée | merge: L15 #744 employée
+Keep L16 rank 753 assistant | forms: assistant / assistante | merge: L16 #754 assistante
+Keep L16 rank 770 savoir | forms: savoir | merge: L16 #775 savoir, L16 #776 savoir, L23 #1145 savoir, L23 #1149 savoir
+Keep L16 rank 773 lire | forms: lire | merge: L19 #911 lire, L22 #1091 lire, L22 #1097 lire, L28 #1376 lire
+Keep L16 rank 784 finir | forms: finir | merge: L16 #790 finir
+Keep L17 rank 826 banquière | forms: banquière / banquier | merge: L17 #827 banquier
+Keep L17 rank 834 ouvrir | forms: ouvrir | merge: L25 #1215 ouvrir
+Keep L18 rank 853 léger | forms: léger / légère | merge: L18 #854 légère
+Keep L19 rank 934 premier | forms: premier / première | merge: L19 #937 première
+Keep L20 rank 982 inquiète | forms: inquiète / inquiet | merge: L20 #983 inquiet
+Keep L20 rank 984 répondre | forms: répondre | merge: L28 #1360 répondre
+Keep L20 rank 989 amoureuse | forms: amoureuse / amoureux | merge: L20 #992 amoureux
+Keep L20 rank 993 heureuse | forms: heureuse / heureux | merge: L20 #994 heureux
+Keep L21 rank 1010 paresseuse | forms: paresseuse / paresseux | merge: L21 #1012 paresseux
+Keep L21 rank 1040 dernier | forms: dernier / dernière | merge: L21 #1041 dernière
+Keep L22 rank 1064 se lever | forms: se lever | merge: L22 #1089 se lever
+Keep L22 rank 1083 se promener | forms: se promener | merge: L22 #1088 se promener
+Keep L22 rank 1086 fraîche | forms: fraîche / frais | merge: L22 #1087 frais
+Keep L23 rank 1147 perdre | forms: perdre | merge: L24 #1152 perdre
+Keep L24 rank 1177 délicieuse | forms: délicieuse / délicieux | merge: L24 #1178 délicieux
+Keep L24 rank 1199 fier | forms: fier / fière | merge: L24 #1200 fière
+Keep L25 rank 1219 passagère | forms: passagère / passager | merge: L25 #1220 passager
+Keep L26 rank 1253 dangereux | forms: dangereux / dangereuse | merge: L26 #1264 dangereuse
+Keep L26 rank 1266 conduire | forms: conduire | merge: L31 #1521 conduire
+Keep L26 rank 1277 coiffeuse | forms: coiffeuse / coiffeur | merge: L26 #1279 coiffeur
+Keep L27 rank 1311 boulanger | forms: boulanger / boulangère | merge: L27 #1312 boulangère
+Keep L27 rank 1329 rousse | forms: rousse / roux | merge: L27 #1330 roux
+Keep L28 rank 1363 policier | forms: policier / policière | merge: L28 #1364 policière
+Keep L28 rank 1367 voleur | forms: voleur / voleuse | merge: L28 #1369 voleuse
+Keep L29 rank 1418 se sentir | forms: se sentir | merge: L29 #1425 se sentir
+Keep L30 rank 1469 directeur | forms: directeur / directrice | merge: L30 #1470 directrice

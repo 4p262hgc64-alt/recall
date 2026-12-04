@@ -1,4 +1,8 @@
-Recall 1.6.1 — verified with Chromium, mobile-sized viewport, simulated localStorage
-Fresh profile, actual ruzz.json backup, synthetic legacy checked profile: no vocabulary levels or grammar categories checked; learning from past practice enabled in all four modes; selecting grammar enables practice; intentional selections and disabled learning preference persist on reload.
-Actual backup: history length and records unchanged, both initial Silver medals preserved, achievement-only Gold import works. Existing session was ended in the test harness before checking practice setup; release does not end sessions.
-JavaScript syntax checks passed. Only app.js, index.html, README.txt and TEST-REPORT.txt changed. Physical iPhone and live deployment not tested. Migration intentionally resets previous vocabulary and grammar selections and learning preferences once; grammar subtopic filters remain available.
+Recall 1.6.2 verification
+PASS: 3,372 raw IDs retained; 1,852 extra entries unchanged; 1,325 active personal entries, each normalized French representative unique.
+PASS: all 31 levels nonempty; all 62 directional test question arrays generated with distinct IDs and nonempty accepted answers.
+PASS: neighbor group appears once, accepts voisin and voisine; habiter and vivre remain distinct.
+PASS: actual ruzz.json backup and prior Gold recovery record loaded in JavaScript VM with simulated localStorage; Gold and Silver retained; lower test result and simulated reload preserve Gold.
+PASS: duplicate learning record transferred to earliest representative without deleting original; selecting both IDs yields one practice item.
+PASS: JavaScript syntax checks.
+LIMITATIONS: Browser navigation blocked by test environment; tests executed actual application data and logic in Node VM with stubbed DOM/storage, not interactive browser or physical iPhone. Existing in-progress tests retain their original question lists. Semantic grouping uses contextual judgment; export does not establish distinct later teaching senses. Prior scores keep their original denominators.

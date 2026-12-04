@@ -1,11 +1,12 @@
-Recall 1.9.1 — verification
-PASS: JavaScript syntax checks for modified scripts.
-PASS: All 1,201 active personal-level vocabulary items produce one English-to-French prompt each, even with obsolete direction arguments.
-PASS: 31 level test generation checks, unique normalized prompts, correct counts, nonempty answers, 3-second time allowance. Legacy direction arguments are routed to the same single test mode.
-PASS: Historical Gold and Silver preservation, historical denominator, lower retake, reward upgrades, half-shard balance, reload and achievement recovery.
-PASS: Pet economy (200 pets, rarity counts, old cosmetic refunds, duplicate resale, pending reward persistence and old backup protection).
-PASS: Mobile Chromium (390 x 844) — all ten main pages, no horizontal overflow or observed browser errors; no direction selectors; custom English/French card creation; single start-test button; untimed test and blank submission.
-PASS: Background-only preview updates to grid pattern; separate flashcard preview uses a neutral surrounding surface; French answer accepted by preview; equipped pet measures 60 CSS px on mobile and fits above prompt.
-PASS: All 10,024 grammar prompts retain blank and no parenthetical hint; verb and grammar practice, conjugation tables, empty submission, no hint/example/skip buttons.
-PASS: Obsolete mixed-direction session migration ends the session without deleting saved history.
-Limitations: Existing historical French-to-English scores and medals are preserved internally for recovery and best-score display; current vocabulary mastery uses English-to-French only. Any unfinished French-to-English or mixed-direction vocabulary session is ended on migration. Custom card imports continue to use French | English pairs for backwards compatibility. Physical iPhone/Safari and every wallpaper combination not tested. Deployment must be performed by the user.
+Recall 1.9.2 — companion artwork release
+PASS: 50 distinct portrait files, unique IDs/names/image bytes; rarity counts 10/10/12/10/8.
+PASS: updated shop.js, shop-ui.js and pet-catalog.js parse under Node.
+PASS: old pet purchases convert into distinct same-rarity companions; previously equipped pet is converted when capacity permits; prior duplicate sales retained.
+PASS: extra old unique pets refund original chest cost when their rarity pool is full; repeated normalization does not add refunds again.
+PASS: pending old new pets are kept; pending old duplicate rewards settle at prior resale value.
+PASS: new chest purchase, pending reward recovery, equip, duplicate resale, and rejection of repeated settlement in ledger unit tests.
+PASS: stale compatible backup does not erase later receipt chain.
+PASS: prior maximum medal entitlement, untimed Gold value, all chest odds, chest prices and resale values unchanged.
+LIMITATION: Browser end-to-end checks were attempted; Chromium policy blocked both local HTTP and file URLs (ERR_BLOCKED_BY_ADMINISTRATOR). Actual iPhone rendering, full UI behavior, and GitHub Pages deployment not verified. No fresh learning-content regression tests run; learning code unchanged.
+ART: 50 individually composed AI-generated portraits cropped from two larger art sheets (180 x 180 WebP). Some creature families recur but no recolor-only variants. Artwork has painted backgrounds; equipped pets display as small rounded portraits rather than transparent silhouettes.
+MIGRATION: old purchases are replayed into the new catalog within their rarity, not guaranteed to preserve the same animal. Overflow first-time acquisitions refund the original chest cost. No real-money purchases.

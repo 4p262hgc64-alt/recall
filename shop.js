@@ -30,23 +30,38 @@ const species=[
 ['Cosmic Dragon','cosmic'],['Astral Leviathan','leviathan'],['Eclipse Phoenix','eclipse']];
 const variants=[['Honey','#e6b36c','#fff0ce','#925b37'],['Cloud','#c6d6e9','#f8fcff','#637f9f'],['Cocoa','#9b715d','#ead2bb','#563d49'],['Moss','#8eb99e','#e8f3c5','#426b65'],['Blossom','#dca3b8','#ffe3ec','#975b8d']];
 const special=[['Ember','#e58c61','#ffe2ad','#a64b63'],['Glacier','#75bbd9','#dcfaff','#4663a8'],['Twilight','#9278c8','#f6d7ff','#4d417c'],['Jade','#60bda4','#d3ffe1','#267c77'],['Starlight','#e7c66f','#fff4c5','#8d6aaf']];
-const catalog=Object.freeze(species.flatMap(([name,shape],i)=> (i<14?variants:special).map(([v,a,b,c],j)=>Object.freeze({id:`pet-${i}-${j}`,name:`${v} ${name}`,shape,rarity:i<14?0:i<25?1:i<32?2:i<37?3:4,type:0,a,b,c,variant:j}))));
+const previousCatalog=Object.freeze(species.flatMap(([name,shape],i)=> (i<14?variants:special).map(([v,a,b,c],j)=>Object.freeze({id:`pet-${i}-${j}`,name:`${v} ${name}`,shape,rarity:i<14?0:i<25?1:i<32?2:i<37?3:4,type:0,a,b,c,variant:j}))));
+const catalog=Object.freeze(RecallPetCatalog.map(Object.freeze)),previousById=new Map(previousCatalog.map(i=>[i.id,i]));
 const types=['Pet'],byId=new Map(catalog.map(i=>[i.id,i])),pools=rarities.map((_,r)=>catalog.filter(i=>i.rarity===r));
-const empty=()=>({version:2,receipts:[],equip:{},legacyReceipts:[]});
+const empty=()=>({version:3,receipts:[],equip:{},legacyReceipts:[],previousPetReceipts:[]});
 // Highest reward entitlement per level, independent of highest medal. Legacy attempts retain full rewards.
 function reward(a){if(!a||!Number.isInteger(a.correct)||!Number.isInteger(a.total)||a.total<=0||a.correct<0||a.correct>a.total)return 0;let rank=a.correct===a.total?3:a.correct*100>=a.total*95?2:a.correct*100>=a.total*90?1:0;return awards[rank]*(a.rewardPolicy===172&&a.timed!==true?.5:1)}
 function credits(db){let out={};for(let n=1;n<=31;n++){let best=0;let saved=db.shardCredits?.[n];if([0,25,50,87.5,100,175].includes(saved))best=saved;for(let d of ['forward','reverse']){for(let a of [...(db.levelTests?.[n]?.[d]||[]),...Object.values(db.levelBests?.[n]?.[d]||{}),db.levelAchievements?.[n]?.[d]])best=Math.max(best,reward(a))}if(best)out[n]=best}return out}
 function mergeCredits(target,source=target){let a=credits(target),b=credits(source);for(let n of Object.keys(b))a[n]=Math.max(a[n]||0,b[n]);target.shardCredits=a;return a}
 function earned(db){return Object.values(credits(db)).reduce((a,b)=>a+b,0)}
 function legacyLedger(raw,budget){let balance=budget,receipts=[],seen=new Set(),owned=new Set();for(let r of Array.isArray(raw)?raw:[]){const chest=chests[r?.chest],item=legacyById.get(r?.item);if(!r||typeof r.id!=='string'||seen.has(r.id)||!chest||!item||balance<chest.cost)break;seen.add(r.id);balance-=chest.cost;let duplicate=owned.has(item.id);owned.add(item.id);if(duplicate&&r.settled===true)balance+=resale[item.rarity];receipts.push({id:r.id,chest:r.chest,item:r.item,settled:r.settled===true});if(r.settled!==true)break}return {balance,receipts}}
-function normalize(raw,budget){const state=empty(),seen=new Set(),owned=new Set();let legacy=legacyLedger(raw?.version===2?raw.legacyReceipts:raw?.receipts,budget);state.legacyReceipts=legacy.receipts;let balance=Math.max(budget,legacy.balance),pending=null;
- for(let r of raw?.version===2&&Array.isArray(raw.receipts)?raw.receipts:[]){if(!r||typeof r.id!=='string'||seen.has(r.id)||pending)break;const chest=chests[r.chest],item=byId.get(r.item);if(!chest||!item||balance<chest.cost)break;seen.add(r.id);balance-=chest.cost;let duplicate=owned.has(item.id);if(!duplicate)owned.add(item.id);let settled=r.settled===true;if(duplicate&&settled)balance+=resale[item.rarity];const record={id:r.id,chest:r.chest,item:item.id,settled};state.receipts.push(record);if(!settled)pending={...record,duplicate};}
- if(owned.has(raw?.equip?.pet))state.equip.pet=raw.equip.pet;
- return {state,balance,owned,pending,earned:budget,refund:Math.max(0,budget-legacy.balance)};}
-function isPrefix(a,b){return a.receipts.length<=b.receipts.length&&a.receipts.every((r,i)=>{let s=b.receipts[i];return r.id===s.id&&r.chest===s.chest&&r.item===s.item&&(!r.settled||s.settled)})}
-// Backups may extend the same receipt chain. Divergent chains never combine spending.
+// Preserve the old purchase ledger. Convert each first-time acquisition into a distinct new pet
+// of the same rarity. If that tier is full, refund the original chest cost. Historical duplicate
+// sales keep their old payout; a pending old reward is automatically kept or sold on migration.
+function convertPrevious(raw,budget){let balance=budget,refund=0,receipts=[],seen=new Set(),mapped=new Map(),owned=new Set();
+ for(const r of Array.isArray(raw)?raw:[]){const chest=chests[r?.chest],old=previousById.get(r?.item);if(!r||typeof r.id!=='string'||seen.has(r.id)||!chest||!old||balance<chest.cost)break;
+  seen.add(r.id);balance-=chest.cost;
+  if(mapped.has(old.id))balance+=resale[old.rarity];else{const pool=pools[old.rarity];const index=previousCatalog.indexOf(old)%pool.length;let selected=null;for(let k=0;k<pool.length;k++){const candidate=pool[(index+k)%pool.length];if(!owned.has(candidate.id)){selected=candidate;break}}mapped.set(old.id,selected?.id||null);if(selected)owned.add(selected.id);else refund+=chest.cost;}
+  receipts.push({id:r.id,chest:r.chest,item:r.item,settled:true});if(r.settled!==true)break;
+ }return {balance:balance+refund,refund,receipts,mapped,owned,seen};}
+function normalize(raw,budget){const state=empty();const v=raw?.version;
+ let legacy=legacyLedger(v===2||v===3?raw.legacyReceipts:raw?.receipts,budget);state.legacyReceipts=legacy.receipts;
+ const prev=convertPrevious(v===3?raw.previousPetReceipts:v===2?raw.receipts:[],Math.max(budget,legacy.balance));state.previousPetReceipts=prev.receipts;
+ let balance=prev.balance,pending=null,owned=prev.owned,seen=prev.seen;
+ for(let r of v===3&&Array.isArray(raw.receipts)?raw.receipts:[]){if(!r||typeof r.id!=='string'||seen.has(r.id)||pending)break;const chest=chests[r.chest],item=byId.get(r.item);if(!chest||!item||balance<chest.cost)break;seen.add(r.id);balance-=chest.cost;let duplicate=owned.has(item.id);if(!duplicate)owned.add(item.id);let settled=r.settled===true;if(duplicate&&settled)balance+=resale[item.rarity];const record={id:r.id,chest:r.chest,item:item.id,settled};state.receipts.push(record);if(!settled)pending={...record,duplicate};}
+ const equipId=v===2?prev.mapped.get(raw?.equip?.pet):raw?.equip?.pet;if(owned.has(equipId))state.equip.pet=equipId;
+ return {state,balance,owned,pending,earned:budget,refund:Math.max(0,budget-legacy.balance),petRefund:prev.refund};}
+function isPrefix(a,b){return a.length<=b.length&&a.every((r,i)=>{let s=b[i];return r.id===s.id&&r.chest===s.chest&&r.item===s.item&&(!r.settled||s.settled)})}
+// Recover the longest compatible transaction chain across storage and backup. Never sum divergent ledgers.
 function recover(db,storage){let budget=earned(db),ar=db.shop,br=null;try{br=JSON.parse(storage.getItem('recall-shards-v1')||'null')}catch{};let a=normalize(ar,budget).state,b=normalize(br,budget).state;let chosen;
- if(ar?.version===2&&br?.version!==2)chosen=a;else if(br?.version===2&&ar?.version!==2)chosen=b;else if(ar?.version!==2&&br?.version!==2){const al=a.legacyReceipts,bl=b.legacyReceipts;chosen=isPrefix({receipts:bl},{receipts:al})&&al.length>=bl.length?a:b;if(!bl.length)chosen=a;}else {chosen=isPrefix(b,a)&&!isPrefix(a,b)?a:b;if(!b.receipts.length&&a.receipts.length)chosen=a;if(isPrefix(a,b)&&isPrefix(b,a))chosen=br?b:a;}
+ const keys=['legacyReceipts','previousPetReceipts','receipts'];
+ const prefix=(x,y)=>keys.every(k=>isPrefix(x[k],y[k]));
+ if(prefix(b,a)&&!prefix(a,b))chosen=a;else if(prefix(a,b)&&!prefix(b,a))chosen=b;else if(prefix(a,b)&&prefix(b,a))chosen=br?(ar?.version===3&&br?.version!==3?a:b):a;else chosen=br?b:a;
  return normalize(chosen,budget)}
 function roll(chest,rng=Math.random){let x=rng()*100,sum=0,r=4;for(let i=0;i<5;i++){sum+=chests[chest].odds[i];if(x<sum){r=i;break}}let pool=pools[r];return pool[Math.min(pool.length-1,Math.floor(rng()*pool.length))]}
 function open(raw,budget,chest,rng=Math.random,receiptId){let x=normalize(raw,budget);if(x.pending||!chests[chest]||x.balance<chests[chest].cost)return null;let item=roll(chest,rng);x.state.receipts.push({id:receiptId,chest,item:item.id,settled:false});return normalize(x.state,budget)}

@@ -1,3 +1,7 @@
+Recall 1.9.5 — Chest animation overhaul
+
+Three redesigned chest scenes. Upload index.html, shop-ui.js and shop.css together, or deploy the full package. Chest durations, skip controls, reduced motion, rewards, pet ownership and learning data are unchanged.
+
 Recall 1.9.4 — Transparent companions
 
 All 50 existing pets use transparent, borderless artwork. IDs, names, rarity, ownership, and reward rules are unchanged. Upload index.html, shop.css, and pet-art.js together or deploy the entire release. No separate pets folder required. The home-screen app icon is unchanged.

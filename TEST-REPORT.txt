@@ -1,6 +1,3 @@
-Recall 1.9.4 — Transparent companions
-PASS: all 50 catalog IDs exactly match the embedded artwork keys. All 50 images are 256 × 256 RGBA PNGs, with transparent corners and substantial transparent regions.
-PASS: all 50 embedded images decoded successfully in Chromium. Isolated rendering with the actual site styles confirmed transparent preview backgrounds, no portrait borders, no rounded avatar corners, and object-fit: contain for equipped pets.
-PASS: node syntax checks for pet-art.js, shop.js and shop-ui.js.
-PASS: byte-for-byte comparison of learning engine, app, shop logic, pet catalog, vocabulary, main stylesheet and app icons against 1.9.3. The pet IDs, currency rules, saved data and app icon are unchanged.
-LIMITATIONS: full application navigation was blocked by the browser environment (ERR_BLOCKED_BY_ADMINISTRATOR); no physical iPhone or live GitHub deployment testing was performed. Artwork was assembled from generated transparent sprite sheets and six hand-refined original portrait cutouts. Some original portraits retain partial-body framing or slightly imperfect edges. All 50 sprites were reviewed in contact sheets during assembly, but not at every display size. No external image files are needed.
+Recall 1.9.7 test report
+
+PASS: Node syntax checks completed. Chest shop visuals updated to use inline vector art and CSS-driven cinematics only; no reward odds, purchase logic, economy, pet data, save format, or study logic changed. Modified files: index.html, shop-ui.js, shop.css. No real-money purchases.

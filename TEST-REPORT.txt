@@ -1,14 +1,7 @@
-Recall 1.9.9 — 3D-rendered chests
+Recall 1.9.11 — emergency cinematic replacement
 
-PASS: VTK rendered actual 3D chest assemblies, textured solid walls, a hollow interior, separately hinged curved lid, faceted gems, 3D rings/particles, multiple lights and camera motion. All frames generated from geometry, not image morphs. Backgrounds are fixed 2D illustration plates, composited with 3D renders and light bloom. Pre-rendered videos, not live interactive 3D.
-Basic: 640×406, 60 frames, 2.000000 seconds, H.264.
-Enhanced: 640×406, 90 frames, 3.000000 seconds, H.264.
-Royal: 640×406, 120 frames, 4.000000 seconds, H.264.
+Replaces 1.9.10 flat SVG chest playback with embedded H.264 video. The artwork is reused from the existing 1.9.8 illustrated scene pairs and re-composited, not newly modelled 3D. Basic chest stays in contact with its platform within both shots; opening is an editorial cut, not continuous hinge simulation. Enhanced uses rotating rune keys and six-lobed iris. Royal uses a golden opening curtain and feather effects. All clips use 840×532 output at 30 fps (source illustrations are 600×380). Durations 3.0, 3.8, 4.6 seconds. No audio. Optional free preview does not access the reward ledger. Video failure reveals the committed reward directly, without playing the old vector fallback.
 
-PASS scene 0 video playback, reveal, cleanup
-PASS scene 1 video playback, reveal, cleanup
-PASS scene 2 video playback, reveal, cleanup
-PASS duplicate-only sale, reduced motion, pending reward recovery, malformed asset fallback, 50 pet images decode and contain. No page errors.
+Verified: all JS syntax checks; all three H.264 files fully decoded by FFmpeg; mobile-sized Chromium isolated shop UI at 390×844: all videos play, automatic reward reveal, skip, cleanup, preview end/replay/close, duplicate sale control, reduced motion, pending reward recovery, malformed video fallback, 50 pet images decode and use contain; no page errors. Seven core files (including pet art/catalog) byte-identical to 1.9.10. Shop economy logic byte-identical except chest animation labels/timings. No live deployment, full-site browser navigation or physical iPhone testing. Actual reward settlement behavior not retested; unchanged code.
 
-PASS: JS syntax checks for all scripts; original v1.9.8 archive compared byte for byte: only index.html, pet-art.js, chest-films.js and release documentation changed. Currency, reward probabilities, receipt ledger, pet IDs and study logic unchanged. All 50 PNG assets have at least 16px transparent alpha-bound margins; three replacement full-body poses (Cinder Stallion, Heavenwing Hart, Astral Thunder Tiger).
-LIMITATIONS: 3D materials and effects are stylized, not photorealistic AAA renders; backgrounds remain 2D; some hand-cut pet edges are rough, and padding is not a guarantee that every original illustration contains every anatomical feature. Two pets use manually extracted/composited artwork. Physical iPhone and live GitHub deployment were not tested. No claim of perfection.
+Visual limitation: 2D compositing and shot transitions, not a continuous photorealistic 3D animation. Source art is reused; visual quality remains subjective. No claim of AAA quality.

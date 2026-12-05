@@ -2,7 +2,7 @@
 const RecallShop=(()=>{
 'use strict';
 const rarities=['Common','Rare','Epic','Legendary','Mythic'],colors=['#a3aab5','#60a5fa','#b78af5','#e4b34b','#f08db7'],resale=[10,25,50,125,500],awards=[0,50,100,175];
-const chests=[{name:'Basic',cost:75,odds:[45,32,18,4.5,.5],animation:'Stoneheart Break',ms:2600},{name:'Enhanced',cost:150,odds:[23,32,32,11,2],animation:'Astral Seal Unbound',ms:3600},{name:'Royal',cost:300,odds:[10,30,35,20,5],animation:'Heavenfall Revelation',ms:4600}];
+const chests=[{name:'Basic',cost:75,odds:[45,32,18,4.5,.5],animation:'Crystal Break',ms:3000},{name:'Enhanced',cost:150,odds:[23,32,32,11,2],animation:'Arcane Awakening',ms:3800},{name:'Royal',cost:300,odds:[10,30,35,20,5],animation:'Celestial Ascension',ms:4600}];
 const legacyTypes=['Background','Flashcard skin','Text style','Answer effect','Full theme'];
 // Hand-selected palette families. Each family has its own motif and coordinated colors.
 const palettes=[

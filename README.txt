@@ -43,3 +43,5 @@ No live deployment has been performed. See TEST-REPORT.txt for checks and limita
 1.9.8: Self-contained MP4 chest cinematics, themed artwork, improved sprite margins and seven replacement sprites. No additional folder required.
 
 1.9.9: actual modeled 3D chest geometry rendered into offline H.264 films; three pet cutout replacements; no save schema changes.
+
+1.9.11: Replaced chest cinematics with illustrated H.264 clips; free previews, direct reward fallback, unchanged economy and pet collection.

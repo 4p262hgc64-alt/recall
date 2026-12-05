@@ -1,7 +1,12 @@
-Recall 1.9.11 — emergency cinematic replacement
+Recall 1.9.12 — verification
 
-Replaces 1.9.10 flat SVG chest playback with embedded H.264 video. The artwork is reused from the existing 1.9.8 illustrated scene pairs and re-composited, not newly modelled 3D. Basic chest stays in contact with its platform within both shots; opening is an editorial cut, not continuous hinge simulation. Enhanced uses rotating rune keys and six-lobed iris. Royal uses a golden opening curtain and feather effects. All clips use 840×532 output at 30 fps (source illustrations are 600×380). Durations 3.0, 3.8, 4.6 seconds. No audio. Optional free preview does not access the reward ledger. Video failure reveals the committed reward directly, without playing the old vector fallback.
+Changes: original shop covers are byte-identical to 1.9.11. Original painted closed chest and surroundings retained; lid surface, cap and inner face are articulated using separate paint-derived layers with continuous intermediate poses. Local lighting and previous tier-specific effects retained. No closed-to-open whole-scene transition. No preview-animation buttons or replay UI. Pet previews and normal skip control remain.
 
-Verified: all JS syntax checks; all three H.264 files fully decoded by FFmpeg; mobile-sized Chromium isolated shop UI at 390×844: all videos play, automatic reward reveal, skip, cleanup, preview end/replay/close, duplicate sale control, reduced motion, pending reward recovery, malformed video fallback, 50 pet images decode and use contain; no page errors. Seven core files (including pet art/catalog) byte-identical to 1.9.10. Shop economy logic byte-identical except chest animation labels/timings. No live deployment, full-site browser navigation or physical iPhone testing. Actual reward settlement behavior not retested; unchanged code.
+Checks performed:
+- All three embedded MP4 files match the downloadable clips byte-for-byte. 840 x 532, 30 FPS; 90, 114, 138 frames respectively.
+- Node syntax checks on changed JavaScript passed.
+- Mobile-size Chromium (390 x 844) isolated UI harness: all three videos played, automatic reveal and skip worked, video URLs cleaned up. Duplicate sell-only UI, reduced motion, pending reward recovery and malformed video fallback passed. Shop has three opening buttons and no animation previews. All 50 pet portraits decoded and used contain fitting. No page errors.
+- Compared to 1.9.11: exact shop covers, pet art/catalog, economy, app and study code unchanged. No new save schema or storage keys.
+- Visual inspection of intermediate frames.
 
-Visual limitation: 2D compositing and shot transitions, not a continuous photorealistic 3D animation. Source art is reused; visual quality remains subjective. No claim of AAA quality.
+Limitations: painted-layer perspective compositing, not fully modeled 3D. Some inner-lid and crown edges are simplified and can look flatter than the original illustration. No live deployment or physical iPhone test; browser checks are isolated, not a full-site navigation or persistent transaction test.

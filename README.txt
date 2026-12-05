@@ -45,3 +45,5 @@ No live deployment has been performed. See TEST-REPORT.txt for checks and limita
 1.9.9: actual modeled 3D chest geometry rendered into offline H.264 films; three pet cutout replacements; no save schema changes.
 
 1.9.11: Replaced chest cinematics with illustrated H.264 clips; free previews, direct reward fallback, unchanged economy and pet collection.
+
+1.9.12: Same 1.9.11 shop illustrations and reward tiers. Continuous painted-layer lid articulation replaces the scene cuts; removed the free animation-preview button and replay UI. Normal opening and skip controls remain.

@@ -60,8 +60,5 @@
 
 /* 1.9.11: full illustrated films and non-transactional previews. */
 .chest-stage:has(.chest-film-cover),.film-stage{aspect-ratio:840/532;}
-.chest-preview-button{width:100%;margin-top:7px;font-size:12px;}
-.preview-finish{display:grid;gap:12px;justify-items:center}.preview-finish .chest-film-cover{border-radius:12px;max-width:100%;height:auto;}.preview-finish .row{justify-content:center}
 .reward-tier-0{background:linear-gradient(165deg,#203e47,#17242d 72%);border-color:#5b9fa4;box-shadow:0 12px 48px #214b5050}.reward-tier-1{background:linear-gradient(165deg,#322b58,#1d1933 72%);border-color:#9c83d9;box-shadow:0 12px 48px #5b3d9750}.reward-tier-2{background:linear-gradient(165deg,#fff8e9,#e9edf8 90%);color:#302818;border-color:#d7b879;box-shadow:0 12px 48px #dfb87155}.reward-tier-2 .cine-title{color:#4e3c20}.reward-tier-2 .reward-rarity{color:#55432a;text-shadow:none}.reward-tier-2 .reward-reveal h2{color:#302818}.reward-tier-2 .reward-reveal p:not(.reward-rarity){color:#514534}.reward-tier-2 button:not(.primary){background:#fffaf0;color:#4d3a1e;border-color:#c6ad7c}.reward-tier-2 .pet-preview{background:radial-gradient(ellipse at 50% 60%,#fff5d8 0%,transparent 72%);border:0}.reward-reveal .pet-preview{width:min(100%,300px,42dvh);height:auto;aspect-ratio:1;max-height:none;margin:0 auto;padding:8px;}
 .reward-reveal .pet-preview .pet-portrait{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;}
-@media(max-width:700px){.chest-preview-button{grid-column:1/-1;margin-top:0;}}

@@ -8,6 +8,7 @@ function shopCommit(x){let old=db.shop;try{localStorage.setItem('recall-shards-v
 /* Three authored chest silhouettes. Each SVG owns its gradient IDs. */
 let chestArtSerial=0;
 function shopChestArt(n,vectorOnly=false){
+ if(!vectorOnly&&typeof RecallChestFilms!=='undefined'&&RecallChestFilms[n])return `<img class="chest-film-cover" src="${RecallChestFilms[n].cover}" alt="" draggable="false">`;
  const uid='rcch'+(++chestArtSerial), g=(id)=>`url(#${uid}${id})`;
  const palette=[['#d6a779','#563323','#25191d','#a78058','#ffe3a8','#81efec'],['#b7caff','#4b4290','#151d43','#7288c8','#e7e8ff','#b4a0ff'],['#fff0bb','#92703b','#25213c','#c89b4c','#fff6d4','#ffdb89']][n];
  const [hi,mid,deep,metal,edge,gem]=palette;
@@ -21,12 +22,23 @@ function shopChestArt(n,vectorOnly=false){
 }
 /* Decorative-only cinematic timeline. No random outcome, timing or transaction logic here. */
 function chestCinematic(n,c,vectorOnly=false){
- const fx=n===0?`<div class="cine-impact"></div><div class="cine-crack"></div>${Array.from({length:9},(_,i)=>`<i class="cine-fragment" style="--angle:${i*40}deg;--dist:${66+(i%3)*28}px;--spin:${i*47+80}deg"></i>`).join('')}`:n===1?`<div class="cine-portal"><i></i><i></i><i></i>${Array.from({length:12},(_,i)=>`<b style="--rot:${i*30}deg">${['◇','✦','△','✧'][i%4]}</b>`).join('')}</div><div class="cine-orbit orbit-a"></div><div class="cine-orbit orbit-b"></div><div class="cine-vortex"></div>`:`<div class="cine-stars">${Array.from({length:19},(_,i)=>`<i style="--x:${(i*37+11)%95}%;--y:${(i*29+7)%74}%;--d:${(i%7)*70}ms;--s:${2+i%4}px"></i>`).join('')}</div><div class="cine-sun"></div><div class="cine-gate left-gate"></div><div class="cine-gate right-gate"></div><div class="cine-cloud cloud-a"></div><div class="cine-cloud cloud-b"></div><div class="cine-cloud cloud-c"></div><div class="cine-cloud cloud-d"></div><div class="cine-beam"></div><div class="cine-horizon"></div>`;
+ if(!vectorOnly&&typeof RecallChestFilms!=='undefined'&&RecallChestFilms[n])return `<div class="cinematic film-cinematic film-tier-${n}"><p class="cine-title">${c.animation}</p><div class="film-stage" aria-hidden="true"><img class="chest-film-poster" src="${RecallChestFilms[n].cover}" alt=""><video class="chest-film-motion" muted playsinline preload="auto" aria-hidden="true" disablepictureinpicture></video></div><button id="skipopening">Skip animation</button></div>`;
+ const fx=n===0?`<div class="cine-impact"></div><div class="cine-crack"></div>${Array.from({length:9},(_,i)=>`<i class="cine-fragment" style="--angle:${i*40}deg;--dist:${66+(i%3)*28}px;--spin:${i*47+80}deg"></i>`).join('')}`:n===1?`<div class="cine-portal"><i></i><i></i><i></i>${Array.from({length:12},(_,i)=>`<b style="--rot:${i*30}deg">${['◇','✦','△','✧'][i%4]}</b>`).join('')}</div><div class="cine-orbit orbit-a"></div><div class="cine-orbit orbit-b"></div><div class="cine-vortex"></div>`:`<div class="cine-stars">${Array.from({length:19},(_,i)=>`<i style="--x:${(i*37+11)%95}%;--y:${(i*29+7)%74}%;--d:${(i%7)*70}ms;--s:${2+i%4}px"></i>`).join('')}</div><div class="cine-sun"></div><div class="cine-gate left-gate"></div><div class="cine-gate right-gate"></div><div class="cine-beam"></div><div class="cine-horizon"></div>`;
  return `<div class="cinematic cinematic-${n}" style="--cine-time:${c.ms}ms"><p class="cine-title">${c.animation}</p><div class="cine-stage" aria-hidden="true"><div class="cine-floor"></div>${fx}<div class="cine-chest">${shopChestArt(n,true)}</div><div class="cine-openlight"></div></div><button id="skipopening">Skip animation</button></div>`;
 }
 // Give each opening its own image URL, so repeated opens restart at frame one.
-function releaseChestFilm(d){if(d&&d.dataset&&d.dataset.filmUrl){try{URL.revokeObjectURL(d.dataset.filmUrl)}catch(e){}delete d.dataset.filmUrl;}}
-function startChestFilm(d,n,c,reveal){releaseChestFilm(d);clearTimeout(shopRevealTimer);shopRevealTimer=setTimeout(reveal,c.ms);}
+function releaseChestFilm(d){const v=d.querySelector("video.chest-film-motion");if(v){v.onended=v.onerror=v.onplaying=null;v.pause();v.removeAttribute("src");v.load();}let u=d.dataset.filmUrl;if(u){URL.revokeObjectURL(u);delete d.dataset.filmUrl;}}
+function startChestFilm(d,n,c,reveal){
+ const video=d.querySelector('.chest-film-motion');
+ if(!video){shopRevealTimer=setTimeout(reveal,c.ms);return;}
+ let started=false,failed=false;
+ const fallback=()=>{if(failed||!video.isConnected)return;failed=true;clearTimeout(shopRevealTimer);video.pause();releaseChestFilm(d);d.innerHTML=chestCinematic(n,c,true);d.querySelector('#skipopening').onclick=reveal;shopRevealTimer=setTimeout(reveal,c.ms);};
+ video.muted=true;video.defaultMuted=true;video.playsInline=true;
+ video.onplaying=()=>{if(started||failed||!video.isConnected)return;started=true;clearTimeout(shopRevealTimer);video.classList.add('film-loaded');shopRevealTimer=setTimeout(reveal,Math.max(c.ms,RecallChestFilms[n].duration||0)+1500);};
+ video.onended=()=>{if(!failed&&video.isConnected)reveal();};video.onerror=fallback;
+ shopRevealTimer=setTimeout(fallback,2200);
+ try{const bytes=Uint8Array.from(atob(RecallChestFilms[n].film),v=>v.charCodeAt(0));d.dataset.filmUrl=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));video.src=d.dataset.filmUrl;const playback=video.play();if(playback&&playback.catch)playback.catch(fallback);}catch(e){fallback();}
+}
 function petBadge(){let item=RecallShop.byId.get(db.shop?.equip?.pet);return item?`<span class="equipped-pet" title="${esc(item.name)}" style="--pet-rarity:${RecallShop.colors[item.rarity]}">${petArt(item)}</span>`:''}
 
 function shopPreview(item){return `<div class="pet-preview rarity-${item.rarity}" style="--rarity:${RecallShop.colors[item.rarity]};--pet-a:${item.a};--pet-b:${item.b}">${petArt(item)}</div>`}

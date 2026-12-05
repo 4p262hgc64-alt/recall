@@ -1,3 +1,14 @@
-Recall 1.9.7 test report
+Recall 1.9.9 — 3D-rendered chests
 
-PASS: Node syntax checks completed. Chest shop visuals updated to use inline vector art and CSS-driven cinematics only; no reward odds, purchase logic, economy, pet data, save format, or study logic changed. Modified files: index.html, shop-ui.js, shop.css. No real-money purchases.
+PASS: VTK rendered actual 3D chest assemblies, textured solid walls, a hollow interior, separately hinged curved lid, faceted gems, 3D rings/particles, multiple lights and camera motion. All frames generated from geometry, not image morphs. Backgrounds are fixed 2D illustration plates, composited with 3D renders and light bloom. Pre-rendered videos, not live interactive 3D.
+Basic: 640×406, 60 frames, 2.000000 seconds, H.264.
+Enhanced: 640×406, 90 frames, 3.000000 seconds, H.264.
+Royal: 640×406, 120 frames, 4.000000 seconds, H.264.
+
+PASS scene 0 video playback, reveal, cleanup
+PASS scene 1 video playback, reveal, cleanup
+PASS scene 2 video playback, reveal, cleanup
+PASS duplicate-only sale, reduced motion, pending reward recovery, malformed asset fallback, 50 pet images decode and contain. No page errors.
+
+PASS: JS syntax checks for all scripts; original v1.9.8 archive compared byte for byte: only index.html, pet-art.js, chest-films.js and release documentation changed. Currency, reward probabilities, receipt ledger, pet IDs and study logic unchanged. All 50 PNG assets have at least 16px transparent alpha-bound margins; three replacement full-body poses (Cinder Stallion, Heavenwing Hart, Astral Thunder Tiger).
+LIMITATIONS: 3D materials and effects are stylized, not photorealistic AAA renders; backgrounds remain 2D; some hand-cut pet edges are rough, and padding is not a guarantee that every original illustration contains every anatomical feature. Two pets use manually extracted/composited artwork. Physical iPhone and live GitHub deployment were not tested. No claim of perfection.

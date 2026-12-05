@@ -38,3 +38,8 @@ BACKUPS
 Recall saves data in this browser on this device. It does not sync between devices. Export a backup regularly. The full restore replaces study history, flashcards and settings while retaining higher local achievements and protecting local pet purchase history. Achievement-only recovery preserves other progress.
 
 No live deployment has been performed. See TEST-REPORT.txt for checks and limitations.
+
+
+1.9.8: Self-contained MP4 chest cinematics, themed artwork, improved sprite margins and seven replacement sprites. No additional folder required.
+
+1.9.9: actual modeled 3D chest geometry rendered into offline H.264 films; three pet cutout replacements; no save schema changes.

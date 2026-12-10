@@ -184,3 +184,6 @@ label:has(> .check-copy){padding:5px 0;margin:5px 0}
 .award-result .award-hero{background:none}.award-result .award-hero>.award-icon{width:80px;height:90px;filter:drop-shadow(0 4px 8px var(--medal-soft))}
 .award-result.award-upgrade,.award-level:is(.award-gold,.award-platinum){box-shadow:0 0 16px var(--medal-soft)}
 .platinum-milestone{padding:14px 0 0;margin-top:14px;border-top:1px solid var(--line)}.platinum-milestone progress{width:100%;accent-color:#9064cd;margin:8px 0}.platinum-milestone p{margin:5px 0 8px;font-size:13px}.platinum-milestone button{width:100%}.platinum-milestone small{font-variant-numeric:tabular-nums}
+
+/* Pre-test countdown */
+.test-ready{display:grid;justify-items:center;gap:3px}.test-ready small{font:600 16px/1.3 system-ui,sans-serif;color:inherit;opacity:.85}.test-ready strong{font:750 clamp(48px,12vw,86px)/1.05 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:inherit}.test-ready-clock{color:var(--muted);--clock-color:var(--muted)}.live-short .test-ready strong{font-size:clamp(40px,10vw,60px)}

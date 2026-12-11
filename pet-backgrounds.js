@@ -191,7 +191,7 @@ function buildPetBackground(pet){
 const RecallIllustratedBackgrounds = {
   "portrait-0-0": {
     "name": "Sunset Cottage Valley",
-    "image": "backgrounds/portrait-0-0.png"
+    "image": "backgrounds/portrait-0-0.webp"
   },
   "portrait-0-1": {
     "name": "Lakeside Cottage Porch",
@@ -231,363 +231,363 @@ const RecallIllustratedBackgrounds = {
   },
   "portrait-1-0": {
     "name": "Illustrated Realm 1-1-1",
-    "image": "backgrounds/portrait-1-0.png"
+    "image": "backgrounds/portrait-1-0.webp"
   },
   "portrait-1-1": {
     "name": "Illustrated Realm 1-1-2",
-    "image": "backgrounds/portrait-1-1.png"
+    "image": "backgrounds/portrait-1-1.webp"
   },
   "portrait-1-2": {
     "name": "Illustrated Realm 1-1-3",
-    "image": "backgrounds/portrait-1-2.png"
+    "image": "backgrounds/portrait-1-2.webp"
   },
   "portrait-1-3": {
     "name": "Illustrated Realm 1-2-1",
-    "image": "backgrounds/portrait-1-3.png"
+    "image": "backgrounds/portrait-1-3.webp"
   },
   "portrait-1-4": {
     "name": "Illustrated Realm 1-2-2",
-    "image": "backgrounds/portrait-1-4.png"
+    "image": "backgrounds/portrait-1-4.webp"
   },
   "portrait-1-5": {
     "name": "Illustrated Realm 1-2-3",
-    "image": "backgrounds/portrait-1-5.png"
+    "image": "backgrounds/portrait-1-5.webp"
   },
   "portrait-1-6": {
     "name": "Illustrated Realm 1-3-1",
-    "image": "backgrounds/portrait-1-6.png"
+    "image": "backgrounds/portrait-1-6.webp"
   },
   "portrait-1-7": {
     "name": "Illustrated Realm 1-3-2",
-    "image": "backgrounds/portrait-1-7.png"
+    "image": "backgrounds/portrait-1-7.webp"
   },
   "portrait-1-8": {
     "name": "Illustrated Realm 1-3-3",
-    "image": "backgrounds/portrait-1-8.png"
+    "image": "backgrounds/portrait-1-8.webp"
   },
   "portrait-1-9": {
     "name": "Illustrated Realm 2-1-1",
-    "image": "backgrounds/portrait-1-9.png"
+    "image": "backgrounds/portrait-1-9.webp"
   },
   "portrait-2-0": {
     "name": "Illustrated Realm 2-1-2",
-    "image": "backgrounds/portrait-2-0.png"
+    "image": "backgrounds/portrait-2-0.webp"
   },
   "portrait-2-1": {
     "name": "Illustrated Realm 2-1-3",
-    "image": "backgrounds/portrait-2-1.png"
+    "image": "backgrounds/portrait-2-1.webp"
   },
   "portrait-2-2": {
     "name": "Illustrated Realm 2-2-1",
-    "image": "backgrounds/portrait-2-2.png"
+    "image": "backgrounds/portrait-2-2.webp"
   },
   "portrait-2-3": {
     "name": "Illustrated Realm 2-2-2",
-    "image": "backgrounds/portrait-2-3.png"
+    "image": "backgrounds/portrait-2-3.webp"
   },
   "portrait-2-4": {
     "name": "Illustrated Realm 2-2-3",
-    "image": "backgrounds/portrait-2-4.png"
+    "image": "backgrounds/portrait-2-4.webp"
   },
   "portrait-2-5": {
     "name": "Illustrated Realm 2-3-1",
-    "image": "backgrounds/portrait-2-5.png"
+    "image": "backgrounds/portrait-2-5.webp"
   },
   "portrait-2-6": {
     "name": "Illustrated Realm 2-3-2",
-    "image": "backgrounds/portrait-2-6.png"
+    "image": "backgrounds/portrait-2-6.webp"
   },
   "portrait-2-7": {
     "name": "Illustrated Realm 2-3-3",
-    "image": "backgrounds/portrait-2-7.png"
+    "image": "backgrounds/portrait-2-7.webp"
   },
   "portrait-2-8": {
     "name": "Illustrated Realm 3-1-1",
-    "image": "backgrounds/portrait-2-8.png"
+    "image": "backgrounds/portrait-2-8.webp"
   },
   "portrait-2-9": {
     "name": "Illustrated Realm 3-1-2",
-    "image": "backgrounds/portrait-2-9.png"
+    "image": "backgrounds/portrait-2-9.webp"
   },
   "portrait-2-10": {
     "name": "Illustrated Realm 3-1-3",
-    "image": "backgrounds/portrait-2-10.png"
+    "image": "backgrounds/portrait-2-10.webp"
   },
   "portrait-2-11": {
     "name": "Illustrated Realm 3-2-1",
-    "image": "backgrounds/portrait-2-11.png"
+    "image": "backgrounds/portrait-2-11.webp"
   },
   "portrait-3-0": {
     "name": "Illustrated Realm 3-2-2",
-    "image": "backgrounds/portrait-3-0.png"
+    "image": "backgrounds/portrait-3-0.webp"
   },
   "portrait-3-1": {
     "name": "Illustrated Realm 3-2-3",
-    "image": "backgrounds/portrait-3-1.png"
+    "image": "backgrounds/portrait-3-1.webp"
   },
   "portrait-3-2": {
     "name": "Illustrated Realm 3-3-1",
-    "image": "backgrounds/portrait-3-2.png"
+    "image": "backgrounds/portrait-3-2.webp"
   },
   "portrait-3-3": {
     "name": "Illustrated Realm 3-3-2",
-    "image": "backgrounds/portrait-3-3.png"
+    "image": "backgrounds/portrait-3-3.webp"
   },
   "portrait-3-4": {
     "name": "Illustrated Realm 3-3-3",
-    "image": "backgrounds/portrait-3-4.png"
+    "image": "backgrounds/portrait-3-4.webp"
   },
   "portrait-3-5": {
     "name": "Illustrated Realm 4-1-1",
-    "image": "backgrounds/portrait-3-5.png"
+    "image": "backgrounds/portrait-3-5.webp"
   },
   "portrait-3-6": {
     "name": "Illustrated Realm 4-1-2",
-    "image": "backgrounds/portrait-3-6.png"
+    "image": "backgrounds/portrait-3-6.webp"
   },
   "portrait-3-7": {
     "name": "Illustrated Realm 4-1-3",
-    "image": "backgrounds/portrait-3-7.png"
+    "image": "backgrounds/portrait-3-7.webp"
   },
   "portrait-3-8": {
     "name": "Illustrated Realm 4-2-1",
-    "image": "backgrounds/portrait-3-8.png"
+    "image": "backgrounds/portrait-3-8.webp"
   },
   "portrait-3-9": {
     "name": "Illustrated Realm 4-2-2",
-    "image": "backgrounds/portrait-3-9.png"
+    "image": "backgrounds/portrait-3-9.webp"
   },
   "portrait-4-0": {
     "name": "Illustrated Realm 4-2-3",
-    "image": "backgrounds/portrait-4-0.png"
+    "image": "backgrounds/portrait-4-0.webp"
   },
   "portrait-4-1": {
     "name": "Illustrated Realm 4-3-1",
-    "image": "backgrounds/portrait-4-1.png"
+    "image": "backgrounds/portrait-4-1.webp"
   },
   "portrait-4-2": {
     "name": "Solar Sky Palace",
-    "image": "backgrounds/portrait-4-2.png"
+    "image": "backgrounds/portrait-4-2.webp"
   },
   "portrait-4-3": {
     "name": "Illustrated Realm 4-3-2",
-    "image": "backgrounds/portrait-4-3.png"
+    "image": "backgrounds/portrait-4-3.webp"
   },
   "portrait-4-4": {
     "name": "Illustrated Realm 4-3-3",
-    "image": "backgrounds/portrait-4-4.png"
+    "image": "backgrounds/portrait-4-4.webp"
   },
   "portrait-4-5": {
     "name": "Illustrated Realm 5-1-1",
-    "image": "backgrounds/portrait-4-5.png"
+    "image": "backgrounds/portrait-4-5.webp"
   },
   "portrait-4-6": {
     "name": "Illustrated Realm 5-1-2",
-    "image": "backgrounds/portrait-4-6.png"
+    "image": "backgrounds/portrait-4-6.webp"
   },
   "portrait-4-7": {
     "name": "Illustrated Realm 5-1-3",
-    "image": "backgrounds/portrait-4-7.png"
+    "image": "backgrounds/portrait-4-7.webp"
   },
   "portrait-exp113-0-0": {
     "name": "Illustrated Realm 5-2-1",
-    "image": "backgrounds/portrait-exp113-0-0.png"
+    "image": "backgrounds/portrait-exp113-0-0.webp"
   },
   "portrait-exp113-0-1": {
     "name": "Illustrated Realm 5-2-2",
-    "image": "backgrounds/portrait-exp113-0-1.png"
+    "image": "backgrounds/portrait-exp113-0-1.webp"
   },
   "portrait-exp113-0-2": {
     "name": "Aurora over the Frozen Bay",
-    "image": "backgrounds/portrait-exp113-0-2.png"
+    "image": "backgrounds/portrait-exp113-0-2.webp"
   },
   "portrait-exp113-0-3": {
     "name": "Illustrated Realm 5-2-3",
-    "image": "backgrounds/portrait-exp113-0-3.png"
+    "image": "backgrounds/portrait-exp113-0-3.webp"
   },
   "portrait-exp113-0-4": {
     "name": "Illustrated Realm 5-3-1",
-    "image": "backgrounds/portrait-exp113-0-4.png"
+    "image": "backgrounds/portrait-exp113-0-4.webp"
   },
   "portrait-exp113-0-5": {
     "name": "Illustrated Realm 5-3-2",
-    "image": "backgrounds/portrait-exp113-0-5.png"
+    "image": "backgrounds/portrait-exp113-0-5.webp"
   },
   "portrait-exp113-0-6": {
     "name": "Illustrated Realm 5-3-3",
-    "image": "backgrounds/portrait-exp113-0-6.png"
+    "image": "backgrounds/portrait-exp113-0-6.webp"
   },
   "portrait-exp113-0-7": {
     "name": "Illustrated Realm 6-1-1",
-    "image": "backgrounds/portrait-exp113-0-7.png"
+    "image": "backgrounds/portrait-exp113-0-7.webp"
   },
   "portrait-exp113-0-8": {
     "name": "Illustrated Realm 6-1-2",
-    "image": "backgrounds/portrait-exp113-0-8.png"
+    "image": "backgrounds/portrait-exp113-0-8.webp"
   },
   "portrait-exp113-0-9": {
     "name": "Illustrated Realm 6-1-3",
-    "image": "backgrounds/portrait-exp113-0-9.png"
+    "image": "backgrounds/portrait-exp113-0-9.webp"
   },
   "portrait-exp113-1-0": {
     "name": "Illustrated Realm 6-2-1",
-    "image": "backgrounds/portrait-exp113-1-0.png"
+    "image": "backgrounds/portrait-exp113-1-0.webp"
   },
   "portrait-exp113-1-1": {
     "name": "Illustrated Realm 6-2-2",
-    "image": "backgrounds/portrait-exp113-1-1.png"
+    "image": "backgrounds/portrait-exp113-1-1.webp"
   },
   "portrait-exp113-1-2": {
     "name": "Illustrated Realm 6-2-3",
-    "image": "backgrounds/portrait-exp113-1-2.png"
+    "image": "backgrounds/portrait-exp113-1-2.webp"
   },
   "portrait-exp113-1-3": {
     "name": "Illustrated Realm 6-3-1",
-    "image": "backgrounds/portrait-exp113-1-3.png"
+    "image": "backgrounds/portrait-exp113-1-3.webp"
   },
   "portrait-exp113-1-4": {
     "name": "Illustrated Realm 6-3-2",
-    "image": "backgrounds/portrait-exp113-1-4.png"
+    "image": "backgrounds/portrait-exp113-1-4.webp"
   },
   "portrait-exp113-1-5": {
     "name": "Illustrated Realm 6-3-3",
-    "image": "backgrounds/portrait-exp113-1-5.png"
+    "image": "backgrounds/portrait-exp113-1-5.webp"
   },
   "portrait-exp113-1-6": {
     "name": "Illustrated Realm 7-1-1",
-    "image": "backgrounds/portrait-exp113-1-6.png"
+    "image": "backgrounds/portrait-exp113-1-6.webp"
   },
   "portrait-exp113-1-7": {
     "name": "Illustrated Realm 7-1-2",
-    "image": "backgrounds/portrait-exp113-1-7.png"
+    "image": "backgrounds/portrait-exp113-1-7.webp"
   },
   "portrait-exp113-1-8": {
     "name": "Illustrated Realm 7-1-3",
-    "image": "backgrounds/portrait-exp113-1-8.png"
+    "image": "backgrounds/portrait-exp113-1-8.webp"
   },
   "portrait-exp113-1-9": {
     "name": "Illustrated Realm 7-2-1",
-    "image": "backgrounds/portrait-exp113-1-9.png"
+    "image": "backgrounds/portrait-exp113-1-9.webp"
   },
   "portrait-exp113-2-0": {
     "name": "Illustrated Realm 7-2-2",
-    "image": "backgrounds/portrait-exp113-2-0.png"
+    "image": "backgrounds/portrait-exp113-2-0.webp"
   },
   "portrait-exp113-2-1": {
     "name": "Illustrated Realm 7-2-3",
-    "image": "backgrounds/portrait-exp113-2-1.png"
+    "image": "backgrounds/portrait-exp113-2-1.webp"
   },
   "portrait-exp113-2-2": {
     "name": "Illustrated Realm 7-3-1",
-    "image": "backgrounds/portrait-exp113-2-2.png"
+    "image": "backgrounds/portrait-exp113-2-2.webp"
   },
   "portrait-exp113-2-3": {
     "name": "Illustrated Realm 7-3-2",
-    "image": "backgrounds/portrait-exp113-2-3.png"
+    "image": "backgrounds/portrait-exp113-2-3.webp"
   },
   "portrait-exp113-2-4": {
     "name": "Illustrated Realm 7-3-3",
-    "image": "backgrounds/portrait-exp113-2-4.png"
+    "image": "backgrounds/portrait-exp113-2-4.webp"
   },
   "portrait-exp113-2-5": {
     "name": "Golden Clockwork Workshop",
-    "image": "backgrounds/portrait-exp113-2-5.png"
+    "image": "backgrounds/portrait-exp113-2-5.webp"
   },
   "portrait-exp113-2-6": {
     "name": "Illustrated Realm 8-1-1",
-    "image": "backgrounds/portrait-exp113-2-6.png"
+    "image": "backgrounds/portrait-exp113-2-6.webp"
   },
   "portrait-exp113-2-7": {
     "name": "Illustrated Realm 8-1-2",
-    "image": "backgrounds/portrait-exp113-2-7.png"
+    "image": "backgrounds/portrait-exp113-2-7.webp"
   },
   "portrait-exp113-2-8": {
     "name": "Illustrated Realm 8-1-3",
-    "image": "backgrounds/portrait-exp113-2-8.png"
+    "image": "backgrounds/portrait-exp113-2-8.webp"
   },
   "portrait-exp113-2-9": {
     "name": "Illustrated Realm 8-2-1",
-    "image": "backgrounds/portrait-exp113-2-9.png"
+    "image": "backgrounds/portrait-exp113-2-9.webp"
   },
   "portrait-exp113-3-0": {
     "name": "Illustrated Realm 8-2-2",
-    "image": "backgrounds/portrait-exp113-3-0.png"
+    "image": "backgrounds/portrait-exp113-3-0.webp"
   },
   "portrait-exp113-3-1": {
     "name": "Illustrated Realm 8-2-3",
-    "image": "backgrounds/portrait-exp113-3-1.png"
+    "image": "backgrounds/portrait-exp113-3-1.webp"
   },
   "portrait-exp113-3-2": {
     "name": "Illustrated Realm 8-3-1",
-    "image": "backgrounds/portrait-exp113-3-2.png"
+    "image": "backgrounds/portrait-exp113-3-2.webp"
   },
   "portrait-exp113-3-3": {
     "name": "Illustrated Realm 8-3-2",
-    "image": "backgrounds/portrait-exp113-3-3.png"
+    "image": "backgrounds/portrait-exp113-3-3.webp"
   },
   "portrait-exp113-3-4": {
     "name": "Illustrated Realm 8-3-3",
-    "image": "backgrounds/portrait-exp113-3-4.png"
+    "image": "backgrounds/portrait-exp113-3-4.webp"
   },
   "portrait-exp113-3-5": {
     "name": "Illustrated Realm 9-1-1",
-    "image": "backgrounds/portrait-exp113-3-5.png"
+    "image": "backgrounds/portrait-exp113-3-5.webp"
   },
   "portrait-exp113-3-6": {
     "name": "Illustrated Realm 9-1-2",
-    "image": "backgrounds/portrait-exp113-3-6.png"
+    "image": "backgrounds/portrait-exp113-3-6.webp"
   },
   "portrait-exp113-3-7": {
     "name": "Illustrated Realm 9-1-3",
-    "image": "backgrounds/portrait-exp113-3-7.png"
+    "image": "backgrounds/portrait-exp113-3-7.webp"
   },
   "portrait-exp113-3-8": {
     "name": "Illustrated Realm 9-2-1",
-    "image": "backgrounds/portrait-exp113-3-8.png"
+    "image": "backgrounds/portrait-exp113-3-8.webp"
   },
   "portrait-exp113-3-9": {
     "name": "Luminous Crystal Cavern",
-    "image": "backgrounds/portrait-exp113-3-9.png"
+    "image": "backgrounds/portrait-exp113-3-9.webp"
   },
   "portrait-exp113-4-0": {
     "name": "Illustrated Realm 9-2-2",
-    "image": "backgrounds/portrait-exp113-4-0.png"
+    "image": "backgrounds/portrait-exp113-4-0.webp"
   },
   "portrait-exp113-4-1": {
     "name": "Illustrated Realm 9-2-3",
-    "image": "backgrounds/portrait-exp113-4-1.png"
+    "image": "backgrounds/portrait-exp113-4-1.webp"
   },
   "portrait-exp113-4-2": {
     "name": "Event Horizon Vortex",
-    "image": "backgrounds/portrait-exp113-4-2.png"
+    "image": "backgrounds/portrait-exp113-4-2.webp"
   },
   "portrait-exp113-4-3": {
     "name": "Eternal Clockwork Ruins",
-    "image": "backgrounds/portrait-exp113-4-3.png"
+    "image": "backgrounds/portrait-exp113-4-3.webp"
   },
   "portrait-exp113-4-4": {
     "name": "Enchanted Worldtree Valley",
-    "image": "backgrounds/portrait-exp113-4-4.png"
+    "image": "backgrounds/portrait-exp113-4-4.webp"
   },
   "portrait-exp113-4-5": {
     "name": "Illustrated Realm 9-3-1",
-    "image": "backgrounds/portrait-exp113-4-5.png"
+    "image": "backgrounds/portrait-exp113-4-5.webp"
   },
   "portrait-exp113-4-6": {
     "name": "Aurora Sanctuary",
-    "image": "backgrounds/portrait-exp113-4-6.png"
+    "image": "backgrounds/portrait-exp113-4-6.webp"
   },
   "portrait-exp113-4-7": {
     "name": "Illustrated Realm 9-3-2",
-    "image": "backgrounds/portrait-exp113-4-7.png"
+    "image": "backgrounds/portrait-exp113-4-7.webp"
   },
   "portrait-exp113-4-8": {
     "name": "Illustrated Realm 9-3-3",
-    "image": "backgrounds/portrait-exp113-4-8.png"
+    "image": "backgrounds/portrait-exp113-4-8.webp"
   },
   "portrait-exp113-4-9": {
     "name": "Celestial Moon Garden",
-    "image": "backgrounds/portrait-exp113-4-9.png"
+    "image": "backgrounds/portrait-exp113-4-9.webp"
   }
 };
 const RecallPetBackgrounds = Object.fromEntries(RecallPetCatalog.map(p=>[p.id,RecallIllustratedBackgrounds[p.id]||buildPetBackground(p)]));

@@ -65,13 +65,14 @@
 
 /* Optional equipped-pet scenery; custom appearance is never changed. */
 .pet-pair-option{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;line-height:1.4;cursor:pointer;text-align:left;margin:7px 0 0}.pet-pair-option input{flex-shrink:0;margin:0}.pet-backdrop-preview{border-radius:13px;aspect-ratio:3/2;background-position:center;background-size:cover;margin:12px 0;border:1px solid var(--line)}
-:root[data-pet-background] #app:has(> .study > .flash){background-color:#182432;background-image:linear-gradient(#10182630,#10182658),var(--pet-background);background-size:cover;background-position:center;background-repeat:no-repeat}
+:root[data-pet-background] body:has(#app > .study > .flash){background-color:#12192a;background-image:linear-gradient(#0a122340,#0a122370),var(--pet-background);background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed}
+:root[data-pet-background] #app:has(> .study > .flash){border-radius:18px;padding:12px;background:transparent}
 :root[data-pet-background] #app:has(> .study > .flash)::before{display:none}
 :root[data-pet-background] #app:has(> .study > .flash)>.study{color:#f5f7ff}
 :root[data-pet-background] #app:has(> .study > .flash)>.study>.muted,:root[data-pet-background] #app:has(> .study > .flash)>.study>small{color:#e1e8f6;text-shadow:0 1px 4px #101524}
 :root[data-pet-background] #app:has(> .study > .flash)>.study>h2,:root[data-pet-background] #app:has(> .study > .flash)>.study>.row h2{text-shadow:0 2px 8px #101524}
-:root[data-pet-background] #app:has(> .study > .flash)>.study>.grid .metric{background:#101826aa;color:#f5f7ff;border-color:#ffffff35}
+:root[data-pet-background] #app:has(> .study > .flash)>.study>.grid .metric{background:#101826b8;color:#f5f7ff;border-color:#ffffff35}
 :root[data-pet-background] #app:has(> .study > .flash)>.study>.grid .metric small{color:#e2e8f6}
-:root[data-pet-background] #app:has(> .study > .flash)>.study>.row:first-child,:root[data-pet-background] #app:has(> .study > .flash)>.study>h2,:root[data-pet-background] #app:has(> .study > .flash)>.study>p{background:var(--panel);color:var(--ink);text-shadow:none}
+:root[data-pet-background] #app:has(> .study > .flash)>.study>.row:first-child,:root[data-pet-background] #app:has(> .study > .flash)>.study>h2,:root[data-pet-background] #app:has(> .study > .flash)>.study>p{background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(3px);color:var(--ink);text-shadow:none}
 :root[data-pet-background] #app:has(> .study > .flash)>.study>.row:first-child h2{color:var(--ink);text-shadow:none}
 :root[data-pet-background] #app:has(> .study > .flash)>.study>p.muted{color:var(--muted);text-shadow:none}

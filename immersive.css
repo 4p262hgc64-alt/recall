@@ -1,0 +1,22 @@
+/* Immersive artwork for mobile practice and preview */
+@media(max-width:700px){
+:root[data-immersive-mobile=on][data-wallpaper=on]{--immersive-art:var(--wallpaper)}
+:root[data-immersive-mobile=on][data-pet-background]{--immersive-art:var(--pet-background)}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) #app.live-active:has(> .live-study > .flash){background:#111c2d;isolation:isolate;}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) #app.live-active:has(> .live-study > .flash)::before{content:'';display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#081222b0,#081222c9),var(--immersive-art) center/cover no-repeat;filter:blur(12px);transform:scale(1.06)}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel{--card-ink:#fff;--card-ui-ink:#fff;--card-control-ink:#fff;--card-good:#a2ffd1;--card-bad:#ffd1d6;--card-minor:#ffe3a1;--card-bg:#101826;color:#fff;background-color:#101826;background-image:linear-gradient(rgb(0 0 0 / var(--immersive-dim,.1)),rgb(0 0 0 / var(--immersive-dim,.1))),var(--immersive-art),linear-gradient(#081222d9,#081222d9),var(--immersive-art);background-size:cover,var(--immersive-fit,cover),cover,cover;background-position:center;background-repeat:no-repeat;border:2px solid var(--immersive-rarity,#a8c4ec);box-shadow:0 0 18px color-mix(in srgb,var(--immersive-rarity,#a8c4ec) 38%,transparent),0 8px 24px #0005;justify-content:space-between;}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel .prompt{color:#fff;background:linear-gradient(90deg,#06101bc9,#06101be8 50%,#06101bc9);border-radius:12px;padding:12px 9px;flex:0 0 auto;min-height:64px;text-shadow:0 1px 4px #000;}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel .prompt small{color:#fff;opacity:1}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel input:not([type=checkbox]){background:#07111ce8;color:#fff;border:1px solid #d8e7ffad;caret-color:white;color-scheme:dark;}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel input::placeholder{color:#dce5f3;opacity:1;}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel .answerform .primary{background:#193354e8;color:white;border:1px solid #c5d9f9b3;}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel .status:not(:empty){background:#07111cf0;color:white;padding:7px 9px;border-radius:8px;}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel.correct{border-color:#4ade80;box-shadow:0 0 16px #4ade8088;}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel.wrong{border-color:#fb7185;box-shadow:0 0 16px #fb718588;}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel.minor{border-color:#fbbf24;box-shadow:0 0 16px #fbbf2488;}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel.correct .status{color:#a2ffd1}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel.wrong .status{color:#ffd1d6}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) :is(#app.live-active,.lookpreview) .study .flash.panel.minor .status{color:#ffe3a1}
+:root[data-immersive-mobile=on]:is([data-pet-background],[data-wallpaper=on]) #app.live-short .study .flash.panel .prompt{min-height:32px;padding:7px;}
+}
+.immersive-options{padding:12px;margin:8px 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.immersive-options h4{margin:0 0 8px}

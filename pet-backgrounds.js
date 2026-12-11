@@ -188,5 +188,5 @@ function buildPetBackground(pet){
   let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${skyTop}"/><stop offset="1" stop-color="${skyBottom}"/></linearGradient><radialGradient id="vig" cx="50%" cy="35%" r="78%"><stop offset="0" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(5,8,18,0.52)"/></radialGradient></defs><rect width="1440" height="960" fill="url(#sky)"/>${extraGlow}${atmosphere}${details}${vignette}</svg>`;
   return {name:petBackgroundName(pet,theme,seed),svg};
 }
-const RecallPetBackgrounds = Object.fromEntries((globalThis.RecallPetCatalog||[]).map(p=>[p.id,buildPetBackground(p)]));
+const RecallPetBackgrounds = Object.fromEntries(RecallPetCatalog.map(p=>[p.id,buildPetBackground(p)]));
 function petBackgroundURL(id){const b=RecallPetBackgrounds[id];return b?`url("data:image/svg+xml,${encodeURIComponent(b.svg)}")`:'';}

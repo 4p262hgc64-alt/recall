@@ -250,7 +250,155 @@ const RecallPetBackgrounds = Object.freeze({
   "portrait-exp113-4-8": {
     "name": "Infinite Spiral Dimension",
     "image": "backgrounds/portrait-exp113-4-8.webp"
+  },
+  "portrait-0-2": {
+    "name": "Sunlit Cottontail Meadow",
+    "image": "backgrounds/portrait-0-2.webp"
+  },
+  "portrait-0-3": {
+    "name": "Summer Woodland Glade",
+    "image": "backgrounds/portrait-0-3.webp"
+  },
+  "portrait-0-5": {
+    "name": "Autumn Himalayan Forest",
+    "image": "backgrounds/portrait-0-5.webp"
+  },
+  "portrait-0-6": {
+    "name": "Rainwashed Woodland Hollow",
+    "image": "backgrounds/portrait-0-6.webp"
+  },
+  "portrait-0-8": {
+    "name": "Crystal Clear River",
+    "image": "backgrounds/portrait-0-8.webp"
+  },
+  "portrait-0-9": {
+    "name": "Azure Blossom Treetop",
+    "image": "backgrounds/portrait-0-9.webp"
+  },
+  "portrait-exp113-0-0": {
+    "name": "Golden Tropical Lagoon",
+    "image": "backgrounds/portrait-exp113-0-0.webp"
+  },
+  "portrait-exp113-0-7": {
+    "name": "Madagascan Limestone Valley",
+    "image": "backgrounds/portrait-exp113-0-7.webp"
+  },
+  "portrait-1-4": {
+    "name": "Prismatic Quartz Grotto",
+    "image": "backgrounds/portrait-1-4.webp"
+  },
+  "portrait-1-5": {
+    "name": "Twilight Blossom Grove",
+    "image": "backgrounds/portrait-1-5.webp"
+  },
+  "portrait-1-6": {
+    "name": "Turquoise Tide Arches",
+    "image": "backgrounds/portrait-1-6.webp"
+  },
+  "portrait-1-7": {
+    "name": "Ember Woodland Ravine",
+    "image": "backgrounds/portrait-1-7.webp"
+  },
+  "portrait-1-8": {
+    "name": "Moonlit Lotus Stream",
+    "image": "backgrounds/portrait-1-8.webp"
+  },
+  "portrait-1-9": {
+    "name": "Violet Lavender Hills",
+    "image": "backgrounds/portrait-1-9.webp"
+  },
+  "portrait-exp113-1-1": {
+    "name": "Amber Grassland Burrow",
+    "image": "backgrounds/portrait-exp113-1-1.webp"
+  },
+  "portrait-exp113-1-2": {
+    "name": "Amber Rainforest Canopy",
+    "image": "backgrounds/portrait-exp113-1-2.webp"
+  },
+  "portrait-exp113-1-4": {
+    "name": "Ember Rainforest Floor",
+    "image": "backgrounds/portrait-exp113-1-4.webp"
+  },
+  "portrait-exp113-1-5": {
+    "name": "Pearlescent Underwater Grotto",
+    "image": "backgrounds/portrait-exp113-1-5.webp"
+  },
+  "portrait-exp113-1-6": {
+    "name": "Bronze Scale Canyon",
+    "image": "backgrounds/portrait-exp113-1-6.webp"
+  },
+  "portrait-exp113-1-7": {
+    "name": "Silver Wind Treetops",
+    "image": "backgrounds/portrait-exp113-1-7.webp"
+  },
+  "portrait-exp113-1-8": {
+    "name": "Jewel Blossom Terraces",
+    "image": "backgrounds/portrait-exp113-1-8.webp"
+  },
+  "portrait-2-0": {
+    "name": "Violet Gothic Kingdom",
+    "image": "backgrounds/portrait-2-0.webp"
+  },
+  "portrait-2-2": {
+    "name": "Obsidian War Citadel",
+    "image": "backgrounds/portrait-2-2.webp"
+  },
+  "portrait-2-4": {
+    "name": "Golden Sky Arch",
+    "image": "backgrounds/portrait-2-4.webp"
+  },
+  "portrait-2-7": {
+    "name": "Moonlit Wisp Marsh",
+    "image": "backgrounds/portrait-2-7.webp"
+  },
+  "portrait-exp113-2-0": {
+    "name": "Volcanic Basalt Wilderness",
+    "image": "backgrounds/portrait-exp113-2-0.webp"
+  },
+  "portrait-exp113-2-1": {
+    "name": "Submerged Constellations",
+    "image": "backgrounds/portrait-exp113-2-1.webp"
+  },
+  "portrait-exp113-2-3": {
+    "name": "Amethyst Desert Cavern",
+    "image": "backgrounds/portrait-exp113-2-3.webp"
+  },
+  "portrait-exp113-2-6": {
+    "name": "Thunderstruck Prairie",
+    "image": "backgrounds/portrait-exp113-2-6.webp"
+  },
+  "portrait-exp113-2-7": {
+    "name": "Prismatic Botanical Garden",
+    "image": "backgrounds/portrait-exp113-2-7.webp"
+  },
+  "portrait-exp113-2-8": {
+    "name": "Crimson Coral Kingdom",
+    "image": "backgrounds/portrait-exp113-2-8.webp"
+  },
+  "portrait-exp113-2-9": {
+    "name": "Spectral Cypress Swamp",
+    "image": "backgrounds/portrait-exp113-2-9.webp"
+  },
+  "portrait-4-3": {
+    "name": "Nebula of Stellar Birth",
+    "image": "backgrounds/portrait-4-3.webp"
+  },
+  "portrait-4-4": {
+    "name": "Frozen Crown of Winter",
+    "image": "backgrounds/portrait-4-4.webp"
+  },
+  "portrait-4-5": {
+    "name": "Collision of Day and Night",
+    "image": "backgrounds/portrait-4-5.webp"
+  },
+  "portrait-4-6": {
+    "name": "Celestial Sentinel Citadel",
+    "image": "backgrounds/portrait-4-6.webp"
+  },
+  "portrait-4-7": {
+    "name": "Astral Worldstorm",
+    "image": "backgrounds/portrait-4-7.webp"
   }
 });
 function hasPetBackground(id){return Object.prototype.hasOwnProperty.call(RecallPetBackgrounds,id);}
-function petBackgroundURL(id){const b=hasPetBackground(id)?RecallPetBackgrounds[id]:null;return b?`url("${b.image}?v=1127")`:"";}
+function petBackgroundURL(id){const b=hasPetBackground(id)?RecallPetBackgrounds[id]:null;return b?`url("${b.image}?v=1129")`:"";}

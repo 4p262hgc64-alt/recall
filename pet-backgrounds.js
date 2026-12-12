@@ -68,7 +68,7 @@ const RecallPetBackgrounds = Object.freeze({
     "image": "backgrounds/portrait-exp113-1-9.webp"
   },
   "portrait-4-1": {
-    "name": "Eclipse Citadel",
+    "name": "Eclipse over the Amethyst Chasm",
     "image": "backgrounds/portrait-4-1.webp"
   },
   "portrait-1-1": {
@@ -401,4 +401,4 @@ const RecallPetBackgrounds = Object.freeze({
   }
 });
 function hasPetBackground(id){return Object.prototype.hasOwnProperty.call(RecallPetBackgrounds,id);}
-function petBackgroundURL(id){const b=hasPetBackground(id)?RecallPetBackgrounds[id]:null;return b?`url("${b.image}?v=1129")`:"";}
+function petBackgroundURL(id){const b=hasPetBackground(id)?RecallPetBackgrounds[id]:null;return b?`url("${b.image}?v=${id==='portrait-4-1'?1136:1129}")`:"";}

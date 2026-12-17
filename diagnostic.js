@@ -62,7 +62,7 @@ function renderDiagnostic(){
  function feedbackView(event){
   a.value=event.answer;a.readOnly=true;skip.hidden=true;skip.style.display='none';
   $('#flash').classList.add(event.kind==='correct'?'correct':'wrong','flip');
-  $('#prompt').innerHTML=esc(event.intended||event.expected.join(' / '))+`<small style="font-size:14px;font-weight:400">${esc(event.q)}</small>`;
+  $('#prompt').innerHTML=esc(event.expected.join(' / ')||event.intended)+`<small style="font-size:14px;font-weight:400">${esc(event.q)}</small>`;
   $('#status').innerHTML=`<strong>${event.kind==='correct'?'✓ Correct':'✕ Incorrect'}</strong>${event.intendedMismatch?' · Accepted alternative':''} · Your answer: ${esc(event.answer||'Not recalled')}`;
   submit.textContent=s.events.length===s.ids.length?'See results':'Next';
   submit.disabled=false;
@@ -115,10 +115,10 @@ function openVocabularySet(setId){
  function saveMeta(){const name=$('#set-name').value.trim();if(!name){$('#set-name').reportValidity();return false}set.name=name;set.dir=$('#set-dir').value;return save()}
  function draw(){
   const norm=x=>E.norm(x).normalize('NFD').replace(/\p{M}/gu,'');const search=norm($('#set-search').value);
-  const shown=cards.filter(c=>(!only||chosen.has(c.id))&&(!search||norm(c.q+' '+c.answers.join(' ')+' '+vocabPrompt(c)).includes(search)));
+  const shown=cards.filter(c=>(!only||chosen.has(c.id))&&(!search||norm(vocabFrenchPrompt(c)+' '+c.answers.join(' ')+' '+vocabPrompt(c)).includes(search)));
   offset=Math.max(0,Math.min(offset,Math.max(0,Math.floor((shown.length-1)/60)*60)));
   $('#set-count').textContent=chosen.size+' words in this set';$('#set-practice-edit').disabled=!chosen.size;
-  $('#set-list').innerHTML=shown.slice(offset,offset+60).map(c=>`<label class="material level-row"><input type="checkbox" data-set-word="${esc(c.id)}" ${chosen.has(c.id)?'checked':''}><span><strong>${esc(c.q)}</strong><small class="material-ref">${esc(displayEnglishAnswers(c).join(' / '))}</small></span></label>`).join('')||'<p class="muted">No matching words. Choose All vocabulary to add words.</p>';
+  $('#set-list').innerHTML=shown.slice(offset,offset+60).map(c=>`<label class="material level-row"><input type="checkbox" data-set-word="${esc(c.id)}" ${chosen.has(c.id)?'checked':''}><span><strong>${esc(vocabFrenchPrompt(c))}</strong><small class="material-ref">${esc(displayEnglishAnswers(c).join(' / '))}</small></span></label>`).join('')||'<p class="muted">No matching words. Choose All vocabulary to add words.</p>';
   $('#set-page').textContent=shown.length?`${offset+1}–${Math.min(offset+60,shown.length)} of ${shown.length}`:'0 words';$('#set-prev').disabled=!offset;$('#set-next').disabled=offset+60>=shown.length;
   document.querySelectorAll('[data-set-word]').forEach(b=>b.onchange=()=>{b.checked?chosen.add(b.dataset.setWord):chosen.delete(b.dataset.setWord);set.ids=[...chosen];save();draw()});
  }

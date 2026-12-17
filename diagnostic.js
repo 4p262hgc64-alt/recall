@@ -75,7 +75,7 @@ function renderDiagnostic(){
   s.events.push(event);s.turn=s.events.length;s.pendingFeedback=true;save();renderDiagnostic();
  }
  form.onkeydown=e=>{if(e.key==='Enter'&&e.repeat)e.preventDefault()};
- form.onsubmit=e=>{e.preventDefault();if(s!==db.session)return;if(s.pendingFeedback){s.pendingFeedback=false;save();renderDiagnostic()}else record(a.value)};
+ form.onsubmit=e=>{e.preventDefault();if(s!==db.session)return;if(s.pendingFeedback){s.pendingFeedback=false;save();renderDiagnostic()}else if(a.value.trim())record(a.value)};
  skip.onclick=()=>record('');
  if(previous)feedbackView(previous);
  $('#diag-pause').onclick=()=>go('curriculum');

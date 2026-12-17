@@ -28,7 +28,7 @@ const RecallPetBackgrounds = Object.freeze({
     "image": "backgrounds/portrait-exp113-4-4.webp"
   },
   "portrait-exp113-4-3": {
-    "name": "Eternal Clockwork Ruins",
+    "name": "Vault of Ages",
     "image": "backgrounds/portrait-exp113-4-3.webp"
   },
   "portrait-exp113-4-9": {
@@ -401,4 +401,4 @@ const RecallPetBackgrounds = Object.freeze({
   }
 });
 function hasPetBackground(id){return Object.prototype.hasOwnProperty.call(RecallPetBackgrounds,id);}
-function petBackgroundURL(id){const b=hasPetBackground(id)?RecallPetBackgrounds[id]:null;return b?`url("${b.image}?v=${id==='portrait-4-1'?1136:1129}")`:"";}
+function petBackgroundURL(id){const b=hasPetBackground(id)?RecallPetBackgrounds[id]:null;return b?`url("${b.image}?v=${id==='portrait-exp113-4-3'?1144:id==='portrait-4-1'?1136:1129}")`:"";}

@@ -1,12 +1,14 @@
 /* Session-based retrieval practice and weakness tracking. */
 const RecallReview=(()=>{
+ // Review eligibility is separate from grading and session completion.
+ const needsReview=e=>e.kind!=='correct'||e.intendedMismatch===true;
  // Stable per-answer variation: reloading, undoing or rendering must not reroll a due turn.
  function retryGap(e,n,r){let h=2166136261;for(const c of `${e.id||''}|${e.key}|${e.at||0}|${n}`){h=Math.imul(h^c.charCodeAt(0),16777619)}h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h=(h^(h>>>16))>>>0;
   const min=e.kind==='correct'?4:2,max=e.kind==='correct'?9:r.misses>=3?4:r.misses===2?5:6;return min+h%(max-min+1);
  }
  function state(items,events){const map=new Map(items.map(i=>[i.key,{item:i,seen:0,missed:false,misses:0,streak:0,last:-1,due:0}]));events.forEach((e,n)=>{let r=map.get(e.key);if(!r)return;r.seen++;r.last=n;if(e.kind==='correct'){r.streak++}else{r.missed=true;r.misses++;r.streak=0}r.event=e});return [...map.values()].map(({event,...r})=>({...r,due:event?r.last+1+retryGap(event,r.last,r):0,clear:r.streak>=(r.missed?2:1)}))}
  // A mistake stays active until two subsequent correct recalls. Dates never affect eligibility.
- function weaknesses(history,records={}){const map=new Map();for(const e of history){if(!e.key)continue;let r=map.get(e.key)||{missed:false,streak:0};if(e.kind==='correct'){r.streak++;if(r.streak>=2)r.missed=false}else{r.missed=true;r.streak=0}map.set(e.key,r)}for(const [key,r] of Object.entries(records)){if(!map.has(key)&&r?.attempts)map.set(key,{missed:!!r.misses&&(r.streak||0)<2,streak:r.streak||0})}return map}
+ function weaknesses(history,records={}){const map=new Map();for(const e of history){if(!e.key)continue;let r=map.get(e.key)||{missed:false,streak:0};if(!needsReview(e)){r.streak++;if(r.streak>=2)r.missed=false}else{r.missed=true;r.streak=0}map.set(e.key,r)}for(const [key,r] of Object.entries(records)){if(!map.has(key)&&r?.attempts)map.set(key,{missed:!!r.misses&&(r.streak||0)<2,streak:r.streak||0})}return map}
  function weak(i,plan){return plan.get(i.key)?.missed===true}
  function weighted(rows,weight,rng){if(!rows.length)return null;const w=rows.map(weight);let n=rng()*w.reduce((a,b)=>a+b,0);return rows.find((r,i)=>(n-=w[i])<0)||rows.at(-1)}
  function dueRetry(pending,turn,hasOther,rng){const due=pending.filter(r=>r.due<=turn);if(!due.length)return null;
@@ -24,5 +26,5 @@ const RecallReview=(()=>{
   if(other.length)return enginePick(other,records,turn,intensity,last,false,rng,aggregate);
   return weighted(pending,r=>1+Math.max(0,events.length-r.last-1)**2+Math.min(4,r.misses),rng)?.item||null;
  }
- return {state,pick,pickContinuous,weaknesses,weak};
+ return {needsReview,state,pick,pickContinuous,weaknesses,weak};
 })();

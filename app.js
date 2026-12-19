@@ -89,13 +89,105 @@ function saveWarning(error){
  if(!error){if(box){box.remove();window.RecallCloud?.draw?.()}return}
  console.error('Recall save failed',error);
  if(box)return;
+ window.dispatchEvent(new Event('recall-save-error'));
  box=document.createElement('section');box.id='save-warning';box.setAttribute('role','alert');
  box.style.cssText='position:fixed;inset:8px 8px auto;max-width:540px;margin:auto;z-index:2147483647;padding:14px;background:#431b23;color:white;border:2px solid #ffbcbc;border-radius:12px;box-shadow:0 6px 24px #0005';
  box.innerHTML='<strong>'+(localSave.quota(error)?'Browser storage is full.':'Could not save on this device.')+'</strong> Recent progress may be unsaved. Download a backup before refreshing or closing this tab.<div class="row"><button type="button">Download backup</button><button type="button">Retry save</button></div>';
  const [backup,retry]=box.querySelectorAll('button');backup.onclick=downloadProgress;retry.onclick=()=>save();document.body.appendChild(box);window.RecallCloud?.draw?.();
 }
 
-let loadedExisting=false;let db={cards:[],records:{},settings:{...defaults},history:[],session:null};try{let x=localSave.read();if(x){db={...db,...x,settings:{...defaults,...x.settings}};loadedExisting=true}}catch(e){alert('Saved data could not be read. Restore a backup if available.')}let selected=new Set(db.selected||[]),page='home',timer=null,paused=false,feedback=null,started=0;const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);migrate();mergeCurriculumHistory();migrateLevels15();migrateDedup162();migratePracticeDefaults161();migrateFeedback1510();migrateFeedback1511();recoverAchievements(db);function migratePracticeDefaults161(){if(db.practiceDefaults161)return;db.curriculumPrefs={...db.curriculumPrefs,levels:[],lifetime:true};db.studyPrefs={...db.studyPrefs,historical:true};db.modePrefs ||= {};db.modePrefs.grammar={...db.modePrefs.grammar,chosen:[],newFormsInitialized:true,lifetime:true};db.modePrefs.verbs={...db.modePrefs.verbs,lifetime:true};db.practiceDefaults161=true}function migrateFeedback1510(){if(db.feedbackDefaults1510)return;for(const [k,old] of Object.entries({correct:500,wrong:1500}))if(db.settings[k]===old)db.settings[k]=defaults[k];db.feedbackDefaults1510=true}function migrateFeedback1511(){if(!db.feedbackDefaults1511){if(db.settings.correct===2000)db.settings.correct=1500;if(db.settings.wrong===3500)db.settings.wrong=2500;db.feedbackDefaults1511=true}delete db.settings.minor}
+// Commit full blocks to IndexedDB before the synchronous checkpoint can reference
+// them. The newest answers stay in the checkpoint, even during an archive write.
+const archive=(()=>{
+ const size=500, cache=new Map();
+ let connection=null,working=false;
+ function open(){
+  if(connection)return connection;
+  connection=new Promise((resolve,reject)=>{
+   const request=indexedDB.open('recall-history-v1',1);
+   const timer=setTimeout(()=>reject(Error('History storage unavailable')),8000);
+   request.onupgradeneeded=()=>request.result.createObjectStore('blocks');
+   request.onerror=()=>reject(request.error);
+   request.onblocked=()=>reject(Error('History database blocked'));
+   request.onsuccess=()=>{
+    clearTimeout(timer);const store=request.result;
+    store.onversionchange=()=>{store.close();connection=null};
+    store.onclose=()=>{connection=null};
+    resolve(store);
+   };
+  }).catch(e=>{connection=null;throw e});
+  return connection;
+ }
+ async function transact(mode,run){
+  const store=await open();
+  return new Promise((resolve,reject)=>{
+   const tx=store.transaction('blocks',mode);
+   tx.oncomplete=()=>resolve();
+   tx.onabort=()=>reject(tx.error||Error('History transaction cancelled'));
+   run(tx.objectStore('blocks'));
+  });
+ }
+ async function hydrate(data){
+  if(!data?.archive50)return data;
+  const {history,events}=data.archive50, blocks=new Map();
+  await transact('readonly',store=>{
+   for(const key of new Set([...history,...events])){
+    const r=store.get(key);r.onsuccess=()=>blocks.set(key,r.result);
+   }
+  });
+  function expand(keys,tail){
+   const result=[];
+   for(const key of keys){
+    const text=blocks.get(key);
+    if(typeof text!=='string')throw Error('Missing answer history');
+    const rows=JSON.parse(text);
+    if(!Array.isArray(rows)||rows.length!==size)throw Error('Incomplete history');
+    cache.set(text,key);result.push(...rows);
+   }
+   return result.concat(tail);
+  }
+  data.history=expand(history,data.history);
+  if(events.length)data.session.events=expand(events,data.session.events);
+  delete data.archive50;
+  return data;
+ }
+ function split(data,missing){
+  const history=[],events=[];
+  function tail(rows,keys){
+   if(!Array.isArray(rows))return rows;
+   for(let i=0;i+size<=rows.length;i+=size){
+    const text=JSON.stringify(rows.slice(i,i+size)),key=cache.get(text);
+    if(key)keys.push(key);
+    else if(missing)missing.add(text);
+    else break;
+   }
+   return rows.slice(keys.length*size);
+  }
+  const h=tail(data.history,history),e=tail(data.session?.events,events);
+  if(!history.length&&!events.length)return data;
+  return {...data,history:h,session:events.length?{...data.session,events:e}:data.session,archive50:{history,events}};
+ }
+ async function prepare(data){
+  const missing=new Set();split(data,missing);
+  if(!missing.size)return;
+  const entries=[...missing].map(text=>[text,id()]);
+  await transact('readwrite',store=>{for(const [text,key] of entries)store.add(text,key)});
+  for(const [text,key] of entries)cache.set(text,key);
+ }
+ async function stage(data){
+  if(working||!globalThis.indexedDB)return;
+  working=true;
+  try{await prepare(data)}catch(e){console.warn('Using inline history',e)}
+  finally{working=false}
+ }
+ function json(data){
+  const small=split(data);
+  if(small.history.length>=size||small.session?.events?.length>=size)stage(data);
+  return JSON.stringify(small);
+ }
+ return {hydrate,stage,json};
+})();
+let loadedExisting=false;let db={cards:[],records:{},settings:{...defaults},history:[],session:null};let selected=new Set(db.selected||[]),page='home',timer=null,paused=false,feedback=null,started=0;const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);function migratePracticeDefaults161(){if(db.practiceDefaults161)return;db.curriculumPrefs={...db.curriculumPrefs,levels:[],lifetime:true};db.studyPrefs={...db.studyPrefs,historical:true};db.modePrefs ||= {};db.modePrefs.grammar={...db.modePrefs.grammar,chosen:[],newFormsInitialized:true,lifetime:true};db.modePrefs.verbs={...db.modePrefs.verbs,lifetime:true};db.practiceDefaults161=true}function migrateFeedback1510(){if(db.feedbackDefaults1510)return;for(const [k,old] of Object.entries({correct:500,wrong:1500}))if(db.settings[k]===old)db.settings[k]=defaults[k];db.feedbackDefaults1510=true}function migrateFeedback1511(){if(!db.feedbackDefaults1511){if(db.settings.correct===2000)db.settings.correct=1500;if(db.settings.wrong===3500)db.settings.wrong=2500;db.feedbackDefaults1511=true}delete db.settings.minor}
 function save(){
  try{
   mergeLevelBests(db);
@@ -106,11 +198,11 @@ function save(){
   try{persistAchievements(db);shopPersist()}
   catch(e){
    if(!localSave.quota(e))throw e;
-   shopSync();localSave.write(JSON.stringify(db),true);
+   shopSync();localSave.write(archive.json(db),true);
    persistAchievements(db);shopPersist();
   }
-  localSave.write(JSON.stringify(db));
- }catch(e){saveWarning(e);return false}
+  localSave.write(archive.json(db));
+ }catch(e){saveWarning(e);window.RecallCloud?.changed();return false}
  saveWarning(null);
  try{window.RecallCloud?.changed()}catch(e){console.warn('Sync notification failed',e)}
  return true;
@@ -172,11 +264,11 @@ function restoreFullBackup(x){
  const old=db,oldSelected=selected;try{
  db={...x,settings:{...defaults,...x.settings}};migrate();mergeCurriculumHistory();migrateLevels15();migrateDedup162();migratePracticeDefaults161();migrateFeedback1510();migrateFeedback1511();mergeLevelBests(db);syncCustom();applyOverrides();migrateSingleDirection191();selected=new Set(db.selected||[]);
  const shop=RecallShop.normalize(db.shop,RecallShop.earned(db));db.shop=shop.state;db.selected=[...selected];db.schemaVersion=15;
- const next=[localSave.encode(JSON.stringify(db),true),JSON.stringify({levelAchievements:db.levelAchievements,shardCredits:db.shardCredits}),JSON.stringify(shop.state)];
+ const next=[localSave.encode(archive.json(db),true),JSON.stringify({levelAchievements:db.levelAchievements,shardCredits:db.shardCredits}),JSON.stringify(shop.state)];
  keys.forEach((k,i)=>localStorage.setItem(k,next[i]));clearTimeout(timer);feedback=null;paused=false;shopBalance(shop);saveWarning(null);
  }catch(err){db=old;selected=oldSelected;keys.forEach((k,i)=>{try{if(before[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[i])}catch{}});syncCustom();applyOverrides();throw err}
 }
-function settings(){ $('#app').innerHTML=`<h2>Settings</h2><div class="panel" id="cloud-panel"></div><div class="panel settings-link"><div><strong>Appearance</strong><small class="muted">Backgrounds and flashcards</small></div><button id="settingscustomize">Customize →</button></div><div class="panel"><h3>Practice</h3><form id="prefs"><label>Spelling<select name="tolerance"><option value="1" ${db.settings.tolerance>0?'selected':''}>Allow small spelling mistakes</option><option value="0" ${db.settings.tolerance===0?'selected':''}>Require exact spelling</option></select><details class="spelling-info"><summary>Spelling rules</summary><small>1–4 letters: exact. 5–12: one typo. 13+: two typos. Accents and punctuation are optional. Vocabulary accepts optional articles; grammar and verb endings must be correct.</small></details></label>${[['correct','Correct answer delay'],['wrong','Wrong answer delay']].map(([k,l])=>`<label class="seconds-setting">${l} <output id="seconds-${k}">${db.settings[k]/1000}s</output><input type="range" name="${k}" min="0" max="10" step="${db.settings[k]%100===0?'0.1':'0.001'}" value="${db.settings[k]/1000}" aria-label="${l} in seconds"></label>`).join('')}<button class="primary">Save</button></form></div><div class="panel"><h3>Tests</h3><label>Default test seconds per word<select id="defaulttestseconds">${RecallShop.timerOptions.map(sec=>`<option value="${sec}" ${sec===RecallShop.validTimer(db.settings.defaultTestSeconds)?'selected':''}>${sec} seconds${sec===5?' (Default)':''}</option>`).join('')}</select></label><small class="muted">Saved automatically. You can still choose a different speed before each test.</small></div><div class="panel"><h3>Accessibility</h3><label><input id="reducemotion" type="checkbox" ${db.settings.reduceMotion?'checked':''}> Reduce animations</label><small>Skip chest animations and reduce effects.</small></div><div class="panel"><h3>Backups</h3><p class="muted">Download a local backup to keep your progress, pets and settings safe.</p><button id="export">Download backup</button><label>Restore backup<input type="file" id="restore" accept=".json"></label><details><summary>Advanced recovery</summary><label>Restore medals and rewards only<input type="file" id="restoreachievements" accept=".json"></label></details></div>`;window.RecallCloud?.mount();$('#settingscustomize').onclick=()=>{go('customize')};$('#defaulttestseconds').onchange=e=>{let previous=RecallShop.validTimer(db.settings.defaultTestSeconds);db.settings.defaultTestSeconds=RecallShop.validTimer(+e.target.value);if(!save()){db.settings.defaultTestSeconds=previous;e.target.value=String(previous)}};$('#reducemotion').onchange=e=>{db.settings.reduceMotion=e.target.checked;save();applyTheme()};for(let k of ['correct','wrong'])$('#prefs').elements[k].oninput=e=>$('#seconds-'+k).textContent=e.target.value+'s';$('#prefs').onsubmit=e=>{e.preventDefault();for(let [k,v] of new FormData(e.target))db.settings[k]=k==='correct'||k==='wrong'?Math.round(+v*1000):+v;if(save())alert('Preferences saved')};$('#export').onclick=()=>{try{recoverAchievements(db);shopSync()}catch{}downloadProgress()};$('#restoreachievements').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||(!x.levelAchievements&&!x.levelBests&&!x.levelTests))throw Error();mergeLevelBests(db,x);if(!save())throw Error();alert('Your best test scores and medals have been updated. Other progress is unchanged.');go('curriculum')}catch{alert('Achievement import failed.')}finally{e.target.value=''}};$('#restore').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||!Array.isArray(x.cards)||!Array.isArray(x.history)||!x.records||typeof x.records!=='object'||Array.isArray(x.records)||!x.cards.every(c=>typeof c.id==='string'&&/^[\w:-]+$/.test(c.id)&&typeof c.q==='string'&&Array.isArray(c.answers)&&c.answers.every(a=>typeof a==='string')))throw Error();if(confirm('Restore this backup? All current progress, medals, shards, pets, flashcards and settings will be replaced by the backup.')){restoreFullBackup(x);applyTheme();go('home')}}catch(e){alert(localSave.quota(e)?'Not enough browser storage to restore. Keep your backup file.':'Could not restore this backup. Keep the original file.')}}}
+function settings(){ $('#app').innerHTML=`<h2>Settings</h2><div class="panel" id="cloud-panel"></div><div class="panel settings-link"><div><strong>Appearance</strong><small class="muted">Backgrounds and flashcards</small></div><button id="settingscustomize">Customize →</button></div><div class="panel"><h3>Practice</h3><form id="prefs"><label>Spelling<select name="tolerance"><option value="1" ${db.settings.tolerance>0?'selected':''}>Allow small spelling mistakes</option><option value="0" ${db.settings.tolerance===0?'selected':''}>Require exact spelling</option></select><details class="spelling-info"><summary>Spelling rules</summary><small>1–4 letters: exact. 5–12: one typo. 13+: two typos. Accents and punctuation are optional. Vocabulary accepts optional articles; grammar and verb endings must be correct.</small></details></label>${[['correct','Correct answer delay'],['wrong','Wrong answer delay']].map(([k,l])=>`<label class="seconds-setting">${l} <output id="seconds-${k}">${db.settings[k]/1000}s</output><input type="range" name="${k}" min="0" max="10" step="${db.settings[k]%100===0?'0.1':'0.001'}" value="${db.settings[k]/1000}" aria-label="${l} in seconds"></label>`).join('')}<button class="primary">Save</button></form></div><div class="panel"><h3>Tests</h3><label>Default test seconds per word<select id="defaulttestseconds">${RecallShop.timerOptions.map(sec=>`<option value="${sec}" ${sec===RecallShop.validTimer(db.settings.defaultTestSeconds)?'selected':''}>${sec} seconds${sec===5?' (Default)':''}</option>`).join('')}</select></label><small class="muted">Saved automatically. You can still choose a different speed before each test.</small></div><div class="panel"><h3>Accessibility</h3><label><input id="reducemotion" type="checkbox" ${db.settings.reduceMotion?'checked':''}> Reduce animations</label><small>Skip chest animations and reduce effects.</small></div><div class="panel"><h3>Backups</h3><p class="muted">Download a local backup to keep your progress, pets and settings safe.</p><button id="export">Download backup</button><label>Restore backup<input type="file" id="restore" accept=".json"></label><details><summary>Advanced recovery</summary><label>Restore medals and rewards only<input type="file" id="restoreachievements" accept=".json"></label></details></div>`;window.RecallCloud?.mount();$('#settingscustomize').onclick=()=>{go('customize')};$('#defaulttestseconds').onchange=e=>{let previous=RecallShop.validTimer(db.settings.defaultTestSeconds);db.settings.defaultTestSeconds=RecallShop.validTimer(+e.target.value);if(!save()){db.settings.defaultTestSeconds=previous;e.target.value=String(previous)}};$('#reducemotion').onchange=e=>{db.settings.reduceMotion=e.target.checked;save();applyTheme()};for(let k of ['correct','wrong'])$('#prefs').elements[k].oninput=e=>$('#seconds-'+k).textContent=e.target.value+'s';$('#prefs').onsubmit=e=>{e.preventDefault();for(let [k,v] of new FormData(e.target))db.settings[k]=k==='correct'||k==='wrong'?Math.round(+v*1000):+v;if(save())alert('Preferences saved')};$('#export').onclick=()=>{try{recoverAchievements(db);shopSync()}catch{}downloadProgress()};$('#restoreachievements').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||(!x.levelAchievements&&!x.levelBests&&!x.levelTests))throw Error();mergeLevelBests(db,x);if(!save())throw Error();alert('Your best test scores and medals have been updated. Other progress is unchanged.');go('curriculum')}catch{alert('Achievement import failed.')}finally{e.target.value=''}};$('#restore').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||!Array.isArray(x.cards)||!Array.isArray(x.history)||!x.records||typeof x.records!=='object'||Array.isArray(x.records)||!x.cards.every(c=>typeof c.id==='string'&&/^[\w:-]+$/.test(c.id)&&typeof c.q==='string'&&Array.isArray(c.answers)&&c.answers.every(a=>typeof a==='string')))throw Error();if(confirm('Restore this backup? All current progress, medals, shards, pets, flashcards and settings will be replaced by the backup.')){await archive.stage(x);restoreFullBackup(x);applyTheme();window.RecallCloud?.changed();go('home')}}catch(e){alert(localSave.quota(e)?'Not enough browser storage to restore. Keep your backup file.':'Could not restore this backup. Keep the original file.')}}}
 
 function applyTheme(){let r=document.documentElement,s=db.settings;r.dataset.reduceMotion=s.reduceMotion?'yes':'no';let wall=s.wallpaper||'';if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(wall)){r.style.setProperty('--wallpaper',`url("${wall}")`);r.style.setProperty('--wall-dim',Math.max(0,Math.min(85,Number(s.wallpaperDim)||0))/100);r.dataset.wallpaper='on'}else{r.style.removeProperty('--wallpaper');delete r.dataset.wallpaper}r.dataset.theme=s.theme||'system';r.dataset.background=['solid','gradient','dots','grid','waves'].includes(s.background)?s.background:'solid';for(const k of ['--custom-bg','--custom-second','--accent'])r.style.removeProperty(k);let st=getComputedStyle(r);for(const [k,v,fallback] of [['--study-bg',s.bgColor,st.getPropertyValue('--bg').trim()],['--study-second',s.bgSecond,'#526bde'],['--study-accent',s.accentColor,st.getPropertyValue('--accent').trim()]])r.style.setProperty(k,safeColor(v)?v:fallback);applyCardTheme();applyShopAppearance();r.dataset.immersiveMobile=s.immersiveMobile==='off'?'off':'on';r.style.setProperty('--immersive-dim',String(1-Math.max(40,Math.min(100,Number(s.immersiveBrightness)||90))/100));r.style.setProperty('--immersive-fit',s.immersiveFit==='contain'?'contain':'cover');let equipped=RecallShop.byId.get(db.shop?.equip?.pet);r.style.setProperty('--immersive-rarity',r.dataset.petBackground&&equipped?RecallShop.colors[equipped.rarity]:'#a8c4ec')}
 
@@ -247,5 +339,35 @@ function mode(kind){
 
 function flashMarkup(current,s){let grammar=current.c.mode==='grammar',verb=current.c.mode==='verbs',label='';return `<div class="flash panel clean-card${grammar?' grammar-card':''}" id="flash"><div class="row spread card-top"><small>${esc(label)}</small><span class="card-pet">${petBadge()}</span></div><div class="prompt" id="prompt">${esc(grammar?grammarPrompt(current.c):current.q)}${verb?`<small>${esc(current.c.type||current.c.group)}</small>`:''}</div><form class="answerform" id="answerform"><input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer"><button class="primary" id="submit">Submit</button></form><div id="status" class="status" role="status"></div></div>`}
 
-syncCustom();applyOverrides();migrateSingleDirection191();shopSync();if(loadedExisting||Object.keys(db.levelAchievements||{}).length)save();shopBalance();applyTheme();go(db.session?.test&&db.session.timed===true?'study':RecallShop.normalize(db.shop,RecallShop.earned(db)).pending?'shop':'home');
+
+window.recallReady=(async()=>{
+ const nav=document.querySelector('nav');nav.inert=true;
+ $('#app').textContent='Loading saved progress…';
+ try{
+  const x=await archive.hydrate(localSave.read());
+  if(x){db={...db,...x,settings:{...defaults,...x.settings}};loadedExisting=true}
+  selected=new Set(db.selected||[]);
+  migrate();mergeCurriculumHistory();migrateLevels15();migrateDedup162();migratePracticeDefaults161();migrateFeedback1510();migrateFeedback1511();recoverAchievements(db);
+  await archive.stage(db);
+ }catch(e){
+  console.error(e);
+  $('#app').innerHTML='<div class="panel"><h2>Could not load saved progress</h2><p>Your save has been left untouched. Close other Recall tabs and retry. Keep your backups.</p><button id="retryLoad">Retry</button></div>';
+  $('#retryLoad').onclick=()=>location.reload();
+  return false;
+ }
+ nav.inert=false;
+ syncCustom();applyOverrides();migrateSingleDirection191();shopSync();if(loadedExisting||Object.keys(db.levelAchievements||{}).length)save();shopBalance();applyTheme();go(db.session?.test&&db.session.timed===true?'study':RecallShop.normalize(db.shop,RecallShop.earned(db)).pending?'shop':'home');
 if(window.matchMedia){matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(db.settings.theme==='system')applyTheme()})}
+
+ let retryDelay=5000,retryTimer;
+ function retry(){
+  clearTimeout(retryTimer);
+  if(!$('#save-warning')){retryDelay=5000;return}
+  if(!save()){retryDelay=Math.min(60000,retryDelay*2);retryTimer=setTimeout(retry,retryDelay)}
+ }
+ window.addEventListener('online',retry);
+ document.addEventListener('visibilitychange',()=>{if($('#save-warning'))retry()});
+ window.addEventListener('recall-save-error',()=>{clearTimeout(retryTimer);retryTimer=setTimeout(retry,retryDelay)});
+ if($('#save-warning'))retryTimer=setTimeout(retry,retryDelay);
+ return true;
+})();

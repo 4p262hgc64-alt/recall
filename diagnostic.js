@@ -42,6 +42,7 @@ function diagnosticContext(s){
  return diagnosticCache;
 }
 function renderDiagnostic(){
+ clearTimeout(timer);
  const s=db.session;if(!s?.diagnostic)return;
  const total=s.ids.length;
  if(s.events.length>=total&&!s.pendingFeedback){finishDiagnostic(s);return}
@@ -54,30 +55,56 @@ function renderDiagnostic(){
  const q=previous?{id:previous.cardId,q:previous.q,intended:previous.intended,answers:previous.expected}:vocabularyQuestion(c,s.dir,reverse);
  const key=previous?.key||((links.get(q.id)||q.id)+(s.dir==='forward'?':f':':r'));
  const correct=s.events.filter(e=>e.kind==='correct').length;
- setLiveStudy(`<div class="study"><div class="row spread"><h2>Vocabulary check</h2><button id="diag-pause">Save &amp; exit</button></div><div class="row spread"><small class="muted">Question ${idx+1} of ${total}</small><small class="muted">${correct} correct · ${s.events.length-correct} wrong</small></div><progress value="${s.events.length}" max="${total||1}"></progress>${flashMarkup({key,q:q.q,answers:q.answers,c:{type:'Vocabulary'}},{hints:'disabled'})}<div class="accents">${[...'éèêëàâçùûüîïôœ'].map(x=>`<button type="button" data-accent="${x}">${x}</button>`).join('')}</div><div class="row"><button id="diag-quit">Discard check</button></div></div>`,'diagnostic');
+ setLiveStudy(`<div class="study"><div class="row spread"><h2>Vocabulary check</h2><button id="diag-pause">Save &amp; exit</button></div><div class="row spread"><small class="muted">Question ${idx+1} of ${total}</small><small class="muted" id="diag-count">${correct} correct · ${s.events.length-correct} wrong</small></div><progress id="diag-progress" value="${s.events.length}" max="${total||1}"></progress>${flashMarkup({key,q:q.q,answers:q.answers,c:{type:'Vocabulary'}},{hints:'disabled'})}<div class="accents">${[...'éèêëàâçùûüîïôœ'].map(x=>`<button type="button" data-accent="${x}">${x}</button>`).join('')}</div><div class="row"><button id="diag-quit">Discard check</button></div></div>`,'diagnostic');
  const a=$('#answer'),submit=$('#submit'),form=$('#answerform');
- a.readOnly=false;a.value='';submit.textContent='Check';a.placeholder='Your answer';if(!previous)focusStudyAnswer();
+ // Keep the same editable input mounted through feedback so mobile keyboards stay open.
+ a.readOnly=false;a.value='';a.autocorrect='off';a.setAttribute('autocorrect','off');
+ a.enterKeyHint='next';a.placeholder='Your answer';submit.textContent='Check';
  const skip=document.createElement('button');skip.type='button';skip.id='diag-skip';skip.textContent="Don't know";form.append(skip);
+ skip.onpointerdown=e=>{if(document.activeElement===a)e.preventDefault()};
  const began=performance.now();
+ const active=()=>db.session===s&&$('#submit')===submit;
+ function advance(){
+  if(!active()||!s.pendingFeedback||s.events.length!==idx+1)return;
+  clearTimeout(timer);s.pendingFeedback=false;
+  if(s.events.length<total)save();
+  renderDiagnostic();
+ }
+ a.onbeforeinput=e=>{if(s.pendingFeedback)e.preventDefault()};
+ a.oninput=()=>{if(s.pendingFeedback)a.value=s.events[idx].answer||''};
  function feedbackView(event){
-  a.value=event.answer;a.readOnly=true;skip.hidden=true;skip.style.display='none';
-  $('#flash').classList.add(event.kind==='correct'?'correct':'wrong','flip');
+  const ok=event.kind==='correct',delay=ok?db.settings.correct:db.settings.wrong;
+  a.value=event.answer||'';skip.disabled=true;skip.style.visibility='hidden';
+  $('#flash').classList.add(ok?'correct':'wrong','flip');
   $('#prompt').innerHTML=esc(event.expected.join(' / ')||event.intended)+`<small style="font-size:14px;font-weight:400">${esc(event.q)}</small>`;
-  $('#status').innerHTML=`<strong>${event.kind==='correct'?'✓ Correct':'✕ Incorrect'}</strong>${event.intendedMismatch?' · Accepted alternative':''} · Your answer: ${esc(event.answer||'Not recalled')}`;
-  submit.textContent=s.events.length===s.ids.length?'See results':'Next';
-  submit.disabled=false;
+  $('#status').innerHTML=`<strong>${ok?'✓ Correct':'✕ Incorrect'}</strong>${event.intendedMismatch?' · Accepted alternative':''}${event.answer?'':' · Not recalled'}<div class="bar"><span style="width:100%;--delay:${delay}ms"></span></div>`;
+  const hits=correct+Number(!previous&&ok);
+  $('#diag-count').textContent=`${hits} correct · ${s.events.length-hits} wrong`;
+  $('#diag-progress').value=s.events.length;
+  submit.textContent=s.events.length===total?'See results':'Next';
+  timer=setTimeout(advance,delay);
  }
  function record(answer){
-  if(s!==db.session||s.pendingFeedback)return;
+  if(!active()||s.pendingFeedback||s.events.length!==idx)return;
   const g=s.dir==='reverse'&&c.verbEntry?gradeVerbVocabulary(answer,q.answers,db.settings.tolerance):E.grade(answer,q.answers,db.settings.tolerance,[],false,true,s.dir==='forward'?'en':'fr');
   const event={id:id(),key,...vocabularyResult(q,answer,g,s.dir,c),ms:Math.min(60000,Math.round(performance.now()-began)),at:Date.now()};
   db.records[key]=E.update(db.records[key],g.kind,db.history.length,total);db.history.push(event);
-  s.events.push(event);s.turn=s.events.length;s.pendingFeedback=true;save();renderDiagnostic();
+  s.events.push(event);s.turn=s.events.length;s.pendingFeedback=true;save();feedbackView(event);
  }
+ let composing=false;
+ a.oncompositionstart=()=>{composing=true};
+ a.oncompositionend=()=>{composing=false};
  form.onkeydown=e=>{if(e.key==='Enter'&&e.repeat)e.preventDefault()};
- form.onsubmit=e=>{e.preventDefault();if(s!==db.session)return;if(s.pendingFeedback){s.pendingFeedback=false;save();renderDiagnostic()}else if(a.value.trim())record(a.value)};
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(!active()||composing)return;
+  if(s.pendingFeedback)advance();
+  else if(a.value.trim())record(a.value);
+  else focusStudyAnswer();
+ };
  skip.onclick=()=>record('');
  if(previous)feedbackView(previous);
+ focusStudyAnswer();
  $('#diag-pause').onclick=()=>go('curriculum');
  $('#diag-quit').onclick=()=>{if(confirm('Discard this vocabulary check? Answer history will remain, but no custom mistake set will be created.')){db.session=null;diagnosticCache=null;save();go('curriculum')}};
  document.querySelectorAll('[data-accent]').forEach(b=>b.onclick=()=>{if(s.pendingFeedback)return;a.setRangeText(b.dataset.accent,a.selectionStart,a.selectionEnd,'end');focusStudyAnswer()});

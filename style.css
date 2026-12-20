@@ -187,3 +187,8 @@ label:has(> .check-copy){padding:5px 0;margin:5px 0}
 
 /* Pre-test countdown */
 .test-ready{display:grid;justify-items:center;gap:3px}.test-ready small{font:600 16px/1.3 system-ui,sans-serif;color:inherit;opacity:.85}.test-ready strong{font:750 clamp(48px,12vw,86px)/1.05 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:inherit}.test-ready-clock{color:var(--muted);--clock-color:var(--muted)}.live-short .test-ready strong{font-size:clamp(40px,10vw,60px)}
+
+/* Keep both actions on one row beneath the full-width answer box. */
+.live-study[data-live-kind="diagnostic"] .answerform{grid-template-columns:repeat(2,minmax(0,1fr))}
+.live-study[data-live-kind="diagnostic"] #answer{grid-column:1/-1;min-width:0;width:100%;box-sizing:border-box}
+.live-study[data-live-kind="diagnostic"] .answerform button{min-width:0;padding-inline:4px}
